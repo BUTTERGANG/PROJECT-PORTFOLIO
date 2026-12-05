@@ -1,16 +1,18 @@
 ---
 // /photography/ — the LA Media photo/video portfolio, folded into the personal
 // site. Two audiences on purpose: clients who want to book a shoot (CTA to
-// workwithla.media) and hiring managers who want to see the creative work that
+// /contact/ — alexbutterfield.com is the landing place, so no links out to a
+// separate studio site) and hiring managers who want to see the creative work that
 // the LA Media tooling was built to run.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { PHOTO_CATEGORIES, VIDEO_OFFERING } from '../data/photography';
 import { projectsByCluster } from '../lib/projects';
+import { CONTACT_EMAIL } from '../data/contact';
 
 const photoProjects = await projectsByCluster('photo');
 const photoCount = PHOTO_CATEGORIES.reduce((n, c) => n + c.photos.length + (c.hero ? 1 : 0), 0);
-const BOOK = 'https://workwithla.media';
+const BOOK = '/contact/?topic=shoot';
 
 const packages = [
   {
@@ -51,7 +53,7 @@ const packages = [
   <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
   <section class="phero">
     <div class="phero__media">
-      <img src="/photography/weddings/hero.webp" alt="Outdoor wedding photographed at golden hour"
+      <img src="/photography/weddings/hero.webp" alt="Black-and-white wedding portrait: a couple on a stone balcony, her veil trailing over the balustrade"
            width="1800" height="1200" fetchpriority="high" decoding="async" />
       <div class="phero__scrim" aria-hidden="true"></div>
       <div class="phero__glow" aria-hidden="true"></div>
@@ -245,8 +247,8 @@ const packages = [
         ))}
       </div>
       <p class="packages__cta">
-        Full menu, availability and booking live on the studio site →
-        <a href={BOOK} target="_blank" rel="noopener">workwithla.media</a>
+        For availability and booking, <a href={BOOK}>get in touch</a>. I answer every
+        inquiry myself.
       </p>
     </div>
   </section>
@@ -278,11 +280,11 @@ const packages = [
     <div class="wrap-narrow close__inner">
       <h2>Want your own set of these?</h2>
       <p class="muted">
-        Weddings, portraits, meet coverage, product and brand work — booking through the studio.
+        Weddings, portraits, meet coverage, product and brand work. Book directly with me.
       </p>
       <div class="close__cta">
-        <a class="btn btn--accent" href={BOOK} target="_blank" rel="noopener">workwithla.media →</a>
-        <a class="btn" href="mailto:alex@workwithla.media">alex@workwithla.media</a>
+        <a class="btn btn--accent" href={BOOK}>Book a shoot →</a>
+        <a class="btn" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
     </div>
   </section>

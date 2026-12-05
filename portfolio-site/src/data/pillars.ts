@@ -56,5 +56,9 @@ export const PILLARS: Pillar[] = [
   },
 ];
 
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five'];
+/** Pillars read as chapters of one story: "Chapter two", not "Pillar 02". */
+export const chapterWord = (n: number) => WORDS[n] ?? String(n);
+
 export const pillarBySlug = (slug: string) => PILLARS.find((p) => p.slug === slug);
 export const pillarByKey = (key: PillarKey) => PILLARS.find((p) => p.key === key);

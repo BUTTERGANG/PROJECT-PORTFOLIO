@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Chips from '../components/Chips.astro';
 import MediaGallery from '../components/MediaGallery.astro';
-import { pillarByKey } from '../data/pillars';
+import { pillarByKey, chapterWord } from '../data/pillars';
 import { allProjects, extractOneLiner } from '../lib/projects';
 
 const pillar = pillarByKey('next')!;
@@ -13,7 +13,7 @@ const oneLiner = jobHunter ? extractOneLiner(jobHunter.body) : null;
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
   <section class="phead">
     <div class="wrap-narrow">
-      <p class="eyebrow">Pillar 0{pillar.num}</p>
+      <p class="eyebrow">Chapter {chapterWord(pillar.num)}</p>
       <h1>{pillar.label}</h1>
       <p class="lede">{pillar.tagline}</p>
       <p class="muted">
@@ -65,9 +65,9 @@ const oneLiner = jobHunter ? extractOneLiner(jobHunter.body) : null;
       <h2>Resume</h2>
       <p class="muted">
         📄 I tailor a resume to the specific role rather than shipping one generic PDF.
-        <a href="/contact/">Get in touch</a> and I’ll send the version that fits the seat.
+        <a href="/contact/?topic=hiring">Get in touch</a> and I’ll send the version that fits the seat.
       </p>
-      <p class="next"><a href="/contact/">Get in touch →</a></p>
+      <p class="next"><a href="/contact/?topic=hiring">Get in touch →</a></p>
     </div>
   </section>
 </BaseLayout>

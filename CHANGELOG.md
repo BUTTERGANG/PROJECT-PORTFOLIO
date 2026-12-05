@@ -2,6 +2,48 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-05 — Design pass: warmer, more personal + repo cleanup
+
+The site read like a GitHub dashboard (slate `#0d1117`, monospace uppercase
+labels, "Pillar 01"). This pass makes it read like a person talking.
+
+- **Palette:** slate → warm charcoal/cream in dark mode; amber accent softened.
+  All text tokens re-checked for WCAG AA (faint text 5.3:1 on bg).
+- **Type:** headings in a book serif, body in a humanist sans — system stacks
+  only, no font download. Mono is now reserved for chips and code.
+- **Labels speak:** eyebrows are serif italic in sentence case; "Pillar 01" →
+  "Chapter one"; "The Build Loop" origin label → "Why I built it".
+- **Origin blocks:** the docs bold most of each origin sentence, which in bold
+  amber read as shouting. Emphasis is now color-only (glue words dim, substance
+  full ink).
+- **Homepage:** opens with "Hi, I'm Alex." and one of Alex's own wedding photos
+  with a short caption, so there's a person on the first screen.
+- **Voice:** footer and contact copy rewritten in first person.
+
+Fixes found along the way:
+- Missing spaces around the bold sentence in the homepage hero ("pattern:every",
+  "doing.48"); Astro collapsed the line-break whitespace. Live since launch.
+- The wedding hero's alt text said "outdoor wedding at golden hour"; it's a
+  black-and-white balcony portrait. Corrected on both pages that use it.
+
+Contact: alexbutterfield.com is now the only landing place. The site email is
+`alex@alexbutterfield.com` everywhere, and nothing links out to workwithla.media
+anymore. Photography booking CTAs go to `/contact/`, and the LA Media links were
+dropped from the footer, the contact list and `/business/`.
+
+Contact page rebuilt around a message form: pick a reason (hiring / shoot /
+project / hi), name, email, message. It emails `alex@alexbutterfield.com` through
+Web3Forms once `WEB3FORMS_KEY` is set in `src/data/contact.ts`. Until then it
+opens the visitor's mail app pre-filled. Works without JS, has a honeypot, and
+`?topic=` deep links preselect the reason (photography's "Book a shoot" →
+`shoot`, Next Chapter → `hiring`). Direct channels and the resume note sit beside it.
+Verified headless: 10/10 checks (preselect, validation, fallback, mocked
+success/error, no HTML injection, honeypot, no-JS return).
+
+Cleanup: removed the stray `your` shell artifact (again) and `generated/`
+(Unpackerr config docs a Replit agent committed by mistake); rewrote `PLAN.md`,
+which still described the August state of the site.
+
 ## 2026-10-31 — Photography: cover carousel + dropping gallery
 
 Replaces the stacked galleries with one cover photo per discipline in a

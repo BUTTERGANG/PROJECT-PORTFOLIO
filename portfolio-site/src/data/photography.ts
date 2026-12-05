@@ -28,7 +28,7 @@ export const PHOTO_CATEGORIES: PhotoCategory[] = [
     label: 'Weddings',
     blurb:
       'Full-day coverage — getting ready through the last dance — with the film cut alongside the stills. Coverage runs 4 to 10+ hours; 250+ edited images per wedding on an 8–10 week turnaround.',
-    cover: { src: '/photography/weddings/hero.webp', alt: 'Outdoor wedding at golden hour', w: 1800, h: 1200 },
+    cover: { src: '/photography/weddings/hero.webp', alt: 'Black-and-white wedding portrait: a couple on a stone balcony, her veil trailing over the balustrade', w: 1800, h: 1200 },
     photos: [
       { src: '/photography/weddings/w-02.webp',   alt: 'Wedding portrait',              w: 666,  h: 1000 },
       { src: '/photography/weddings/w-66.webp',   alt: 'Ceremony moment',               w: 1000, h: 666 },

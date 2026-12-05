@@ -26,7 +26,7 @@ Two photographers, one shared business, and every moving part lived somewhere di
 - **Public client intake** — an `/inquire` form (honeypot + rate-limited) that converts an inquiry straight into a project.
 - **SOP library with a Claude chat panel** — streaming AI assistant that drafts standard operating procedures and saves them back into the library.
 - **Real-time sync** — WebSocket push so both users see notifications, SOP edits, and paid invoices instantly.
-- **Google Calendar + per-user Gmail sending** — invoices email from the logged-in user's own Workspace account (e.g. `alex@workwithla.media`).
+- **Google Calendar + per-user Gmail sending** — invoices email from the logged-in user's own Workspace account (the studio's own address, not a shared no-reply).
 
 ## How it's built
 - **Stack:** TypeScript end-to-end. React + Vite + TailwindCSS + shadcn/ui (26 Radix primitives) + wouter + TanStack Query on the client (all pages lazy-loaded for code splitting). Express + Drizzle ORM + `pg` on the server. NeonDB (external PostgreSQL) via a `NEONDB` secret. `express-session` + `connect-pg-simple` for Postgres-backed sessions. WebSocket server for real-time. Stripe, Gmail OAuth2 (`googleapis`), `@anthropic-ai/sdk` + `openai`, PDFKit, Helmet, bcrypt.
@@ -45,7 +45,7 @@ Two photographers, one shared business, and every moving part lived somewhere di
 
 ## What to show
 - **Demo:** Deploy to a public URL with a seeded demo tenant (repo stays private). A visitor should be able to open a sample project, view an invoice with a Stripe test link, and open a public contract-sign page.
-- **Visuals needed:** the project pipeline board; an invoice detail with the Send modal (blur real client names/emails/amounts); the public contract-sign page with a drawn signature; the SOP Claude chat panel mid-stream; a small architecture diagram (React → Express routers → NeonDB, with Stripe/Gmail/Claude on the side). Mark all client PII and `workwithla.media` addresses as blur-sensitive.
+- **Visuals needed:** the project pipeline board; an invoice detail with the Send modal (blur real client names/emails/amounts); the public contract-sign page with a drawn signature; the SOP Claude chat panel mid-stream; a small architecture diagram (React → Express routers → NeonDB, with Stripe/Gmail/Claude on the side). Mark all client PII and studio email addresses as blur-sensitive.
 
 ## Cross-links
 - Shares the **NeonDB + Drizzle + Express + React/Radix/TanStack** stack and the "own-your-data migration" move with [Mind Games](mind-games.md).

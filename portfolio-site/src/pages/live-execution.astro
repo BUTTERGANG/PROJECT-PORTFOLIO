@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { pillarByKey } from '../data/pillars';
+import { pillarByKey, chapterWord } from '../data/pillars';
 const pillar = pillarByKey('live')!;
 ---
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
   <section class="phead">
     <div class="wrap-narrow">
-      <p class="eyebrow">Pillar 0{pillar.num}</p>
+      <p class="eyebrow">Chapter {chapterWord(pillar.num)}</p>
       <h1>{pillar.label}</h1>
       <p class="lede">{pillar.tagline}</p>
       <p class="muted">

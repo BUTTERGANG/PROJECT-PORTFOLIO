@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ClusterSection from '../components/ClusterSection.astro';
 import { clusterList } from '../data/clusters';
 import { projectsByCluster } from '../lib/projects';
-import { pillarByKey } from '../data/pillars';
+import { pillarByKey, chapterWord } from '../data/pillars';
 
 const pillar = pillarByKey('builder')!;
 // Builder shows all clusters whose pillar is 'builder', in cluster order.
@@ -16,7 +16,7 @@ const total = sections.reduce((n, s) => n + s.projects.length, 0);
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
   <section class="phead">
     <div class="wrap">
-      <p class="eyebrow">Pillar 0{pillar.num}</p>
+      <p class="eyebrow">Chapter {chapterWord(pillar.num)}</p>
       <h1>{pillar.label}</h1>
       <p class="lede phead__tag">{pillar.tagline}</p>
       <p class="phead__intro muted">

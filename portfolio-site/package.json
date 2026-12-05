@@ -8,6 +8,7 @@
     "dev": "node scripts/sync-content.mjs && ASTRO_DEV_BACKGROUND=0 astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "serve": "node server/server.mjs",
     "sync": "node scripts/sync-content.mjs"
   },
   "dependencies": {

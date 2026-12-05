@@ -78,8 +78,9 @@ try {
   .pcard__oneliner { margin: 0; color: var(--text-dim); font-size: .95rem; line-height: 1.5; }
   .pcard__more { font-size: .9rem; font-weight: 600; }
   .pcard__details summary { cursor: pointer; font-size: .9rem; color: var(--accent-text); font-weight: 600; }
-  .pcard__origin { font-size: .9rem; line-height: 1.55; color: var(--text); }
-  .pcard__origin :global(strong) { color: var(--accent-text); }
+  .pcard__origin { font-size: .9rem; line-height: 1.55; }
+  .pcard__origin { color: var(--text-dim); }
+  .pcard__origin :global(strong) { color: var(--text); font-weight: inherit; }
   .pcard__media { margin: .3rem 0; }
   .pcard__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 </style>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { pillarByKey } from '../data/pillars';
+import { pillarByKey, chapterWord } from '../data/pillars';
 import { projectsByCluster } from '../lib/projects';
 
 const pillar = pillarByKey('business')!;
@@ -11,7 +11,7 @@ const photoProjects = await projectsByCluster('photo');
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
   <section class="phead">
     <div class="wrap-narrow">
-      <p class="eyebrow">Pillar 0{pillar.num}</p>
+      <p class="eyebrow">Chapter {chapterWord(pillar.num)}</p>
       <h1>{pillar.label}</h1>
       <p class="lede">{pillar.tagline}</p>
     </div>
@@ -37,9 +37,6 @@ const photoProjects = await projectsByCluster('photo');
       <li><strong>Venue partnerships</strong> — a cold-email system offering free shoots to venues (e.g. Scottish Rite Cathedral) in exchange for portfolio and marketing content.</li>
       <li><strong>LA Media operating system</strong> — an 8-tab internal doc covering roles, meeting cadence, social strategy, and tech stack (HoneyBook, Flodesk, Pictime, Google Workspace), built to target six-figure revenue scaling.</li>
     </ul>
-    <p>
-      <a href="https://workwithla.media" target="_blank" rel="noopener">workwithla.media →</a>
-    </p>
   </div>
 
   <!-- The photo/video work itself — the reason the tooling exists. -->
