@@ -2,6 +2,12 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — "Builder" renamed "Software"
+
+- Menu, footer, page heading, homepage chapter card and project breadcrumbs
+  now say "Software". The URL stays `/builder/` so existing links work.
+  The other section names stay as they are (Alex's call: no plainer labels).
+
 ## 2026-12-06 — Black HUD look, dark only
 
 - Dark mode only: light theme and the theme toggle removed.
