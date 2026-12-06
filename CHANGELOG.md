@@ -2,6 +2,13 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — New tab icon
+
+- Favicon redrawn as the header's AB reticle: black tile, amber badge,
+  coral and amber arcs, "AB" as Chakra Petch Bold outlines (no font needed).
+- Added `favicon.ico` (16/32/48) for older browsers and tools that request it,
+  and a 180px `apple-touch-icon.png` for iOS home screens.
+
 ## 2026-12-06 — Butterfield LLC, privacy and terms
 
 - Footer copyright is now Butterfield LLC, with links to new `/privacy/` and
