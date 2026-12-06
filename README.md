@@ -38,6 +38,9 @@ re-encodes anything the capture harness produces.
 
 ## Notes
 
+- **Before changing things, read [`FINDINGS.md`](FINDINGS.md)**: house rules
+  (contact email, design system) and gotchas found in earlier passes.
+
 - **Pages:** `/live-execution/`, `/photography/`, `/builder/`, `/business/`,
   `/next-chapter/`, `/contact/`, plus a `/projects/<slug>/` page for every
   anchor/advanced case study.

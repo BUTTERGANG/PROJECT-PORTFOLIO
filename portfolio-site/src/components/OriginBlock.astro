@@ -6,14 +6,14 @@ const { text } = Astro.props;
 const html = mdBoldToHtml(text);
 ---
 <div class="origin">
-  <span class="origin__label">The Build Loop</span>
+  <span class="origin__label">Why I built it</span>
   <p class="origin__text" set:html={html}></p>
 </div>
 
 <style>
   .origin__label {
-    display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: .4rem;
+    display: block; font-family: var(--font-sans); font-size: .82rem; font-weight: 600;
+    color: var(--accent-label); margin-bottom: .35rem;
   }
   .origin__text { margin: 0; }
 </style>

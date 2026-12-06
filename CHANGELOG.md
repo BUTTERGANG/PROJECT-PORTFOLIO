@@ -2,6 +2,143 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — Butterfield LLC, privacy and terms
+
+- Footer copyright is now Butterfield LLC, with links to new `/privacy/` and
+  `/terms/` pages. The contact form note links to privacy.
+
+## 2026-12-06 — Menu highlight fixes
+
+- Folded menu (tablet/phone): hover now animates, with a coral bar that grows
+  in plus a slight nudge. Before, it snapped with no animation.
+- Desktop: the highlight box no longer slides in from the left edge on every
+  load or resize. It no longer doubles up with the link's own hover
+  background, and the current-page underline matches the word width.
+
+## 2026-12-06 — "Builder" renamed "Software"
+
+- Menu, footer, page heading, homepage chapter card and project breadcrumbs
+  now say "Software". The URL stays `/builder/` so existing links work.
+  The other section names stay as they are (Alex's call: no plainer labels).
+
+## 2026-12-06 — Black HUD look, dark only
+
+- Dark mode only: light theme and the theme toggle removed.
+- Background is black (`#030405`); coral actions, amber labels.
+- Self-hosted fonts: Chakra Petch (headings, nav, buttons), IBM Plex Sans
+  (body), JetBrains Mono (eyebrows, captions, labels).
+- Terminal-style eyebrows with a blinking cursor, HUD corner brackets on
+  cards and stats, faint scanlines, coral glow on hover, sharper corners.
+- Cinematic logo: HUD reticle with chasing arcs, hover lock-on brackets,
+  idle ping and glitch, and a first-visit boot sequence (CRT power-on, scan,
+  letters decode from noise).
+- Fixed words glued together across line breaks site-wide (`compressHTML:
+  false`).
+
+## 2026-12-06 — Coral accent
+
+- Teal retired. Coral is the action/link colour: dark `#ff6b4a` (text
+  `#ff9b82`, dark ink on buttons), light `#c4302b` (text `#b02a22`, white on
+  buttons). Amber stays for asides, the wordmark and the AB badge. All pairs
+  pass WCAG AA.
+
+## 2026-12-06 — Deep ink palette, visitor guidance, header button
+
+- **Palette:** warm charcoal → "deep ink" blue-black (`#0c1220`); light mode
+  is cool off-white. Brown is gone: borders, greys and shadows are cool, and
+  amber in light mode is orange `#c2410c` instead of brown `#8f5600`. Teal
+  accent unchanged. All text tokens rechecked for AA (dark: text 16:1, dim
+  8.9:1, faint 5.8:1; light: faint 5.3:1, orange 4.9:1). Favicon recoloured.
+- **"What brings you here?"** on the homepage under the hero: three cards
+  (hiring / booking a shoot / seeing projects) with icons.
+- **"Where to next?"** at the end of every page except home and contact: a
+  "Get in touch" button plus the other two paths.
+- **Header "Get in touch" button** (filled teal) replaces the Contact link.
+  Below 560px it sits at the bottom of the open menu. The hamburger menu now
+  starts at 1080px.
+- **AB badge movement:** a teal→amber ring slowly turns around it, spins
+  faster on hover, and the badge spins in on page load. Off under reduced
+  motion.
+- `aria-current="page"` on the current nav link.
+- Fixed the footer's missing space before the email ("hear it.alex@…").
+
+## 2026-12-06 — Header: wordmark + easier-to-read menu
+
+- Name is now a wordmark: "AB" monogram in an amber disc, "Alex *Butterfield*"
+  in the book serif (surname italic amber). Tilts slightly on hover.
+- Menu links: full-contrast text instead of dim, 1rem instead of .9rem, 44px
+  tap targets (48px in the phone menu). Current page = amber, bold, underlined.
+- Theme and menu buttons 34px → 44px, with full-ink icons and stronger borders.
+- Header accents are amber rather than teal (amber stays the colour of
+  "notes and wayfinding"; teal is for actions and links).
+- Phone menu now kicks in below 1000px (was 680). Between 680 and 1000 the
+  bigger menu wrapped onto two or three lines.
+- Fixed 24px of empty space under the closed phone menu.
+
+## 2026-12-06 — "Film grade" accent
+
+Accent moved from amber to teal (dark `#4fb3a5` / light `#1f7a6f`); amber stays
+for the italic asides via `--accent-label`. New `--accent-ink` token for text on
+accent fills (buttons, skip link): dark in dark mode, white in light. All pass
+AA: link text 11.0:1 dark / 6.5:1 light, button text 7.3:1 / 5.2:1. This also
+fixes the old light-theme link colour, which was 4.4:1. Checked in headless
+Chromium at 1280 and 390, dark and light, on home, photography and contact.
+
+## 2026-12-06 — Notes caught up with the AgentMail contact server
+
+The contact form no longer uses Web3Forms. `portfolio-site/server/server.mjs`
+serves the build and handles `POST /api/contact`, sending the inquiry to
+`alex@alexbutterfield.com` and a short auto-reply to the visitor through
+AgentMail. The Replit deployment moved from Static to Autoscale for this, and
+`AGENTMAIL_KEY` is set as a deployment secret.
+
+- `FINDINGS.md` and `PLAN.md` updated: they still described Web3Forms and a
+  "no server, no forms" static site.
+- Removed the stray `your` file (third time) and the unused `unpackerr` nix
+  package from `.replit`.
+- Photography's top "Book a shoot" button no longer opens `/contact/` in a new tab.
+
+## 2026-12-05 — Design pass: warmer, more personal + repo cleanup
+
+The site read like a GitHub dashboard (slate `#0d1117`, monospace uppercase
+labels, "Pillar 01"). This pass makes it read like a person talking.
+
+- **Palette:** slate → warm charcoal/cream in dark mode; amber accent softened.
+  All text tokens re-checked for WCAG AA (faint text 5.3:1 on bg).
+- **Type:** headings in a book serif, body in a humanist sans — system stacks
+  only, no font download. Mono is now reserved for chips and code.
+- **Labels speak:** eyebrows are serif italic in sentence case; "Pillar 01" →
+  "Chapter one"; "The Build Loop" origin label → "Why I built it".
+- **Origin blocks:** the docs bold most of each origin sentence, which in bold
+  amber read as shouting. Emphasis is now color-only (glue words dim, substance
+  full ink).
+- **Homepage:** opens with "Hi, I'm Alex." and one of Alex's own wedding photos
+  with a short caption, so there's a person on the first screen.
+- **Voice:** footer and contact copy rewritten in first person.
+
+Fixes found along the way:
+- Missing spaces around the bold sentence in the homepage hero ("pattern:every",
+  "doing.48"); Astro collapsed the line-break whitespace. Live since launch.
+- The wedding hero's alt text said "outdoor wedding at golden hour"; it's a
+  black-and-white balcony portrait. Corrected on both pages that use it.
+
+Contact: alexbutterfield.com is now the only landing place. The site email is
+`alex@alexbutterfield.com` everywhere, and nothing links out to workwithla.media
+anymore. Photography booking CTAs go to `/contact/`, and the LA Media links were
+dropped from the footer, the contact list and `/business/`.
+
+Contact page rebuilt around a message form: pick a reason (hiring / shoot /
+project / hi), name, email, message. (First wired to Web3Forms; replaced the
+same day by our own server, see the 2026-12-06 entry.) Works without JS, has a honeypot, and
+`?topic=` deep links preselect the reason (photography's "Book a shoot" →
+`shoot`, Next Chapter → `hiring`). Direct channels and the resume note sit beside it.
+Verified headless: 10/10 checks (preselect, validation, fallback, mocked
+success/error, no HTML injection, honeypot, no-JS return).
+
+Cleanup: removed the stray `your` shell artifact (again) and `generated/`
+(Unpackerr config docs a Replit agent committed by mistake); rewrote `PLAN.md`,
+which still described the August state of the site.
+
 ## 2026-10-31 — Own-site links, new address, inquiry form
 
 The photography business used to live on its own domain. It no longer does, so

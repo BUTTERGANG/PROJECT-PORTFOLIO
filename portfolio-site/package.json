@@ -8,11 +8,15 @@
     "dev": "node scripts/sync-content.mjs && ASTRO_DEV_BACKGROUND=0 astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "serve": "node server/server.mjs",
     "sync": "node scripts/sync-content.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.4.2"
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.4.14"
   },
   "allowScripts": {
     "sharp@0.34.5": true,

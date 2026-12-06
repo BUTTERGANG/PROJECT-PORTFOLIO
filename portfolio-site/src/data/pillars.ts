@@ -1,5 +1,5 @@
 // The 4 narrative pillars — the arc the site reads top-to-bottom.
-// Nav order = this order (Live → Builder → Business → Next), never alphabetical.
+// Nav order = this order (Live → Software → Business → Next), never alphabetical.
 
 import type { PillarKey } from './clusters';
 
@@ -28,7 +28,7 @@ export const PILLARS: Pillar[] = [
     key: 'builder',
     num: 2,
     slug: '/builder/',
-    label: 'Builder',
+    label: 'Software',
     tagline: 'Builds the tool nobody else was going to build for him.',
     teaser:
       'Self-taught, all of it shipped — a competition simulator on 7,000 records, Vision-AI PWAs that read contracts off a photo, resilient data pipelines with real-browser automation, a real-money trading bot with a risk manager. Grouped by the life that spawned each one.',
@@ -55,6 +55,10 @@ export const PILLARS: Pillar[] = [
     order: 4,
   },
 ];
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five'];
+/** Pillars read as chapters of one story: "Chapter two", not "Pillar 02". */
+export const chapterWord = (n: number) => WORDS[n] ?? String(n);
 
 export const pillarBySlug = (slug: string) => PILLARS.find((p) => p.slug === slug);
 export const pillarByKey = (key: PillarKey) => PILLARS.find((p) => p.key === key);

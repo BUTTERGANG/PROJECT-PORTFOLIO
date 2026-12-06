@@ -3,31 +3,37 @@
 const links = [
   { href: '/live-execution/', label: 'Live Execution' },
   { href: '/photography/',    label: 'Photography' },
-  { href: '/builder/',        label: 'Builder' },
+  { href: '/builder/',        label: 'Software' },
   { href: '/business/',       label: 'Business' },
   { href: '/next-chapter/',   label: 'Next Chapter' },
-  { href: '/contact/',        label: 'Contact' },
 ];
+// Contact isn't a plain link: it's the filled "Get in touch" button, the one
+// action we want every visitor to see.
 const path = Astro.url.pathname;
 const isActive = (href) => path === href || (href !== '/' && path.startsWith(href));
+const onContact = path.startsWith('/contact');
 ---
 <header class="nav" id="site-nav">
   <div class="wrap nav__inner">
-    <a href="/" class="nav__brand">
-      <span class="nav__brand-mark" aria-hidden="true"></span>
-      Alex&nbsp;Butterfield
+    <a href="/" class="nav__brand" aria-label="Alex Butterfield, home">
+      <span class="logo" aria-hidden="true">
+        <svg class="logo__hud" viewBox="0 0 48 48">
+          <circle class="logo__ticks" cx="24" cy="24" r="22.5" pathLength="120" />
+          <circle class="logo__track" cx="24" cy="24" r="20" />
+          <circle class="logo__arc logo__arc--a" cx="24" cy="24" r="20" pathLength="100" />
+          <circle class="logo__arc logo__arc--b" cx="24" cy="24" r="20" pathLength="100" />
+          <g class="logo__lock">
+            <path d="M1 9V1h8" /><path d="M39 1h8v8" /><path d="M47 39v8h-8" /><path d="M9 47H1v-8" />
+          </g>
+        </svg>
+        <span class="logo__ping"></span>
+        <span class="logo__core"><span class="logo__letters" data-scramble>AB</span></span>
+      </span>
+      <span class="nav__brand-name" aria-hidden="true" data-scramble><span>Alex</span> <em>Butterfield</em></span>
     </a>
 
     <div class="nav__actions">
-      <button id="theme-toggle" class="nav__theme" type="button" aria-label="Toggle color theme">
-        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5"></circle>
-          <path d="M12 2.5v2.5M12 19v2.5M4.4 4.4l1.8 1.8M17.8 17.8l1.8 1.8M2.5 12H5M19 12h2.5M4.4 19.6l1.8-1.8M17.8 6.2l1.8-1.8"></path>
-        </svg>
-        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path>
-        </svg>
-      </button>
+      <a href="/contact/" class="nav__cta" aria-current={onContact ? 'page' : undefined}>Get in touch</a>
 
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open navigation menu">
         <span class="nav__toggle-bar"></span>
@@ -37,16 +43,22 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
     </div>
 
     <div class="nav__panel" id="nav-panel">
-      <nav class="nav__links" aria-label="Primary" id="nav-links">
-        <span class="nav__indicator" aria-hidden="true"></span>
-        {links.map((l, i) => (
-          <a href={l.href}
-             class:list={['nav__link', { 'is-active': isActive(l.href) }]}
-             style={`--i:${i}`}>
-            {l.label}
-          </a>
-        ))}
-      </nav>
+      <div class="nav__panel-inner">
+        <nav class="nav__links" aria-label="Primary" id="nav-links">
+          <span class="nav__indicator" aria-hidden="true"></span>
+          {links.map((l, i) => (
+            <a href={l.href}
+               class:list={['nav__link', { 'is-active': isActive(l.href) }]}
+               aria-current={isActive(l.href) ? 'page' : undefined}
+               style={`--i:${i}`}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <!-- Phones: the header row has no room for the button, so it sits at the
+             bottom of the open menu instead. -->
+        <a href="/contact/" class="nav__cta nav__cta--menu" aria-current={onContact ? 'page' : undefined}>Get in touch</a>
+      </div>
     </div>
   </div>
 </header>
@@ -68,72 +80,165 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
 
   .nav__inner {
     display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem;
-    min-height: 60px; transition: min-height .25s ease;
+    min-height: 64px; padding-block: 8px; transition: min-height .25s ease;
   }
-  .nav.is-scrolled .nav__inner { min-height: 52px; }
+  .nav.is-scrolled .nav__inner { min-height: 56px; padding-block: 4px; }
 
   /* ── Brand ─────────────────────────────────────────────────────────────── */
+  /* A wordmark, not a label: AB monogram in an amber disc + the name in the
+     book serif, surname in italic. Amber (not teal) is the header's colour so
+     it ties to the italic asides. */
   .nav__brand {
-    order: 1; display: inline-flex; align-items: center; gap: .5em;
-    font-weight: 700; letter-spacing: -.01em; color: var(--text); font-size: 1rem;
-    flex: none;
+    order: 1; display: inline-flex; align-items: center; gap: .6rem;
+    color: var(--text); flex: none; min-height: 44px;
   }
-  .nav__brand:hover { text-decoration: none; color: var(--accent-text); }
-  .nav__brand-mark {
-    width: 7px; height: 7px; border-radius: 2px; background: var(--accent);
-    transition: transform .4s cubic-bezier(.2,.7,.2,1), border-radius .4s ease;
+  .nav__brand:hover { text-decoration: none; }
+  /* ── Logo: a HUD reticle around the AB badge ─────────────────────────────
+     Idle: two arcs chase each other inside a ticked ring, a soft ping every
+     few seconds, a rare one-frame glitch. Hover: target brackets lock on.
+     First page of a visit (html.boot, set in BaseLayout): a boot sequence:
+     rings draw in, the badge powers on like a CRT, a scan bar sweeps it,
+     letters decode (JS below), then a ping. Reduced motion: all static. */
+  .logo { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+  .logo__hud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .logo__hud circle { fill: none; transform-box: view-box; transform-origin: 24px 24px; }
+  .logo__ticks { stroke: var(--brand); stroke-width: 1.6; stroke-dasharray: .7 2.3; opacity: .45; }
+  .logo__track { stroke: var(--border-strong); stroke-width: 1; }
+  .logo__arc { stroke-width: 2.2; stroke-linecap: round; }
+  .logo__arc--a { stroke: var(--accent); stroke-dasharray: 30 70; filter: drop-shadow(0 0 2px var(--accent)); }
+  .logo__arc--b { stroke: var(--brand); stroke-dasharray: 10 90; stroke-dashoffset: -55; }
+  .logo__lock { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: 0;
+    transform-origin: 24px 24px; transform: scale(1.35); transition: opacity .2s ease, transform .35s cubic-bezier(.2,.9,.3,1.3); }
+  .nav__brand:hover .logo__lock, .nav__brand:focus-visible .logo__lock { opacity: 1; transform: scale(1); }
+
+  .logo__core {
+    position: relative; overflow: hidden;
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--brand); color: var(--brand-ink);
+    box-shadow: 0 0 0 1px #0006 inset, 0 0 14px color-mix(in srgb, var(--brand) 35%, transparent);
+    transition: box-shadow .25s ease, filter .25s ease;
   }
-  .nav__brand:hover .nav__brand-mark { transform: rotate(90deg); border-radius: 50%; }
+  .nav__brand:hover .logo__core, .nav__brand:focus-visible .logo__core {
+    filter: brightness(1.08); box-shadow: 0 0 0 1px #0006 inset, 0 0 22px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+  /* scan bar (only animates during boot) */
+  .logo__core::after {
+    content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent 0 40%, #fff9 50%, transparent 60% 100%);
+  }
+  .logo__letters { font-family: var(--font-display); font-weight: 700; font-size: .92rem; letter-spacing: .02em; line-height: 1; }
+  .logo__ping {
+    position: absolute; width: 34px; height: 34px; border-radius: 50%; pointer-events: none;
+    border: 1.5px solid var(--accent); opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo__ticks { animation: spin 40s linear infinite reverse; }
+    .logo__arc--a { animation: spin 5s linear infinite; }
+    .logo__arc--b { animation: spin 3.2s cubic-bezier(.45,.05,.55,.95) infinite; }
+    .logo__ping { animation: ping 7s cubic-bezier(.2,.6,.3,1) 2.2s infinite; }
+    .logo__letters { animation: glitch 9s steps(1) 4s infinite; }
+
+    /* Boot sequence, first page of a visit only. */
+    html.boot .logo__ticks { animation: draw-ticks .7s ease-out both, spin 40s linear .7s infinite reverse; }
+    html.boot .logo__track { animation: fade-in .4s ease .1s both; }
+    html.boot .logo__arc--a { animation: draw-a .9s cubic-bezier(.2,.7,.2,1) .15s both, spin 5s linear 1.05s infinite; }
+    html.boot .logo__arc--b { animation: draw-b .9s cubic-bezier(.2,.7,.2,1) .3s both, spin 3.2s cubic-bezier(.45,.05,.55,.95) 1.2s infinite; }
+    html.boot .logo__core { animation: crt-on .75s ease-out .35s both; }
+    html.boot .logo__core::after { animation: scan .6s ease-in-out 1s both; }
+    html.boot .logo__ping { animation: ping-boot .9s cubic-bezier(.2,.6,.3,1) 1.45s, ping 7s cubic-bezier(.2,.6,.3,1) 3.5s infinite; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes draw-ticks { from { stroke-dasharray: 0 3; opacity: 0; transform: rotate(-120deg); } }
+  @keyframes draw-a { from { stroke-dasharray: 0 100; transform: rotate(-200deg); } }
+  @keyframes draw-b { from { stroke-dasharray: 0 100; transform: rotate(160deg); } }
+  @keyframes crt-on {
+    0%   { transform: scale(1, .04); filter: brightness(3); opacity: 0; }
+    20%  { transform: scale(1, .06); filter: brightness(3); opacity: 1; }
+    45%  { transform: scale(1.06, 1); filter: brightness(1.6); }
+    60%  { transform: scale(1); filter: brightness(1); opacity: .35; }
+    68%  { opacity: 1; }
+    76%  { opacity: .6; }
+    84%, 100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes scan { 0% { opacity: 1; transform: translateY(-100%); } 100% { opacity: 1; transform: translateY(100%); } }
+  @keyframes ping { 0% { opacity: .7; transform: scale(1); } 14%, 100% { opacity: 0; transform: scale(2.1); } }
+  @keyframes ping-boot { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
+  @keyframes glitch {
+    0%, 100% { transform: none; text-shadow: none; }
+    96%  { transform: translateX(1.5px) skewX(-8deg); text-shadow: -2px 0 var(--accent); }
+    97%  { transform: translateX(-1px); text-shadow: 2px 0 var(--accent); }
+    98%  { transform: none; text-shadow: none; }
+  }
+  .nav__brand-name {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .1em; line-height: 1;
+  }
+  .nav__brand-name { display: inline-block; }
+  .nav__brand-name em { font-style: normal; font-weight: 500; color: var(--accent-label); }
 
   /* ── Links + sliding indicator ────────────────────────────────────────── */
   .nav__panel { order: 2; margin-left: auto; }
-  .nav__links { position: relative; display: flex; gap: .1rem; }
+  .nav__links { position: relative; display: flex; gap: .15rem; }
+  /* Full-ink text (not dim), 1rem, 44px targets: the menu is easy to read and hit. */
   .nav__link {
     position: relative; z-index: 1;
-    font-size: .9rem; color: var(--text-dim); padding: .35em .7em; border-radius: 8px;
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .05em;
+    font-size: .9rem; font-weight: 600; color: var(--text); padding: 0 .6em; border-radius: var(--radius-sm);
     transition: color .15s ease, background-color .15s ease;
   }
-  .nav__link:hover, .nav__link:focus-visible { color: var(--text); background: var(--bg-inset); text-decoration: none; }
-  .nav__link.is-active { color: var(--accent-text); }
+  .nav__link:hover, .nav__link:focus-visible { background: var(--bg-inset); text-decoration: none; }
+  /* Current page: amber text + a thick amber underline, so it isn't colour alone. */
+  .nav__link.is-active { color: var(--accent-label); font-weight: 700; }
+  .nav__link.is-active::after {
+    content: ""; position: absolute; left: .6em; right: .6em; bottom: 6px;
+    height: 3px; border-radius: 2px; background: var(--accent-label);
+  }
 
+  /* With JS on desktop, the sliding box is the hover highlight; the link's
+     own background would double it. */
+  @media (min-width: 1081px) {
+    html.js .nav__link:hover, html.js .nav__link:focus-visible { background: transparent; }
+  }
+  .nav__indicator.no-anim { transition: none; }
   .nav__indicator {
     position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0;
-    border-radius: 8px; background: var(--bg-inset); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg-inset); border: 1px solid var(--border-strong);
     pointer-events: none; z-index: 0;
     transition: transform .3s cubic-bezier(.2,.7,.2,1), width .3s cubic-bezier(.2,.7,.2,1),
                 height .2s ease, opacity .2s ease;
   }
 
-  /* ── Actions (theme toggle + hamburger) ───────────────────────────────── */
+  /* ── Actions (CTA + hamburger) ───────────────────────────────── */
   .nav__actions { order: 3; display: flex; align-items: center; gap: .5rem; flex: none; }
 
-  .nav__theme {
-    position: relative; overflow: hidden;
-    background: var(--bg-inset); border: 1px solid var(--border); color: var(--text-dim);
-    border-radius: 8px; width: 34px; height: 34px; cursor: pointer; flex: none;
-    transition: color .15s ease, border-color .15s ease;
+  /* The one filled button in the header. */
+  .nav__cta {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 1.15em; border-radius: var(--radius-sm); white-space: nowrap;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .95rem;
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .07em;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+    transition: transform .15s ease, box-shadow .25s ease, filter .15s ease;
   }
-  .nav__theme:hover { color: var(--accent-text); border-color: var(--accent); }
-  .nav__theme .icon {
-    position: absolute; inset: 0; margin: auto; width: 17px; height: 17px;
-    transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav__theme .icon-sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
-  .nav__theme .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
-  :root[data-theme="light"] .nav__theme .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
-  :root[data-theme="light"] .nav__theme .icon-moon { opacity: 0; transform: rotate(90deg) scale(.4); }
+  .nav__cta:hover, .nav__cta:focus-visible { text-decoration: none; filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), var(--glow); }
+  .nav__cta[aria-current="page"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+  .nav__cta--menu { display: none; }
+
 
   .nav__toggle {
     display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
-    width: 34px; height: 34px; background: var(--bg-inset); border: 1px solid var(--border);
-    border-radius: 8px; cursor: pointer; flex: none;
+    width: 44px; height: 44px; background: var(--bg-inset); border: 1px solid var(--border-strong);
+    border-radius: 10px; cursor: pointer; flex: none;
   }
-  .nav__toggle:hover { border-color: var(--accent); }
+  .nav__toggle:hover { border-color: var(--accent-label); }
   .nav__toggle-bar {
-    width: 16px; height: 2px; background: var(--text-dim); border-radius: 1px;
+    width: 18px; height: 2px; background: var(--text); border-radius: 1px;
     transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease, background-color .2s ease;
   }
-  .nav__toggle:hover .nav__toggle-bar { background: var(--accent-text); }
+  .nav__toggle:hover .nav__toggle-bar { background: var(--accent-label); }
   .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) { opacity: 0; }
   .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -141,29 +246,53 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
   /* ── Mobile: links collapse into an animated dropdown panel ─────────────
      Without JS, `.nav__panel` never gets the grid collapse rules below, so
      it just renders as a normal block — links stay visible and reachable. */
-  @media (max-width: 680px) {
+  @media (max-width: 1080px) {
+    .nav__inner { row-gap: 0; }
     .nav__actions { order: 2; margin-left: auto; }
     .nav__panel { order: 3; width: 100%; margin-left: 0; }
     .nav__toggle { display: flex; }
     .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; padding-block: .6rem .9rem; }
     .nav__indicator { display: none; }
-    .nav__link { padding: .6em .5em; }
+    .nav__link { padding: 0 .75em; font-size: 1.1rem; min-height: 48px; }
+    .nav__link.is-active::after { left: 0; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; }
+    /* Hover/focus highlight in the folded menu: a coral bar grows in at the
+       left edge (the current page keeps its amber bar). */
+    .nav__link::before {
+      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px;
+      border-radius: 2px; background: var(--accent); transform: scaleY(0);
+      transition: transform .2s cubic-bezier(.2,.7,.2,1);
+    }
+    .nav__link:hover::before, .nav__link:focus-visible::before { transform: scaleY(1); }
+    .nav__link.is-active::before { display: none; }
+    .nav__link:hover, .nav__link:focus-visible { padding-left: 1em; }
+    .nav__link { transition: color .15s ease, background-color .15s ease, padding .2s cubic-bezier(.2,.7,.2,1); }
+    .nav__brand-name { font-size: 1.15rem; }
 
     html.js .nav__panel {
       display: grid; grid-template-rows: 0fr; overflow: hidden;
       transition: grid-template-rows .35s cubic-bezier(.2,.7,.2,1);
     }
-    html.js .nav__panel > .nav__links { min-height: 0; overflow: hidden; }
+    html.js .nav__panel > .nav__panel-inner { min-height: 0; overflow: hidden; }
     html.js .nav__panel.is-open { grid-template-rows: 1fr; }
+    /* Padding would still show while collapsed (0fr can't shrink it), so it only applies when open. */
+    html.js .nav__panel > .nav__panel-inner > .nav__links { padding-block: 0; transition: padding .35s cubic-bezier(.2,.7,.2,1); }
+    html.js .nav__panel.is-open > .nav__panel-inner > .nav__links { padding-block: .6rem .9rem; }
 
     @media (prefers-reduced-motion: no-preference) {
       html.js .nav__link {
         opacity: 0; transform: translateX(-8px);
-        transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1);
-        transition-delay: calc(var(--i, 0) * 45ms);
+        transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1),
+                    color .15s ease, background-color .15s ease, padding .2s cubic-bezier(.2,.7,.2,1);
+        transition-delay: calc(var(--i, 0) * 45ms), calc(var(--i, 0) * 45ms), 0s, 0s, 0s;
       }
       html.js .nav__panel.is-open .nav__link { opacity: 1; transform: none; }
     }
+  }
+  /* Phones: the header row only fits the name + two buttons, so the
+     button moves to the bottom of the open menu. */
+  @media (max-width: 560px) {
+    .nav__actions .nav__cta { display: none; }
+    .nav__cta--menu { display: flex; margin-bottom: 1rem; }
   }
 </style>
 
@@ -175,23 +304,47 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
     var linksNav = document.getElementById('nav-links');
     var indicator = linksNav ? linksNav.querySelector('.nav__indicator') : null;
     var links = linksNav ? Array.prototype.slice.call(linksNav.querySelectorAll('.nav__link')) : [];
-    var themeBtn = document.getElementById('theme-toggle');
 
-    // ---- Theme toggle ----
-    function themeLabel() {
-      var dark = document.documentElement.getAttribute('data-theme') !== 'light';
-      return 'Switch to ' + (dark ? 'light' : 'dark') + ' theme';
-    }
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-label', themeLabel());
-      themeBtn.addEventListener('click', function () {
-        var root = document.documentElement;
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        themeBtn.setAttribute('aria-label', themeLabel());
+
+    // ---- Logo boot: letters decode from noise (first page of a visit) ----
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('boot')) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var GLYPHS = 'ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&*+/<>=';
+      var nodes = [];
+      document.querySelectorAll('[data-scramble]').forEach(function (host) {
+        host.style.minWidth = host.getBoundingClientRect().width + 'px';
+        var walk = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+        var n; while ((n = walk.nextNode())) if (n.nodeValue.trim()) nodes.push({ node: n, text: n.nodeValue, host: host });
       });
-    }
+      var total = nodes.reduce(function (t, x) { return t + x.text.length; }, 0);
+      var start = null, DELAY = 380, PER = 38, SPIN = 260;
+      function frame(ts) {
+        if (start === Infinity) return;
+        if (start === null) start = ts;
+        var t = ts - start - DELAY, done = true, k = 0;
+        nodes.forEach(function (x) {
+          var out = '';
+          for (var i = 0; i < x.text.length; i++, k++) {
+            var c = x.text[i], at = k * PER + SPIN;
+            if (c === ' ' || t >= at) out += c;
+            else { done = false; out += t < 0 && k > 1 ? '\u00a0' : GLYPHS[(Math.random() * GLYPHS.length) | 0]; }
+          }
+          x.node.nodeValue = out;
+        });
+        if (!done) requestAnimationFrame(frame);
+        else restore();
+      }
+      function restore() {
+        start = Infinity; // stops any frame still queued
+        nodes.forEach(function (x) { x.node.nodeValue = x.text; x.host.style.minWidth = ''; });
+      }
+      requestAnimationFrame(frame);
+      // Safety net: if frames never run (background tab, throttled device),
+      // the real name is back within 2.5s regardless.
+      setTimeout(restore, 2500);
+    })();
 
     // ---- Mobile menu ----
     function closeMenu() {
@@ -223,7 +376,7 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
         closeMenu();
       });
       window.addEventListener('resize', function () {
-        if (window.innerWidth > 680) closeMenu();
+        if (window.innerWidth > 1080) closeMenu();
       });
       links.forEach(function (a) { a.addEventListener('click', closeMenu); });
     }
@@ -242,6 +395,14 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
     function restIndicator() {
       place(linksNav.querySelector('.nav__link.is-active'));
     }
+    // Snap into place with no slide (first paint, resize, fonts landing);
+    // the slide is only for moving between links.
+    function snapIndicator() {
+      indicator.classList.add('no-anim');
+      restIndicator();
+      void indicator.offsetWidth;
+      indicator.classList.remove('no-anim');
+    }
     if (indicator && links.length) {
       links.forEach(function (a) {
         a.addEventListener('mouseenter', function () { place(a); });
@@ -251,8 +412,10 @@ const isActive = (href) => path === href || (href !== '/' && path.startsWith(hre
       linksNav.addEventListener('focusout', function (e) {
         if (!linksNav.contains(e.relatedTarget)) restIndicator();
       });
-      requestAnimationFrame(restIndicator);
-      window.addEventListener('resize', restIndicator);
+      requestAnimationFrame(snapIndicator);
+      window.addEventListener('resize', snapIndicator);
+      // Web fonts change link widths after first paint: measure again once they land.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapIndicator);
     }
 
     // ---- Scroll-compact header ----

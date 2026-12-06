@@ -4,7 +4,7 @@ run = "cd portfolio-site && npm run dev -- --host 0.0.0.0 --port 5000"
 
 [nix]
 channel = "stable-25_05"
-packages = ["unpackerr"]
+packages = []
 
 [agent]
 expertMode = true
@@ -21,14 +21,16 @@ externalPort = 80
 localPort = 5001
 externalPort = 3000
 
-# ── Static Deployment ────────────────────────────────────────────────
-# In the Replit Deployments pane choose "Static", then set:
-#   Build command:    cd portfolio-site && npm install && npm run build
-#   Public directory: portfolio-site/dist
+# ── Deployment (Autoscale) ───────────────────────────────────────────
+# A tiny zero-dependency Node server (portfolio-site/server/server.mjs) serves
+# the static build in portfolio-site/dist AND handles POST /api/contact, which
+# emails inquiries + auto-replies through AgentMail. It was a "Static"
+# deployment before the contact form; a static deploy can't run /api/contact.
+# Needs the AGENTMAIL_KEY secret available to the deployment.
 [deployment]
-deploymentTarget = "static"
-publicDir = "portfolio-site/dist"
+deploymentTarget = "autoscale"
 build = ["sh", "-c", "cd portfolio-site && npm install && npm run build"]
+run = ["sh", "-c", "cd portfolio-site && node server/server.mjs"]
 
 [workflows]
 runButton = "Project"

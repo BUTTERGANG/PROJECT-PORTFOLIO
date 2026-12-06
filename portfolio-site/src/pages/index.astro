@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline from '../components/Timeline.astro';
-import { PILLARS } from '../data/pillars';
+import PathPicker from '../components/PathPicker.astro';
+import { PILLARS, chapterWord } from '../data/pillars';
 import { allProjects } from '../lib/projects';
 
 const projects = await allProjects();
@@ -11,8 +12,9 @@ const featured = projects.find((p) => p.id === 'mind-games');
 <BaseLayout>
   <!-- Hero: the Build Loop thesis first -->
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">The operator who builds his own tools</p>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+      <p class="eyebrow">Hi, I’m Alex.</p>
       <h1 class="hero__h1">
         I run live events for a living — and build the tools that make them,
         and the businesses behind them, better.
@@ -23,24 +25,40 @@ const featured = projects.find((p) => p.id === 'mind-games');
         hunting a job — and hitting the same friction twice. The second time, I build the tool.
       </p>
       <p class="hero__loop">
-        That’s the whole method. It’s why my work looks scattered until you notice the pattern:
-        <strong>every project is downstream of something I was already doing.</strong>
+        That’s the whole method. It’s why my work looks scattered until you notice the pattern:{' '}
+        <strong>every project is downstream of something I was already doing.</strong>{' '}
         {count} of them. I call it the <span class="accent">Build Loop</span>.
       </p>
       <div class="hero__cta">
         <a class="btn btn--accent" href="/builder/">See what I’ve built</a>
         <a class="btn" href="/next-chapter/">Why I’m here</a>
       </div>
+      </div>
+
+      <!-- A real photo from my own work, so there's a person on the first
+           screen and not just a thesis. -->
+      <figure class="hero__photo">
+        <img src="/photography/weddings/hero.webp" width="1800" height="1200"
+             alt="Black-and-white wedding portrait: a couple on a stone balcony, her veil trailing over the balustrade"
+             fetchpriority="high" decoding="async" />
+        <figcaption>
+          A wedding I photographed for LA Media. Most of what’s on this site
+          started on days like this one.
+        </figcaption>
+      </figure>
     </div>
   </section>
+
+  <!-- Three doors: pick your path -->
+  <PathPicker />
 
   <!-- The four pillars = the narrative arc -->
   <section class="pillars">
     <div class="wrap">
       <div class="pillars__grid reveal-group">
         {PILLARS.map((p, i) => (
-          <a class="pillar card" href={p.slug} style={`--i:${i}`}>
-            <span class="pillar__num">0{p.num}</span>
+          <a class="pillar card hud" href={p.slug} style={`--i:${i}`}>
+            <span class="pillar__num">Chapter {chapterWord(p.num)}</span>
             <h2 class="pillar__label">{p.label}</h2>
             <p class="pillar__tag">{p.tagline}</p>
             <p class="pillar__teaser muted">{p.teaser}</p>
@@ -56,7 +74,7 @@ const featured = projects.find((p) => p.id === 'mind-games');
     <section class="featured reveal">
       <div class="wrap featured__inner">
         <div>
-          <p class="eyebrow">Anchor case study</p>
+          <p class="eyebrow">Where to start</p>
           <h2>{featured.data.project}</h2>
           <p class="lede">
             An IWF-compliant Olympic weightlifting competition simulator — ~7,000 real USAW
@@ -74,6 +92,27 @@ const featured = projects.find((p) => p.id === 'mind-games');
 
 <style>
   .hero { padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+  .hero__grid {
+    display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .hero__photo { margin: 0; transform: rotate(1.2deg); }
+  .hero__photo img {
+    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    border: 6px solid var(--bg-raised);
+  }
+  .hero__photo figcaption {
+    margin-top: .8rem; font-family: var(--font-mono);
+    font-size: .78rem; line-height: 1.45; color: var(--text-dim);
+    transform: rotate(-1.2deg);
+  }
+  @media (max-width: 860px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__photo { max-width: 420px; transform: none; }
+    .hero__photo img { aspect-ratio: 3 / 2; }
+    .hero__photo figcaption { transform: none; }
+  }
   .hero__h1 { max-width: 18ch; }
   .hero__lede { max-width: 62ch; margin-bottom: 1rem; }
   .hero__lede em { color: var(--text); font-style: italic; }
@@ -86,7 +125,7 @@ const featured = projects.find((p) => p.id === 'mind-games');
   .pillars__grid { display: grid; gap: var(--gap); grid-template-columns: repeat(2, 1fr); }
   .pillar { padding: 1.5rem 1.5rem 1.3rem; display: grid; gap: .5rem; align-content: start; transition: border-color .15s, transform .1s; }
   .pillar:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
-  .pillar__num { font-family: var(--font-mono); color: var(--accent); font-size: .85rem; }
+  .pillar__num { font-family: var(--font-mono); color: var(--accent-label); font-size: .82rem; letter-spacing: .06em; }
   .pillar__label { margin: 0; color: var(--text); }
   .pillar__tag { margin: 0; font-weight: 600; color: var(--accent-text); font-size: .98rem; }
   .pillar__teaser { margin: .2rem 0 0; font-size: .92rem; }

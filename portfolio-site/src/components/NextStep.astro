@@ -1,0 +1,51 @@
+---
+// "Where to next?": the end of every page (except home and contact) points
+// somewhere, instead of just stopping. Skips the path for the page you're on.
+import { PATHS, PATH_ICONS } from '../data/paths';
+const here = Astro.url.pathname;
+const others = PATHS.filter((p) => !here.startsWith(p.href));
+---
+<section class="next" aria-labelledby="next-title">
+  <div class="wrap next__inner">
+    <div class="next__head">
+      <p class="eyebrow">Where to next?</p>
+      <h2 id="next-title" class="next__title">Keep going, or just say hi.</h2>
+      <a class="btn btn--accent" href="/contact/">Get in touch</a>
+    </div>
+    <div class="next__links">
+      {others.map((p) => (
+        <a class="next__link" href={p.href}>
+          <span class="next__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={PATH_ICONS[p.icon]}></svg>
+          </span>
+          <span><span class="next__q">{p.question}</span><span class="next__cta">{p.cta} <span aria-hidden="true">→</span></span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .next { padding-block: 2.5rem 0; }
+  .next__inner {
+    display: grid; gap: 1.5rem 2.5rem; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    padding-block: 2rem;
+    /* Divider the width of the content, not the padded .wrap box. */
+    background: linear-gradient(var(--border-strong), var(--border-strong)) top / calc(100% - 2.5rem) 1px no-repeat;
+  }
+  .next__title { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: .2rem 0 1rem; }
+  .next__links { display: grid; gap: .75rem; }
+  .next__link {
+    display: flex; align-items: center; gap: 1rem; min-height: 44px;
+    padding: 1rem 1.2rem; border-radius: var(--radius-sm);
+    background: var(--bg-raised); border: 1px solid var(--border-strong); color: var(--text);
+    transition: border-color .15s ease, transform .2s cubic-bezier(.2,.7,.2,1);
+  }
+  .next__link:hover, .next__link:focus-visible { text-decoration: none; border-color: var(--accent); transform: translateX(3px); }
+  .next__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); }
+  .next__icon svg { width: 22px; height: 22px; }
+  .next__q { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+  .next__cta { display: block; font-weight: 700; font-size: .92rem; color: var(--accent-text); }
+  @media (max-width: 760px) { .next__inner { grid-template-columns: 1fr; } }
+</style>

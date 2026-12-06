@@ -1,63 +1,56 @@
 /* ============================================================================
-   Design tokens — one system, dark-mode default, light supported.
-   Neutral slate base + single warm amber accent (the "builder at 11pm" tone).
+   Design tokens. Dark only, on black: a sci-fi "ship's interface" feel
+   (The Matrix, Ex Machina, Dead Space, Mass Effect) without copying any of them.
+   Coral = actions and links (the HUD colour). Amber = labels, wordmark,
+   current page, AB badge. Type: Chakra Petch (display, HUD-cut corners),
+   JetBrains Mono (labels, readouts), IBM Plex Sans (body, for reading).
+   All three are self-hosted via @fontsource, imported in BaseLayout.
    ========================================================================== */
 
 :root {
-  /* dark is the default theme */
-  --bg:        #0d1117;
-  --bg-raised: #161b22;
-  --bg-inset:  #10151c;
-  --border:    #232b36;
-  --border-strong: #333e4d;
+  color-scheme: dark;
+  --bg:        #030405;   /* black, with a hair of cool so it isn't dead flat */
+  --bg-raised: #0a0d10;
+  --bg-inset:  #06080a;
+  --border:    #1a2027;
+  --border-strong: #2b333d;
 
   --text:      #e6edf3;
-  --text-dim:  #9aa7b4;
-  --text-faint:#7d8896;     /* ≥4.5:1 on --bg (WCAG AA normal text) */
+  --text-dim:  #9aa5b1;
+  --text-faint:#7b8794;     /* ≥4.5:1 on --bg (WCAG AA normal text) */
 
-  --accent:      #f5a623;   /* amber — decorative / on dark */
-  --accent-soft: #f5a62322;
-  --accent-text: #ffcb6b;
-  --accent-label:#f5a623;   /* small amber labels; darkened for light theme below */
+  --accent:      #ff6b4a;   /* coral: buttons, chips, focus */
+  --accent-soft: #ff6b4a1a;
+  --accent-text: #ff9b82;   /* links, highlighted words */
+  --accent-ink:  #1a0c08;   /* text on an --accent fill (white fails on coral) */
+  --accent-label:#f2b161;   /* amber: labels, header wordmark, current page */
+  --brand:       #f2b161;   /* AB badge fill */
+  --brand-ink:   #030405;
+  --glow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
 
   --live:    #3fb950;       /* live demo / working */
   --info:    #58a6ff;       /* case-study-only */
   --warn:    #d29922;       /* prototype */
   --private: #a371f7;       /* private repo */
 
-  --radius:   14px;
-  --radius-sm: 9px;
+  --radius:   6px;          /* sharp, machined corners */
+  --radius-sm: 4px;
   --maxw: 1080px;
   --gap: 1.25rem;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-display: "Chakra Petch", "Rajdhani", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 10px 30px -12px rgba(0,0,0,.6);
 }
 
-:root[data-theme="light"] {
-  --bg:        #fbfaf7;
-  --bg-raised: #ffffff;
-  --bg-inset:  #f2efe9;
-  --border:    #e4ddd1;
-  --border-strong: #cfc6b6;
+::selection { background: var(--accent); color: var(--accent-ink); }
 
-  --text:      #1b1e23;
-  --text-dim:  #4d5560;
-  --text-faint:#6b7480;     /* ≥4.5:1 on light --bg (WCAG AA normal text) */
-
-  --accent:      #c77b0a;
-  --accent-soft: #c77b0a18;
-  --accent-text: #a8650a;
-  --accent-label:#8f5600;   /* ≥4.5:1 on light --bg for small .eyebrow/badge text */
-
-  --live: #1a7f37;
-  --info: #0969da;
-  --warn: #9a6700;
-  --private: #8250df;
-
-  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+/* CRT scanlines over everything: barely there, never on top of clicks. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
 }
 
 * { box-sizing: border-box; }
@@ -100,7 +93,12 @@ img, video, svg { max-width: 100%; height: auto; }
 section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 /* ── Type ──────────────────────────────────────────────────────────────── */
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.12; letter-spacing: 0; font-weight: 600;
+  text-wrap: balance;
+}
+p, li { text-wrap: pretty; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 .5em; }
 h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin: 0 0 .6em; }
 h3 { font-size: 1.2rem; margin: 0 0 .4em; }
@@ -109,13 +107,21 @@ a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .eyebrow {
+  /* A terminal readout: mono, "//" prompt, blinking block cursor. */
   font-family: var(--font-mono);
-  font-size: .8rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font-size: .85rem; letter-spacing: .04em;
   color: var(--accent-label);
   margin: 0 0 .8rem;
 }
+.eyebrow::before { content: "// " / ""; opacity: .6; }
+.eyebrow::after {
+  content: "" / ""; display: inline-block; width: .55em; height: 1em; margin-left: .35em;
+  vertical-align: -.12em; background: currentColor; opacity: .8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow::after { animation: cursor-blink 1.1s steps(1) infinite; }
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
 .lede { font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--text-dim); }
 .muted { color: var(--text-dim); }
 .faint { color: var(--text-faint); }
@@ -142,9 +148,24 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
+/* HUD corner brackets: add .hud to any bordered box. */
+.hud, .stat { position: relative; }
+.hud::before, .stat::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none; border-radius: inherit;
+  --c: var(--accent); --l: 14px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l);
+  background-repeat: no-repeat; opacity: .55; transition: opacity .2s ease;
+}
+.hud:hover::before, .hud:focus-visible::before { opacity: 1; }
+.stat::before { opacity: .35; }
 
 .btn {
   display: inline-flex; align-items: center; gap: .5em;
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em;
   font-weight: 600; font-size: .95rem;
   padding: .6em 1.1em; border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong); color: var(--text);
@@ -152,8 +173,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .btn:hover { border-color: var(--accent); text-decoration: none; }
 .btn:active { transform: translateY(1px); }
-.btn--accent { background: var(--accent); color: #1a1200; border-color: var(--accent); }
-.btn--accent:hover { filter: brightness(1.08); }
+.btn--accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn--accent:hover { filter: brightness(1.08); box-shadow: var(--glow); }
 
 /* ── Grids ─────────────────────────────────────────────────────────────── */
 .grid { display: grid; gap: var(--gap); }
@@ -162,16 +183,22 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Origin (Build Loop) block ─────────────────────────────────────────── */
 .origin {
-  border-left: 3px solid var(--accent);
+  border-left: 2px solid var(--accent);
   background: var(--accent-soft);
-  padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 1.08rem; line-height: 1.6;
+  padding: 1.1rem 1.4rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-sans);
+  font-size: 1.12rem; line-height: 1.6;
 }
-.origin strong { color: var(--accent-text); font-weight: 700; }
+/* Docs bold most of the origin sentence (it's a fill-in template). Bold serif
+   at that density reads as shouting, so emphasis is carried by color alone:
+   the template glue ("Because I…", "so I built…") is dim, the substance is full ink. */
+.origin { color: var(--text-dim); }
+.origin strong { color: var(--text); font-weight: inherit; }
 
 /* ── Prose (rendered markdown body) ────────────────────────────────────── */
 .prose h2 { margin-top: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
 .prose h3 { margin-top: 1.5em; color: var(--accent-text); }
+.prose blockquote, .prose blockquote p { font-size: 1.04em; }
 .prose ul { padding-left: 1.2em; }
 .prose li { margin: .3em 0; }
 .prose { overflow-wrap: anywhere; }  /* long paths/URLs wrap instead of overflowing */
@@ -212,7 +239,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skip-link {
   position: absolute; left: 8px; top: -48px; z-index: 100;
   padding: .55em 1em; border-radius: var(--radius-sm);
-  background: var(--accent); color: #1a1200; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
   transition: top .15s ease;
 }
 .skip-link:focus { top: 8px; text-decoration: none; }
@@ -252,7 +279,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .stat__num {
   font-size: clamp(1.7rem, 4vw, 2.35rem); font-weight: 700;
-  line-height: 1; letter-spacing: -.02em; color: var(--accent-text);
+  font-family: var(--font-display);
+  line-height: 1; letter-spacing: 0; color: var(--accent-text);
+  text-shadow: var(--glow);
   font-variant-numeric: tabular-nums; display: block;
 }
 .stat__label { margin-top: .45rem; font-size: .88rem; color: var(--text-dim); }

@@ -34,6 +34,14 @@ jobs:
           cache: npm
           cache-dependency-path: portfolio-site/package-lock.json
 
+      # npm installs inside Replit record its internal package mirror
+      # (package-firewall.replit.internal) in the lockfile, which GitHub's
+      # runners can't reach. Point those entries at the public registry;
+      # the tarballs and integrity hashes are identical.
+      - name: Use the public npm registry in the lockfile
+        working-directory: portfolio-site
+        run: sed -i 's#http://package-firewall.replit.internal/npm/#https://registry.npmjs.org/#g' package-lock.json
+
       - name: Install dependencies
         working-directory: portfolio-site
         run: npm ci --prefer-offline

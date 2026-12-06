@@ -1,33 +1,40 @@
 # Alex Butterfield — Portfolio Site
 
-> **Alias**: PROJECT-PORTFOLIO  
-> **Last Updated**: 2026-08-19  
+> **Alias**: PROJECT-PORTFOLIO
+> **Last Updated**: 2026-12-06
 
-A static Astro portfolio site organizing 26 project case studies around the **Build Loop** narrative. Deployed as static HTML — zero runtime JS on production builds.
+An Astro portfolio site (static build plus a tiny Node server for the contact form) that organizes 48 project case studies around the
+**Build Loop** narrative. Live at **https://alexbutterfield.com**.
 
 ---
 
 ## Current State
 
-**Published** — static site, fully built, ready to deploy to any static host.
+**Live in production** on a Replit Autoscale deployment. CI (GitHub Actions: typecheck + build on Node 24) is green.
 
 ### What's Built
-- **26 project case studies** organized across 4 narrative pillars + 8 origin clusters
-- **Tiered content** — `anchor` + `advanced` projects get full pages (`/projects/<slug>/`), `standard` projects render as compact expandable cards
-- **Content pipeline** — `scripts/sync-content.mjs` copies from `../docs/*.md` (the source of truth) into `src/content/projects/` on every build, seeding a media manifest per project
-- **Media drop-zones** — `public/media/<slug>/` per project for screenshots, GIFs, recordings
-- **Static output** — `dist/` (~620K, zero external JS dependencies)
-- **Responsive design** — Astro-native with component-based layouts
-- **CI workflow** — GitHub Actions (upgraded to advanced tier)
-
-### What's Deployed
-- Static site built with Astro
-- Ready to deploy to any static host (Netlify, Vercel, Cloudflare Pages, etc.)
-- No CDN/domain configuration confirmed in repo
+- **48 case studies** in `docs/` (the source of truth), organized into 4 narrative
+  pillars + origin clusters. 36 are anchor/advanced tier with a full
+  `/projects/<slug>/` page; the rest render as expandable cards.
+- **Pages:** home, `/live-execution/`, `/photography/`, `/builder/`, `/business/`,
+  `/next-chapter/`, `/contact/`.
+- **`/photography/`**: the LA Media photo/video portfolio, with a cover carousel
+  (weddings / sports / portraits / travel) that drives the gallery below it.
+  Works without JS and under reduced motion.
+- **Content pipeline:** `scripts/sync-content.mjs` copies `docs/*.md` into the
+  content collection on every build and seeds a per-project media manifest.
+- **Media:** real screenshots/recordings captured by `scripts/media-capture/`,
+  re-encoded to WebP/WebM by `scripts/optimize-media.mjs`. Lightbox on galleries.
+- **Meta:** canonical URLs, Open Graph/Twitter tags, generated OG image
+  (`scripts/make-og.mjs`), sitemap.
+- **Contact form** on `/contact/`: `server/server.mjs` handles `POST /api/contact`
+  and emails the inquiry plus a visitor auto-reply through AgentMail.
+- **UX:** dark (default) + light theme toggle, scroll reveals and count-ups gated
+  on `prefers-reduced-motion`, skip link, visible focus rings.
 
 ### Test Health
-- No test suite (static site — content accuracy verified manually)
-- Astro build step fails on schema/content mismatch, which acts as a compile-time check
+- No test suite. `astro build` fails on schema/content mismatch, which acts as a
+  compile-time check; interactive pieces are verified by hand in a real browser.
 
 ---
 
@@ -35,71 +42,55 @@ A static Astro portfolio site organizing 26 project case studies around the **Bu
 
 | Layer | Technology |
 |-------|-----------|
-| **Framework** | Astro |
+| **Framework** | Astro 7 |
 | **Language** | TypeScript |
-| **Content** | Markdown + frontmatter (`src/content/projects/`) |
-| **Styling** | Tailwind CSS (via Astro integration) |
-| **Build** | `astro build` → static `dist/` |
+| **Content** | Markdown + frontmatter (content collection, Zod schema) |
+| **Styling** | Hand-written CSS with design tokens (`src/styles/global.css`), system fonts |
+| **Server** | `server/server.mjs`: zero-dependency Node; serves `dist/` + `/api/contact` (AgentMail) |
+| **Client JS** | A few small inline scripts only (theme, reveals, lightbox, carousel) |
+| **Build** | `npm run build` → sync-content → `astro build` → `dist/`; `npm run serve` runs it |
 | **Plugins** | `@astrojs/sitemap` |
 | **CI** | GitHub Actions |
-| **Package Manager** | npm |
-
----
-
-## API Implementation
-
-**No API** — this is a fully static site. All content is rendered at build time. No server-side components, no database, no authentication.
 
 ### Build Pipeline
 ```
-../docs/*.md  ──sync──▶  src/content/projects/*.md  ──astro build──▶  dist/
+docs/*.md  ──sync──▶  src/content/projects/*.md  ──astro build──▶  dist/
 ```
-
-- Content source of truth is the external `../docs/` directory (shared across projects)
-- `scripts/sync-content.mjs` copies + seeds media manifests on every build
-- Media lives in `public/media/<slug>/` — referenced directly in the static build
 
 ---
 
 ## Security Posture
 
-**Minimal surface area** — static site means no server, no database, no auth, no user input.
-
-- No forms, no login, no cookies
-- No server-side processing
-- Zero external JS in production builds
-- Sitemap is the only dynamic output (no PII risk)
-- Content is publicly readable by design (portfolio)
+Mostly static. The one server route, `POST /api/contact`, validates input, has a
+honeypot, rate-limits per IP and per address, and keeps visitor text out of the
+auto-reply so it can't be used as a spam relay. `AGENTMAIL_KEY` lives in Replit
+secrets only. No database, auth or cookies; theme preference is the only thing
+stored (localStorage). Dependencies patched 2026-10-23 (see CHANGELOG).
 
 ---
 
-## MVP / Roadmap
+## Roadmap
 
-### What's Done
-- ✅ 26 project case studies across narrative pillars + clusters
-- ✅ Tiered project display (full pages vs compact cards)
-- ✅ Content sync pipeline from shared docs
-- ✅ Responsive Astro layouts
-- ✅ CI workflow
-- ✅ Sitemap generation
+### Done
+- ✅ Production domain, canonical/OG/sitemap all on alexbutterfield.com
+- ✅ Real media for most projects + lightbox
+- ✅ Open Graph / social meta
+- ✅ Accessibility basics (skip link, focus rings, AA contrast tokens, reduced motion)
+- ✅ Dark/light theme toggle
+- ✅ Automated screenshot capture pipeline
+- ✅ Photography section
+- ✅ Design pass: warmer, more personal (2026-12-05)
+- ✅ Contact form with email delivery (AgentMail)
+- ✅ Visitor guidance: path picker on home, "Where to next?" on every page, header CTA (2026-12-06)
 
-### Short-Term
-- [ ] Deploy to production domain
-- [ ] Add missing media assets per project (screenshots, GIFs, recordings)
-- [ ] Final content audit for all 26 projects
-- [ ] Add Open Graph / social meta tags per project
-- [ ] Accessibility audit (ARIA labels, contrast, keyboard nav)
-
-### Medium-Term
-- [ ] RSS feed for project updates
-- [ ] Lightbox gallery for project media
-- [ ] Search/filter across projects
-- [ ] Analytics (privacy-focused, e.g. Plausible)
+### Next
 - [ ] Custom 404 page
+- [ ] Resume PDF (`resumeReady` flag on `/contact/`)
+- [ ] Structured data (JSON-LD Person + projects); see `SCRUM/Backlog/seo_and_performance_optimization.md`
+- [ ] Faster case-study authoring; see `SCRUM/Backlog/new_case_study_addition_workflow.md`
 
-### Long-Term
-- [ ] Blog section for longer-form writing
-- [ ] Dark mode toggle
-- [ ] i18n / multi-language support
-- [ ] Automated media pipeline (screenshot automation)
-- [ ] CI-preview deployments per branch
+### Later
+- [ ] Search/filter across projects
+- [ ] Privacy-focused analytics (e.g. Plausible)
+- [ ] Writing / blog section
+- [ ] Preview deploys per branch

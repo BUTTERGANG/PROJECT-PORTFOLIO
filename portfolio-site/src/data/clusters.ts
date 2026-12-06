@@ -61,7 +61,7 @@ export const CLUSTERS: Record<ClusterKey, Cluster> = {
   infra: {
     key: 'infra',
     label: 'Infrastructure & Security',
-    blurb: 'Builder means infrastructure too — self-hosted systems and security R&D, debugged at the OS level.',
+    blurb: 'Software means infrastructure too — self-hosted systems and security R&D, debugged at the OS level.',
     pillar: 'builder',
     order: 7,
   },
