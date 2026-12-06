@@ -180,3 +180,18 @@ Check widths 390 and 1280 at least, plus the light theme (set
 the background: stop it with `npx astro preview stop`. Don't use `pkill -f
 "astro preview…"`: the pattern matches the shell running the command, and the
 shell kills itself.
+
+## Legal pages (2026-12-06)
+
+- The site is owned by **Butterfield LLC**. The footer reads "© 2026
+  Butterfield LLC · Privacy · Terms".
+- `/privacy/` describes what the site really does: contact form via
+  AgentMail, in-memory IP rate limit (1h, never saved), host (Replit)
+  logs, no analytics, no cookies, one sessionStorage flag (`ab-boot`),
+  self-hosted fonts. **If you add analytics, cookies, embeds or a new
+  service, update `/privacy/` and its date in the same change.**
+- `/terms/` covers photo/content copyright (no reuse, including AI
+  training, without written permission), bookings governed by a separate
+  written agreement, an as-is disclaimer, and Indiana law. These are plain-language
+  drafts, not lawyer-reviewed.
+

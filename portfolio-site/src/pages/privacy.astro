@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL } from '../data/contact';
+// Keep this true to what the site actually does: see server/server.mjs
+// (contact form via AgentMail, in-memory rate limit) and BaseLayout (no
+// analytics, no cookies, self-hosted fonts). Update both together.
+const UPDATED = 'December 6, 2026';
+---
+<BaseLayout title="Privacy — Butterfield LLC" description="What alexbutterfield.com collects (very little) and what happens to it." nextStep={false}>
+  <section class="phead">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy</h1>
+      <p class="lede">The short version: this site doesn’t track you. The only thing it collects is what you type into the contact form, and that’s used to reply to you.</p>
+      <p class="faint">Last updated {UPDATED}</p>
+    </div>
+  </section>
+
+  <div class="wrap-narrow prose">
+    <p>alexbutterfield.com is run by Butterfield LLC (“I”, “me”). If you have a question about any of this, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+    <h2>What I collect</h2>
+    <ul>
+      <li><strong>The contact form.</strong> Your name, email address, the topic you pick and your message. Nothing else is asked for.</li>
+      <li><strong>Your IP address, briefly.</strong> To stop spam, the server counts how many messages come from one address. That count lives in memory for up to an hour and is never saved.</li>
+      <li><strong>Standard server logs.</strong> Like any website, the hosting provider (Replit) may log basic request details such as IP address, browser and the page requested, for security and to keep the site running.</li>
+    </ul>
+
+    <h2>What I don’t do</h2>
+    <ul>
+      <li>No analytics, no advertising and no tracking pixels.</li>
+      <li>No cookies. The site stores one small setting in your browser so the logo’s intro animation plays only once per visit. It never leaves your device.</li>
+      <li>Fonts are served from this site, so loading a page doesn’t ping a font service.</li>
+      <li>I don’t sell or rent your information, and I don’t add you to a mailing list.</li>
+    </ul>
+
+    <h2>How your message is handled</h2>
+    <p>When you send the form, your message is emailed to me, and you get a confirmation email, both through AgentMail, an email service. After that it lives in my email inbox. I use it only to reply to you and to follow up on what you asked about, like a shoot, a role or a project.</p>
+    <p>I keep messages as long as they’re useful for that conversation or for my business records. If you’d like yours deleted, or want to know what I have, email me and I’ll take care of it.</p>
+
+    <h2>Other sites</h2>
+    <p>Links to places like LinkedIn and GitHub go to sites with their own privacy policies. Once you’re there, theirs applies, not this one.</p>
+
+    <h2>Children</h2>
+    <p>This site isn’t aimed at children under 13, and I don’t knowingly collect their information.</p>
+
+    <h2>Changes</h2>
+    <p>If what the site collects changes, I’ll update this page and the date at the top.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .phead { padding-block: 3rem 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .prose { padding-bottom: 2rem; }
+</style>

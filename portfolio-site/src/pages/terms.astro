@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL } from '../data/contact';
+const UPDATED = 'December 6, 2026';
+---
+<BaseLayout title="Terms of use — Butterfield LLC" description="The terms for using alexbutterfield.com, including how the photos and other work on it may be used." nextStep={false}>
+  <section class="phead">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of use</h1>
+      <p class="lede">Look around, share links, get in touch. Please don’t reuse the photos or other work without asking first.</p>
+      <p class="faint">Last updated {UPDATED}</p>
+    </div>
+  </section>
+
+  <div class="wrap-narrow prose">
+    <p>alexbutterfield.com is owned and run by Butterfield LLC. By using the site you agree to these terms. If you don’t agree, please don’t use it.</p>
+
+    <h2>The photos and other work</h2>
+    <p>The photographs, video, writing, design and code shown on this site are owned by Butterfield LLC or used with permission, and are protected by copyright. You’re welcome to view them and to share links to any page.</p>
+    <p>You may not copy, download for reuse, edit, sell, or use any photo or other work, including in print, on social media, in advertising or to train AI models, without written permission. To ask about licensing or usage, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <p>People who appear in photos have their own rights too. Please don’t identify, tag or contact them through this site.</p>
+    <p>Some project write-ups link to open-source code. Where a repository has its own license, that license applies to that code.</p>
+
+    <h2>Booking and paid work</h2>
+    <p>Prices, packages and availability on this site are for information and can change. A shoot, an event or any other paid work is booked only through a separate written agreement, and that agreement is what governs the work.</p>
+
+    <h2>Using the contact form</h2>
+    <p>Please use it for real inquiries. Don’t use it to send spam, anything unlawful, or anything harmful. Messages are handled as described in the <a href="/privacy/">privacy policy</a>.</p>
+
+    <h2>No guarantees</h2>
+    <p>I try to keep everything here accurate and working, but the site is provided “as is”, without warranties of any kind. To the extent the law allows, Butterfield LLC isn’t liable for any loss that comes from using the site or relying on what’s on it.</p>
+
+    <h2>Links to other sites</h2>
+    <p>Links to other sites are there for convenience. I don’t control those sites and am not responsible for them.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the State of Indiana, USA.</p>
+
+    <h2>Changes</h2>
+    <p>I may update these terms from time to time. The date at the top shows the latest version.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .phead { padding-block: 3rem 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .prose { padding-bottom: 2rem; }
+</style>

@@ -2,6 +2,11 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — Butterfield LLC, privacy and terms
+
+- Footer copyright is now Butterfield LLC, with links to new `/privacy/` and
+  `/terms/` pages. The contact form note links to privacy.
+
 ## 2026-12-06 — Menu highlight fixes
 
 - Folded menu (tablet/phone): hover now animates, with a coral bar that grows
