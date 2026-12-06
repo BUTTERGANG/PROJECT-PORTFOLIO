@@ -195,3 +195,15 @@ shell kills itself.
   written agreement, an as-is disclaimer, and Indiana law. These are plain-language
   drafts, not lawyer-reviewed.
 
+## npm lockfile and CI (2026-12-06)
+
+- Replit's npm registry is its internal mirror
+  (`http://package-firewall.replit.internal/npm/`), and `npm install` here
+  writes that host into `package-lock.json`. GitHub Actions can't resolve it,
+  so `npm ci` fails with ENOTFOUND. CI now rewrites it to
+  `https://registry.npmjs.org/` before installing. Committing the lockfile
+  with public URLs is still preferred:
+  `sed -i 's#http://package-firewall.replit.internal/npm/#https://registry.npmjs.org/#g' portfolio-site/package-lock.json`
+- Pushing from Replit: plain `git push` fails auth. Use
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential' push`.
+
