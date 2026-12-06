@@ -1,26 +1,31 @@
 /* ============================================================================
    Design tokens — one system, dark-mode default, light supported.
-   Warm ink-and-paper base + one amber accent. Headings in a book serif, body
+   Deep-ink base + a "film grade" accent: teal for actions and links,
+   amber kept for the small italic asides (eyebrows, chapter numbers). Headings in a book serif, body
    in a humanist sans; mono is reserved for real technical labels (chips, code)
    so the site reads like a person talking, not a dashboard.
    ========================================================================== */
 
 :root {
-  /* dark is the default theme */
-  --bg:        #171411;   /* warm charcoal, like lamplight rather than a terminal */
-  --bg-raised: #201c18;
-  --bg-inset:  #1b1815;
-  --border:    #2f2924;
-  --border-strong: #433a31;
+  /* dark is the default theme: "deep ink", a blue-black like a darkroom at
+     night. Cool, so the teal glows; no brown anywhere. */
+  --bg:        #0c1220;
+  --bg-raised: #131a29;
+  --bg-inset:  #0f1624;
+  --border:    #1f2939;
+  --border-strong: #2e3a4f;
 
-  --text:      #f0e9df;   /* cream, not blue-white */
-  --text-dim:  #b8ad9e;
-  --text-faint:#938878;     /* ≥4.5:1 on --bg (WCAG AA normal text) */
+  --text:      #e9eef4;
+  --text-dim:  #a8b3c1;
+  --text-faint:#8390a1;     /* ≥4.5:1 on --bg (WCAG AA normal text) */
 
-  --accent:      #e9a04b;   /* amber — decorative / on dark */
-  --accent-soft: #e9a04b1f;
-  --accent-text: #f3c07f;
-  --accent-label:#eaa452;   /* small amber labels; darkened for light theme below */
+  --accent:      #4fb3a5;   /* teal: buttons, chips, focus */
+  --accent-soft: #4fb3a51f;
+  --accent-text: #8fd6c9;   /* links, highlighted words */
+  --accent-ink:  #0c1f1c;   /* text on an --accent fill */
+  --accent-label:#f2b161;   /* amber: italic asides, header wordmark, current page */
+  --brand:       #f2b161;   /* AB badge fill, same in both themes */
+  --brand-ink:   #0c1220;
 
   --live:    #3fb950;       /* live demo / working */
   --info:    #58a6ff;       /* case-study-only */
@@ -42,27 +47,28 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #fbfaf7;
+  --bg:        #f6f8fb;
   --bg-raised: #ffffff;
-  --bg-inset:  #f2efe9;
-  --border:    #e4ddd1;
-  --border-strong: #cfc6b6;
+  --bg-inset:  #edf1f6;
+  --border:    #dbe2ea;
+  --border-strong: #c3cdd9;
 
-  --text:      #1b1e23;
-  --text-dim:  #4d5560;
-  --text-faint:#6b7480;     /* ≥4.5:1 on light --bg (WCAG AA normal text) */
+  --text:      #101820;
+  --text-dim:  #425061;
+  --text-faint:#5c6878;     /* ≥4.5:1 on light --bg (WCAG AA normal text) */
 
-  --accent:      #c77b0a;
-  --accent-soft: #c77b0a18;
-  --accent-text: #a8650a;
-  --accent-label:#8f5600;   /* ≥4.5:1 on light --bg for small .eyebrow/badge text */
+  --accent:      #1f7a6f;
+  --accent-soft: #1f7a6f18;
+  --accent-text: #17665c;
+  --accent-ink:  #ffffff;
+  --accent-label:#c2410c;   /* orange, not brown: 4.9:1 on light --bg */
 
   --live: #1a7f37;
   --info: #0969da;
   --warn: #9a6700;
   --private: #8250df;
 
-  --shadow: 0 1px 2px rgba(60,40,20,.06), 0 10px 30px -12px rgba(60,40,20,.14);
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 30px -12px rgba(16,24,40,.16);
 }
 
 * { box-sizing: border-box; }
@@ -162,7 +168,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .btn:hover { border-color: var(--accent); text-decoration: none; }
 .btn:active { transform: translateY(1px); }
-.btn--accent { background: var(--accent); color: #1a1200; border-color: var(--accent); }
+.btn--accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn--accent:hover { filter: brightness(1.08); }
 
 /* ── Grids ─────────────────────────────────────────────────────────────── */
@@ -228,7 +234,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skip-link {
   position: absolute; left: 8px; top: -48px; z-index: 100;
   padding: .55em 1em; border-radius: var(--radius-sm);
-  background: var(--accent); color: #1a1200; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
   transition: top .15s ease;
 }
 .skip-link:focus { top: 8px; text-decoration: none; }

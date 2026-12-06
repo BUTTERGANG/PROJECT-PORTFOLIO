@@ -2,6 +2,62 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — Deep ink palette, visitor guidance, header button
+
+- **Palette:** warm charcoal → "deep ink" blue-black (`#0c1220`); light mode
+  is cool off-white. Brown is gone: borders, greys and shadows are cool, and
+  amber in light mode is orange `#c2410c` instead of brown `#8f5600`. Teal
+  accent unchanged. All text tokens rechecked for AA (dark: text 16:1, dim
+  8.9:1, faint 5.8:1; light: faint 5.3:1, orange 4.9:1). Favicon recoloured.
+- **"What brings you here?"** on the homepage under the hero: three cards
+  (hiring / booking a shoot / seeing projects) with icons.
+- **"Where to next?"** at the end of every page except home and contact: a
+  "Get in touch" button plus the other two paths.
+- **Header "Get in touch" button** (filled teal) replaces the Contact link.
+  Below 560px it sits at the bottom of the open menu. The hamburger menu now
+  starts at 1080px.
+- **AB badge movement:** a teal→amber ring slowly turns around it, spins
+  faster on hover, and the badge spins in on page load. Off under reduced
+  motion.
+- `aria-current="page"` on the current nav link.
+- Fixed the footer's missing space before the email ("hear it.alex@…").
+
+## 2026-12-06 — Header: wordmark + easier-to-read menu
+
+- Name is now a wordmark: "AB" monogram in an amber disc, "Alex *Butterfield*"
+  in the book serif (surname italic amber). Tilts slightly on hover.
+- Menu links: full-contrast text instead of dim, 1rem instead of .9rem, 44px
+  tap targets (48px in the phone menu). Current page = amber, bold, underlined.
+- Theme and menu buttons 34px → 44px, with full-ink icons and stronger borders.
+- Header accents are amber rather than teal (amber stays the colour of
+  "notes and wayfinding"; teal is for actions and links).
+- Phone menu now kicks in below 1000px (was 680). Between 680 and 1000 the
+  bigger menu wrapped onto two or three lines.
+- Fixed 24px of empty space under the closed phone menu.
+
+## 2026-12-06 — "Film grade" accent
+
+Accent moved from amber to teal (dark `#4fb3a5` / light `#1f7a6f`); amber stays
+for the italic asides via `--accent-label`. New `--accent-ink` token for text on
+accent fills (buttons, skip link): dark in dark mode, white in light. All pass
+AA: link text 11.0:1 dark / 6.5:1 light, button text 7.3:1 / 5.2:1. This also
+fixes the old light-theme link colour, which was 4.4:1. Checked in headless
+Chromium at 1280 and 390, dark and light, on home, photography and contact.
+
+## 2026-12-06 — Notes caught up with the AgentMail contact server
+
+The contact form no longer uses Web3Forms. `portfolio-site/server/server.mjs`
+serves the build and handles `POST /api/contact`, sending the inquiry to
+`alex@alexbutterfield.com` and a short auto-reply to the visitor through
+AgentMail. The Replit deployment moved from Static to Autoscale for this, and
+`AGENTMAIL_KEY` is set as a deployment secret.
+
+- `FINDINGS.md` and `PLAN.md` updated: they still described Web3Forms and a
+  "no server, no forms" static site.
+- Removed the stray `your` file (third time) and the unused `unpackerr` nix
+  package from `.replit`.
+- Photography's top "Book a shoot" button no longer opens `/contact/` in a new tab.
+
 ## 2026-12-05 — Design pass: warmer, more personal + repo cleanup
 
 The site read like a GitHub dashboard (slate `#0d1117`, monospace uppercase
@@ -32,9 +88,8 @@ anymore. Photography booking CTAs go to `/contact/`, and the LA Media links were
 dropped from the footer, the contact list and `/business/`.
 
 Contact page rebuilt around a message form: pick a reason (hiring / shoot /
-project / hi), name, email, message. It emails `alex@alexbutterfield.com` through
-Web3Forms once `WEB3FORMS_KEY` is set in `src/data/contact.ts`. Until then it
-opens the visitor's mail app pre-filled. Works without JS, has a honeypot, and
+project / hi), name, email, message. (First wired to Web3Forms; replaced the
+same day by our own server, see the 2026-12-06 entry.) Works without JS, has a honeypot, and
 `?topic=` deep links preselect the reason (photography's "Book a shoot" →
 `shoot`, Next Chapter → `hiring`). Direct channels and the resume note sit beside it.
 Verified headless: 10/10 checks (preselect, validation, fallback, mocked

@@ -8,7 +8,7 @@ changed; this file records the rules and gotchas behind those changes.
 > publishes every `docs/*.md` except `_TEMPLATE.md`, `_INDEX.md` and `README.md`
 > as a case study.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ---
 
@@ -29,22 +29,30 @@ Last updated: 2026-12-05
 ## Contact form
 
 - `/contact/` has a message form. Settings live in `portfolio-site/src/data/contact.ts`
-  (`CONTACT_EMAIL`, `WEB3FORMS_KEY`, `TOPICS`). Use `CONTACT_EMAIL` rather than
-  hard-coding the address.
-- The site is a **Replit static deployment** with no server, so delivery goes
-  through Web3Forms (form → email). **Until `WEB3FORMS_KEY` is set, submitting
-  opens the visitor's own mail app** with the message pre-filled. It works,
-  but it's clunkier. To go live: create a key at web3forms.com for
-  `alex@alexbutterfield.com`, paste it in `contact.ts`, rebuild. The key is
-  public by design.
-- No-JS visitors post straight to Web3Forms and get redirected back to
-  `/contact/?sent=1`, which shows the thank-you panel.
+  (`CONTACT_EMAIL`, `CONTACT_ENDPOINT`, `TOPICS`). Use `CONTACT_EMAIL` rather than
+  hard-coding the address. Keep `TOPICS` labels in sync with `TOPICS` in
+  `server/server.mjs`.
+- **Delivery is our own server, not a third-party form service.** The site is a
+  Replit **Autoscale** deployment running `portfolio-site/server/server.mjs`
+  (zero dependencies). It serves `dist/` and handles `POST /api/contact`, which
+  sends two emails through **AgentMail**: the inquiry to
+  `alex@alexbutterfield.com` (with `reply_to` set to the visitor, so Reply just
+  works) and a short auto-reply to the visitor.
+- Env: `AGENTMAIL_KEY` (required, Replit secret, set on the deployment),
+  `AGENTMAIL_INBOX_ID` (optional; defaults to the first active inbox),
+  `CONTACT_TO`, `PORT` (default 5000). Without the key the route returns 503
+  and the form shows "The form isn't configured yet" with the direct address.
+- **`/api/contact` only exists under `npm run serve`.** Under `astro dev` or
+  `astro preview` the form shows its error state. That's expected.
+- The auto-reply goes to an address a stranger typed, so it echoes nothing they
+  wrote except a sanitized first name; it's rate-capped per address and per IP.
+  Don't add their message to the auto-reply, or the form becomes a spam relay.
 - Spam: a hidden `botcheck` honeypot; bots get a fake success.
 - `?topic=hiring|shoot|project|hello` preselects the reason. Photography's
   `BOOK` uses `shoot`; Next Chapter's links use `hiring`.
 - When changing the form, rerun the headless test pattern (topic preselect,
-  validation, mailto fallback, mocked success/error, honeypot, `?sent=1`).
-  Mock `window.fetch` so nothing reaches Web3Forms.
+  validation, mocked success/error, honeypot, no-JS post). Mock `window.fetch`
+  or unset `AGENTMAIL_KEY` so nothing real gets sent.
 - **Global CSS gotcha:** `global.css` pads every `<section>`. A `<section>` used
   as a grid column (like `.cform`) needs `padding: 0`, or it drops ~80px below
   its neighbour.
@@ -53,14 +61,17 @@ Last updated: 2026-12-05
 
 - **Replit agents leave debris.** A file literally named `your` (containing
   `export PATH="$HOME/.local/bin:$PATH" shell config file`) has appeared at
-  the root twice: it was removed in `228cc84` and again on 2026-12-05. An
+  the root three times: removed in `228cc84`, on 2026-12-05 and on 2026-12-06. An
   unrelated `generated/` folder of Unpackerr/\*arr config docs came in the same
   agent commit (`45d0e5e`). If either shows up again, delete it.
 - **Replit edits `.replit` on its own.** Starting a server on a new port (e.g.
   `astro preview --port 4329`) makes Replit append a `[[ports]]` block. Revert
   it (`git checkout -- .replit`) unless you meant to add a port.
-- `.replit` also lists `unpackerr` under `[nix] packages`. It came from the
-  same agent mix-up and nothing here uses it. It's harmless but safe to remove.
+- `.replit` used to list `unpackerr` under `[nix] packages` (same agent
+  mix-up). Removed 2026-12-06; if it comes back, delete it.
+- **Deployment is Autoscale, not Static.** `.replit` `[deployment]` builds the
+  site and runs `node server/server.mjs`. Don't flip it back to Static: the
+  contact form would stop working.
 - `PLAN.md` drifts. It said "26 case studies, not deployed" months after
   launch. Update it when the roadmap actually moves.
 
@@ -90,8 +101,13 @@ Last updated: 2026-12-05
 
 The goal: read like a person talking, not a dashboard.
 
-- **Palette:** warm charcoal/cream in dark mode (`--bg #171411`, `--text
-  #f0e9df`), warm paper in light mode, one amber accent. No cool slate or blue-whites.
+- **Palette (2026-12-06): "deep ink".** Blue-black in dark mode (`--bg
+  #0c1220`, `--text #e9eef4`), cool off-white in light mode. Alex found the
+  earlier warm charcoal/cream read as brown, so keep brown/tan tones out of
+  backgrounds, borders and greys. Don't use `#0d1117` either: that's GitHub's
+  dark, the "dashboard" look the 12-05 pass moved away from.
+- **Amber in light mode is orange `#c2410c`, not dark amber.** Any amber dark
+  enough for 4.5:1 on white reads brown.
 - **Type:** `--font-serif` (book serif) for h1–h3, eyebrows, origin
   blocks and asides; `--font-sans` (humanist) for body. Both are system
   stacks, with **no web-font download**, which keeps the zero-dependency build.

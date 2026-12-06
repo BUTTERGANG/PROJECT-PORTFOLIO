@@ -2,12 +2,19 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import NextStep from '../components/NextStep.astro';
 
 const {
   title = 'Alex Butterfield — The Operator Who Builds His Own Tools',
   description = 'I run live events for a living and build the tools that make them — and the businesses behind them — better. A portfolio organized by the Build Loop.',
   ogImage = '/media/og-default.png',
+  nextStep,
 } = Astro.props;
+
+// "Where to next?" closes every page except home (it has the path picker up
+// top) and contact (it IS the next step). A page can pass nextStep={false}.
+const path = Astro.url.pathname;
+const showNext = nextStep ?? !(path === '/' || path.startsWith('/contact'));
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -51,6 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <Nav />
     <main id="main">
       <slot />
+      {showNext && <NextStep />}
     </main>
     <Footer />
 

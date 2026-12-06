@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline from '../components/Timeline.astro';
+import PathPicker from '../components/PathPicker.astro';
 import { PILLARS, chapterWord } from '../data/pillars';
 import { allProjects } from '../lib/projects';
 
@@ -47,6 +48,9 @@ const featured = projects.find((p) => p.id === 'mind-games');
       </figure>
     </div>
   </section>
+
+  <!-- Three doors: pick your path -->
+  <PathPicker />
 
   <!-- The four pillars = the narrative arc -->
   <section class="pillars">
