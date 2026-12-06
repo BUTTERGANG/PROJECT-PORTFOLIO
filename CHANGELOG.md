@@ -2,6 +2,27 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — Black HUD look, dark only
+
+- Dark mode only: light theme and the theme toggle removed.
+- Background is black (`#030405`); coral actions, amber labels.
+- Self-hosted fonts: Chakra Petch (headings, nav, buttons), IBM Plex Sans
+  (body), JetBrains Mono (eyebrows, captions, labels).
+- Terminal-style eyebrows with a blinking cursor, HUD corner brackets on
+  cards and stats, faint scanlines, coral glow on hover, sharper corners.
+- Cinematic logo: HUD reticle with chasing arcs, hover lock-on brackets,
+  idle ping and glitch, and a first-visit boot sequence (CRT power-on, scan,
+  letters decode from noise).
+- Fixed words glued together across line breaks site-wide (`compressHTML:
+  false`).
+
+## 2026-12-06 — Coral accent
+
+- Teal retired. Coral is the action/link colour: dark `#ff6b4a` (text
+  `#ff9b82`, dark ink on buttons), light `#c4302b` (text `#b02a22`, white on
+  buttons). Amber stays for asides, the wordmark and the AB badge. All pairs
+  pass WCAG AA.
+
 ## 2026-12-06 — Deep ink palette, visitor guidance, header button
 
 - **Palette:** warm charcoal → "deep ink" blue-black (`#0c1220`); light mode

@@ -57,7 +57,7 @@ const featured = projects.find((p) => p.id === 'mind-games');
     <div class="wrap">
       <div class="pillars__grid reveal-group">
         {PILLARS.map((p, i) => (
-          <a class="pillar card" href={p.slug} style={`--i:${i}`}>
+          <a class="pillar card hud" href={p.slug} style={`--i:${i}`}>
             <span class="pillar__num">Chapter {chapterWord(p.num)}</span>
             <h2 class="pillar__label">{p.label}</h2>
             <p class="pillar__tag">{p.tagline}</p>
@@ -103,8 +103,8 @@ const featured = projects.find((p) => p.id === 'mind-games');
     border: 6px solid var(--bg-raised);
   }
   .hero__photo figcaption {
-    margin-top: .8rem; font-family: var(--font-serif); font-style: italic;
-    font-size: .95rem; line-height: 1.45; color: var(--text-dim);
+    margin-top: .8rem; font-family: var(--font-mono);
+    font-size: .78rem; line-height: 1.45; color: var(--text-dim);
     transform: rotate(-1.2deg);
   }
   @media (max-width: 860px) {
@@ -125,7 +125,7 @@ const featured = projects.find((p) => p.id === 'mind-games');
   .pillars__grid { display: grid; gap: var(--gap); grid-template-columns: repeat(2, 1fr); }
   .pillar { padding: 1.5rem 1.5rem 1.3rem; display: grid; gap: .5rem; align-content: start; transition: border-color .15s, transform .1s; }
   .pillar:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
-  .pillar__num { font-family: var(--font-serif); font-style: italic; color: var(--accent-label); font-size: 1rem; }
+  .pillar__num { font-family: var(--font-mono); color: var(--accent-label); font-size: .82rem; letter-spacing: .06em; }
   .pillar__label { margin: 0; color: var(--text); }
   .pillar__tag { margin: 0; font-weight: 600; color: var(--accent-text); font-size: .98rem; }
   .pillar__teaser { margin: .2rem 0 0; font-size: .92rem; }

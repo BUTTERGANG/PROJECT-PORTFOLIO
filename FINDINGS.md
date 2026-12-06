@@ -97,25 +97,47 @@ Last updated: 2026-12-06
   token, re-check it against both `--bg` and `--bg-raised`. Current dark values:
   text 15.2:1, dim 8.3:1, faint 5.3:1, accent-text 11.1:1.
 
-## Design system (after the 2026-12-05 "humanistic" pass)
+## Design system (2026-12-06: black "HUD" pass)
 
-The goal: read like a person talking, not a dashboard.
+Alex's direction: **dark mode only, black background, a digital sci-fi feel**
+(he named The Matrix, Ex Machina, Dead Space, Mass Effect). Evoke the genre,
+never copy any of them (no Matrix rain, no game logos, fonts or UI).
 
-- **Palette (2026-12-06): "deep ink".** Blue-black in dark mode (`--bg
-  #0c1220`, `--text #e9eef4`), cool off-white in light mode. Alex found the
-  earlier warm charcoal/cream read as brown, so keep brown/tan tones out of
-  backgrounds, borders and greys. Don't use `#0d1117` either: that's GitHub's
-  dark, the "dashboard" look the 12-05 pass moved away from.
-- **Amber in light mode is orange `#c2410c`, not dark amber.** Any amber dark
-  enough for 4.5:1 on white reads brown.
-- **Type:** `--font-serif` (book serif) for h1–h3, eyebrows, origin
-  blocks and asides; `--font-sans` (humanist) for body. Both are system
-  stacks, with **no web-font download**, which keeps the zero-dependency build.
-- **Monospace is for real technical labels only:** chips, code, prices. Don't
-  use it for section labels.
-- **Labels speak in sentence case.** `.eyebrow` is serif italic, never
-  UPPERCASE MONO. Pillars are "Chapter one…four" (`chapterWord()` in
-  `src/data/pillars.ts`), not "Pillar 01".
+- **Dark only.** No light theme, no theme toggle, no `data-theme`.
+  `color-scheme: dark`, `theme-color #030405`. Don't bring light mode back.
+- **Palette:** `--bg #030405` (black with a hair of cool), raised `#0a0d10`,
+  borders `#1a2027` / `#2b333d`, text `#e6edf3`, dim `#9aa5b1`, faint
+  `#7b8794` (AA). Keep brown/tan out. Not `#0d1117` (GitHub's dark).
+- **Accent: coral** `#ff6b4a` for actions/links/focus (`--accent-text
+  #ff9b82`), dark ink `#1a0c08` on coral fills (white fails). **Amber**
+  `#f2b161` for labels, wordmark, current page, AB badge. Coral and amber
+  look alike to red-green colour-blind visitors: never let colour alone tell
+  them apart. `--glow` is a soft coral bloom for hover and stat numbers.
+- **Type (self-hosted via @fontsource, imported in BaseLayout, latin only):**
+  Chakra Petch = `--font-display` for headings, nav, buttons (nav and
+  buttons uppercase, tracked); IBM Plex Sans = `--font-sans` for body;
+  JetBrains Mono = `--font-mono` for eyebrows, captions, labels, chips.
+- **Eyebrow** is a terminal readout: mono, `// ` prefix, blinking block
+  cursor (static under reduced motion). Pillars stay "Chapter one…four".
+- **HUD touches:** `.hud` adds coral corner brackets to a box (path cards,
+  pillar cards; `.stat` gets them too). A faint fixed scanline overlay sits on
+  `body::after` (`pointer-events: none`). Radii are sharp: 6px / 4px.
+- **Logo (`.logo` in Nav.astro):** an SVG reticle around the AB badge: ticked
+  outer ring, two chasing arcs (coral, amber), hover "target lock" brackets,
+  idle ping every 7s, rare one-frame glitch. **Boot sequence** on the first
+  page of a visit only (`html.boot`, set from sessionStorage `ab-boot` in
+  BaseLayout): rings draw in, CRT power-on, scan bar, letters decode from
+  noise (JS, `[data-scramble]`), ping. A 2.5s fallback always restores the
+  real text. All motion off under reduced motion.
+- **Headless can't show it:** headless Chrome never starts the composited
+  animations or rAF here, so the boot looks frozen. To check frames, inject
+  `animation-play-state: paused` with negative `animation-delay` per element.
+  Use `.logo *{animation:none}` for the rest state.
+- **Nav fit:** five uppercase links + CTA just fit at 1081px. Adding a link or
+  widening tracking means re-checking the 1080 breakpoint. The sliding
+  indicator re-measures on `document.fonts.ready`.
+- **`compressHTML: false`** in astro.config: Astro 7's compression glued words
+  across line breaks ("tool in<a>Builder" became "inBuilder").
 - **Origin ("Why I built it") emphasis is color, not weight.** The docs bold
   most of each origin sentence (it's a fill-in template), so `<strong>` there is
   full ink at normal weight and the glue words are dim. Bold at that density
@@ -124,7 +146,7 @@ The goal: read like a person talking, not a dashboard.
   Alex.", "I read and answer everything myself"). Avoid third-person taglines
   like "the operator who builds his own tools" in visible copy.
 - **Show a person.** The homepage hero carries one of Alex's own photos with a
-  short italic caption. Prefer real work over stock or decorative imagery.
+  short mono caption. Prefer real work over stock or decorative imagery.
 
 ### Open design ideas (not yet done)
 

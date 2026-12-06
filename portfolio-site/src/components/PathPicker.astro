@@ -8,7 +8,7 @@ import { PATHS, PATH_ICONS } from '../data/paths';
     <h2 id="paths-title" class="paths__title">What brings you here?</h2>
     <div class="paths__grid">
       {PATHS.map((p) => (
-        <a class="path" href={p.href}>
+        <a class="path hud" href={p.href}>
           <span class="path__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={PATH_ICONS[p.icon]}></svg>
           </span>
@@ -38,7 +38,7 @@ import { PATHS, PATH_ICONS } from '../data/paths';
     background: var(--accent-soft); color: var(--accent-text); margin-bottom: .3rem;
   }
   .path__icon svg { width: 24px; height: 24px; }
-  .path__q { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+  .path__q { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
   .path__blurb { color: var(--text-dim); font-size: .98rem; line-height: 1.5; }
   .path__go { margin-top: .4rem; font-weight: 700; color: var(--accent-text); }
   .path:hover .path__go span { display: inline-block; transform: translateX(3px); transition: transform .2s ease; }

@@ -12,6 +12,9 @@ export default defineConfig({
   output: 'static',
   integrations: [sitemap()],
   build: { format: 'directory' },
+  // Astro 7's HTML compression drops the line break between text and a tag
+  // ("tool in\n<a>" became "tool in<a>"), gluing words together site-wide.
+  compressHTML: false,
   // Replit's preview proxies through a per-workspace *.worf.replit.dev host that
   // changes per Repl/fork — the dev server's host check rejects it by default.
   server: { allowedHosts: true },

@@ -1,4 +1,13 @@
 ---
+import '@fontsource/chakra-petch/latin-500.css';
+import '@fontsource/chakra-petch/latin-600.css';
+import '@fontsource/chakra-petch/latin-700.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -19,14 +28,15 @@ const showNext = nextStep ?? !(path === '/' || path.startsWith('/contact'));
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#030405" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -40,15 +50,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Set theme + mark JS-enabled before paint (avoids theme flash, and lets
+    <!-- Mark JS-enabled before paint (lets
          reveal animations hide their initial state ONLY when JS can un-hide it —
          no-JS visitors never get `.js`, so they see the final visible state). -->
     <script is:inline>
       (function () {
         document.documentElement.classList.add('js');
+        // Logo boot sequence plays on the first page of a visit only.
         try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+          if (!sessionStorage.getItem('ab-boot')) {
+            document.documentElement.classList.add('boot');
+            sessionStorage.setItem('ab-boot', '1');
+          }
         } catch (e) {}
       })();
     </script>
