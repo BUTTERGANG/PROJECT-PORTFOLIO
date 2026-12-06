@@ -2,6 +2,14 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-06 — Menu highlight fixes
+
+- Folded menu (tablet/phone): hover now animates, with a coral bar that grows
+  in plus a slight nudge. Before, it snapped with no animation.
+- Desktop: the highlight box no longer slides in from the left edge on every
+  load or resize. It no longer doubles up with the link's own hover
+  background, and the current-page underline matches the word width.
+
 ## 2026-12-06 — "Builder" renamed "Software"
 
 - Menu, footer, page heading, homepage chapter card and project breadcrumbs

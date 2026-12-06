@@ -193,13 +193,19 @@ const onContact = path.startsWith('/contact');
   /* Current page: amber text + a thick amber underline, so it isn't colour alone. */
   .nav__link.is-active { color: var(--accent-label); font-weight: 700; }
   .nav__link.is-active::after {
-    content: ""; position: absolute; left: .75em; right: .75em; bottom: 6px;
+    content: ""; position: absolute; left: .6em; right: .6em; bottom: 6px;
     height: 3px; border-radius: 2px; background: var(--accent-label);
   }
 
+  /* With JS on desktop, the sliding box is the hover highlight; the link's
+     own background would double it. */
+  @media (min-width: 1081px) {
+    html.js .nav__link:hover, html.js .nav__link:focus-visible { background: transparent; }
+  }
+  .nav__indicator.no-anim { transition: none; }
   .nav__indicator {
     position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0;
-    border-radius: 10px; background: var(--bg-inset); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--bg-inset); border: 1px solid var(--border-strong);
     pointer-events: none; z-index: 0;
     transition: transform .3s cubic-bezier(.2,.7,.2,1), width .3s cubic-bezier(.2,.7,.2,1),
                 height .2s ease, opacity .2s ease;
@@ -249,6 +255,17 @@ const onContact = path.startsWith('/contact');
     .nav__indicator { display: none; }
     .nav__link { padding: 0 .75em; font-size: 1.1rem; min-height: 48px; }
     .nav__link.is-active::after { left: 0; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; }
+    /* Hover/focus highlight in the folded menu: a coral bar grows in at the
+       left edge (the current page keeps its amber bar). */
+    .nav__link::before {
+      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px;
+      border-radius: 2px; background: var(--accent); transform: scaleY(0);
+      transition: transform .2s cubic-bezier(.2,.7,.2,1);
+    }
+    .nav__link:hover::before, .nav__link:focus-visible::before { transform: scaleY(1); }
+    .nav__link.is-active::before { display: none; }
+    .nav__link:hover, .nav__link:focus-visible { padding-left: 1em; }
+    .nav__link { transition: color .15s ease, background-color .15s ease, padding .2s cubic-bezier(.2,.7,.2,1); }
     .nav__brand-name { font-size: 1.15rem; }
 
     html.js .nav__panel {
@@ -264,8 +281,9 @@ const onContact = path.startsWith('/contact');
     @media (prefers-reduced-motion: no-preference) {
       html.js .nav__link {
         opacity: 0; transform: translateX(-8px);
-        transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1);
-        transition-delay: calc(var(--i, 0) * 45ms);
+        transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1),
+                    color .15s ease, background-color .15s ease, padding .2s cubic-bezier(.2,.7,.2,1);
+        transition-delay: calc(var(--i, 0) * 45ms), calc(var(--i, 0) * 45ms), 0s, 0s, 0s;
       }
       html.js .nav__panel.is-open .nav__link { opacity: 1; transform: none; }
     }
@@ -377,6 +395,14 @@ const onContact = path.startsWith('/contact');
     function restIndicator() {
       place(linksNav.querySelector('.nav__link.is-active'));
     }
+    // Snap into place with no slide (first paint, resize, fonts landing);
+    // the slide is only for moving between links.
+    function snapIndicator() {
+      indicator.classList.add('no-anim');
+      restIndicator();
+      void indicator.offsetWidth;
+      indicator.classList.remove('no-anim');
+    }
     if (indicator && links.length) {
       links.forEach(function (a) {
         a.addEventListener('mouseenter', function () { place(a); });
@@ -386,10 +412,10 @@ const onContact = path.startsWith('/contact');
       linksNav.addEventListener('focusout', function (e) {
         if (!linksNav.contains(e.relatedTarget)) restIndicator();
       });
-      requestAnimationFrame(restIndicator);
-      window.addEventListener('resize', restIndicator);
+      requestAnimationFrame(snapIndicator);
+      window.addEventListener('resize', snapIndicator);
       // Web fonts change link widths after first paint: measure again once they land.
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(restIndicator);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapIndicator);
     }
 
     // ---- Scroll-compact header ----

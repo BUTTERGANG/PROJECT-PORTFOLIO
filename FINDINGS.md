@@ -133,6 +133,12 @@ never copy any of them (no Matrix rain, no game logos, fonts or UI).
   animations or rAF here, so the boot looks frozen. To check frames, inject
   `animation-play-state: paused` with negative `animation-delay` per element.
   Use `.logo *{animation:none}` for the rest state.
+- **Menu highlight:** desktop (>1080) uses the sliding `.nav__indicator`
+  box. It snaps (`.no-anim`) on load, resize and font load, and only slides
+  between links; with JS, links draw no hover background of their own. The
+  folded menu (≤1080) uses a coral left bar that grows in (`::before`). Its
+  transition list must keep colour/background/padding alongside the
+  slide-in opacity/transform, or hover stops animating.
 - **Nav fit:** five uppercase links + CTA just fit at 1081px. Adding a link or
   widening tracking means re-checking the 1080 breakpoint. The sliding
   indicator re-measures on `document.fonts.ready`.
