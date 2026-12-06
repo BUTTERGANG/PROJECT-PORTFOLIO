@@ -49,10 +49,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
 
     <!-- Tab icon: the AB reticle. SVG for modern browsers, .ico/PNG fallbacks,
-         and a square home-screen icon for iOS (it rounds the corners itself). -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+         and a square home-screen icon for iOS (it rounds the corners itself).
+         Icons are cached for a day: bump ?v= whenever the icon changes. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
     <!-- Mark JS-enabled before paint (lets
          reveal animations hide their initial state ONLY when JS can un-hide it —
