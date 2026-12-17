@@ -12,6 +12,8 @@ All notable changes to PROJECT-PORTFOLIO. Newest first.
   `# Title` (the layout renders it), replacing a CSS `display: none`.
 - Meta, Open Graph and Twitter descriptions are trimmed to 160 characters at
   a word boundary (longest was 348).
+- One-liners no longer show raw `*italic*` / `**bold**` markers (e.g. Wine's
+  "snap a bottle \*or a glass\*") in the hero, cards, meta or alt text.
 - CI runs `astro check` before the build; fixed its 7 type errors and removed
   the debug logging in `projects/[slug].astro`.
 - READMEs, PLAN.md, replit.md and the `astro.config` comment updated: 48 case
