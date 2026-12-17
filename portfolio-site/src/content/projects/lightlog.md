@@ -40,13 +40,6 @@ The quality of a photo is set before you ever press the shutter, by the light. K
 - Global location coverage via OSM Nominatim geocoding.
 - MIT-licensed, documented (`README`, `SETUP.md`, `IMPLEMENTATION.md`, `CONTRIBUTING.md`), React 18 / Node 20 / TypeScript 5.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo stays private). Open on a location, show today's timeline and the AI wizard recommendation for the current conditions.
-- **Visuals needed:** the main dashboard with sun/moon + weather; the photography timeline (golden/blue hour, twilight bands); the AI Photography Wizard recommendation card; the dynamic theme at a couple of sun positions. TODO: capture a mobile screenshot to show the mobile-first bottom-nav layout.
-
 ## Cross-links
 - Part of the Photography & LA Media cluster with [LA Media Dashboard](la-media-dashboard.md), [LA Media website](la-media-website.md), and [photo-file-copier](photo-file-copier.md).
 - Shares the **React + Radix + TanStack + Wouter + Zod + Vite** app skeleton with [LA Media Dashboard](la-media-dashboard.md) and [Mind Games](mind-games.md) — the same stack reused across builds.
-
-## Case-study angle
-Alex turned a domain problem he lives — light dictates the shot — into a tool that does real astronomical math and fuses it with live weather to output the one thing a photographer needs on location: what to dial in right now.

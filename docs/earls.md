@@ -1,7 +1,7 @@
 ---
 project: Earl's Auction Scraper & Monitor
 repo: BUTTERGANG/EARLS
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting

@@ -45,21 +45,7 @@ LA Media owns gear worth more than the shoot day pays for. Lending it out meant:
 - **Money handled properly** — upfront capture *and* a separate manual-capture hold for damage, with full or partial capture on incident.
 - **Valuation is sourced, not guessed** — replacement cost comes from live eBay active + sold listings, and the daily rate is derived from it by category.
 
-## What to show
-- **Demo:** none clickable — the app is deploy-ready (`.replit` + `replit.nix` included) but not published, and the repo stays private. This is a screenshot + recording case study.
-- **Dashboard** — revenue, utilization, most-rented gear.
-- **Rental detail** — the agreement export buttons (PDF / Word / HTML) next to the payment state.
-- **Sign page mid-signature** — canvas signature with the audit-trail fields visible (IP, device fingerprint, timestamp, consent).
-- **Price calculator** — responding live to a date change, showing the weekend rule and the weekly discount.
-- **Payments** — a Stripe PaymentIntent for the fee *and* the separate manual-capture damage hold.
-- **Reminders page** — an overdue item with its email log.
-- **Architecture diagram** — FastAPI → SQLite, with Stripe, AgentMail and the eBay Browse API on the side.
-- **Blur-sensitive:** renter names, emails, amounts, and any Stripe keys shown in Settings.
-
 ## Cross-links
 - Part of the **Photography & LA Media** cluster with the [LA Media Dashboard](la-media-dashboard.md), the [LA Media Website](la-media-website.md), [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
 - Reads like its siblings: the [LA Media Dashboard](la-media-dashboard.md) runs invoicing and contracts for the same business, and **Complete Paperwork** takes the same "turn a document into structured data" instinct in the opposite direction.
 - Pricing off live marketplace comps is the same pattern as [thrift-lens](thrift-lens.md) and [romaleos-2-tracker](romaleos-2-tracker.md).
-
-## Case-study angle
-Alex owned real gear, started lending it, and instead of writing a note in his phone he built the whole back office: valuation from live market data, a signed agreement with a hash for tamper evidence, a payment and a deposit hold on the same card, and a cron job that chases the return.

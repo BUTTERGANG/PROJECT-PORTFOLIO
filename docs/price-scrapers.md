@@ -1,7 +1,7 @@
 ---
 project: Grocery Price Scrapers
 repo: BUTTERGANG/price-scrapers
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting

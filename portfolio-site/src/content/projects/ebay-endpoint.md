@@ -37,13 +37,6 @@ eBay's Marketplace Account Deletion/Closure notifications are a hard requirement
 - Implements the full eBay compliance spec (challenge/response + ECDSA signature verification) — the part most hobby marketplace apps skip and get rejected for.
 - Security-first defaults: signed-only POSTs, negative caching, body caps, rate limiting, metadata-only dashboard.
 
-## What to show
-- **Demo:** Case-study-only (holds eBay credentials; webhook endpoint is private). A sequence diagram of the challenge + signed-notification flow is the visual.
-- **Visuals needed:** sequence diagram (eBay → GET challenge → POST signed notification → verification); a redacted dashboard screenshot showing uptime/counter.
-
 ## Cross-links
 - The compliance layer behind [romaleos-2-tracker](romaleos-2-tracker.md) and the eBay comps in [thrift-lens](thrift-lens.md) and [EARLS](earls.md).
 - Same "extract the shared service" instinct as the business-recon CRM serving multiple scrape flows.
-
-## Case-study angle
-Compliance plumbing is usually invisible until an app gets rejected. Alex implemented eBay's hardest integration requirement once — signature verification, challenge-response, negative caching — as a standalone service every future marketplace app inherits. **Security-critical infrastructure, done deliberately small.**

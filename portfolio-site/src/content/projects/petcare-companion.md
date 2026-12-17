@@ -1,7 +1,7 @@
 ---
 project: PetCare Companion
 repo: BUTTERGANG/petcare-companion
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -41,13 +41,6 @@ Pet owners need to track vaccinations, vet visits, weights, and medications — 
 - **Clean UX validated by a non-technical user** — the primary design goal.
 - **31 API routes** covering every feature module.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo is public). The per-pet dashboard showing records + weight chart is the hero.
-- **Visuals needed:** the pet dashboard with medical summary + weight trend chart; the breed browser with AKC-standard details; the vet report output.
-
 ## Cross-links
 - Shares the **PWA + FastAPI + SQLite** pattern with the [live-dj-copilot](live-dj-copilot.md) and [k9-overwatch](k9-overwatch.md).
 - The **non-technical-user design discipline** is the opposite of most portfolio projects, which is what makes it a good range signal.
-
-## Case-study angle
-PetCare Companion shows Alex can build something that his partner can actually use — not another dev-tool-facing project. The complete AKC breed dataset is genuinely valuable data work, and the clean PWA delivery means it works for the one person who actually needs it. **It's a range-broadener: domain expertise isn't always weightlifting and weddings.**

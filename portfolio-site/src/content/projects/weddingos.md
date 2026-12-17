@@ -45,13 +45,6 @@ Most wedding tech solves one piece: HoneyBook for CRM, Pixieset for galleries, C
 - **Code-split frontend to 199KB** through lazy route loading — the entire SPA loads faster than most landing pages.
 - **Full-stack from one person** — design, schema, API, contracts, payments, email, security, CI.
 
-## What to show
-- **Demo:** Deploy to a public URL once Stripe + AgentMail keys are in place (repo stays private). Until then, screenshots of each module.
-- **Visuals needed:** the couple dashboard showing all modules; the gallery view; the invoice form with partial payment controls; the CSV import merge preview; a simple architecture diagram (React → Express → Drizzle → Neon).
-
 ## Cross-links
 - Shares the **vendor-workflow domain** with [SALES-BOT](sales-bot.md) (add-on sales negotiation for wedding vendors), [WEDDING-PRICING-COMPARE](wedding-pricing-compare.md), and [Wedding Timeline Planner](wedding-timelines.md).
 - The **security hardening** pattern is used across the portfolio (see [WORKOUTFLOW](workoutflow.md) for the same discipline).
-
-## Case-study angle
-WeddingOS is the closest thing to a "this could be a real company" project in the portfolio. It replaces five separate SaaS products with one tenant, it's security-hardened for production, and it was built by one person who actually does the job every weekend. **It proves full-stack product ownership — from contracts to CX to print-store margins — in a domain Alex knows from the inside.**

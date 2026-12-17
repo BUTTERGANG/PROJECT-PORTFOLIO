@@ -1,7 +1,7 @@
 ---
 project: Bible Study App
 repo: BUTTERGANG/bible-study-app
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -33,7 +33,7 @@ Good Bible-study software exists but it's costly and bloated. I wanted the core 
 - AI assistant grounded in structured study data, not a bare chatbot.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public); note prototype status and which features are live.
+- **Demo:** Deploy to a public URL (repo stays private); note prototype status and which features are live.
 - **Visuals needed:** the study interface (passage + commentary + word study); an AI-assistant answer; the ingest pipeline diagram.
 
 ## Cross-links

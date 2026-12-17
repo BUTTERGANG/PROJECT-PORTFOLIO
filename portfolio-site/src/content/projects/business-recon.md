@@ -1,7 +1,7 @@
 ---
 project: Business Recon
 repo: BUTTERGANG/business-recon
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: deal-hunting
@@ -40,13 +40,6 @@ B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data
 - **SCRUM-tracked build** — completed through a task pipeline (task 007: retry unknown verdicts + deep crawl + CRM view) rather than ad-hoc iteration.
 - **CRM view** — structured lead table with verification confidence, enrichment status, and admin controls.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo is public). The CRM view with a populated lead table and the SMTP verification results is the hero.
-- **Visuals needed:** the CRM view showing enriched leads with verification scores; the deep-crawl results panel per company; the retry queue showing "unknown → verified" progression.
-
 ## Cross-links
 - The **data-enrichment pipeline architecture** connects to [WEDDING-PRICING-COMPARE](wedding-pricing-compare.md) (enrich raw vendors → structured DB) and [theknot-scraper](theknot-scraper.md) (enrich raw marketplace data).
 - Shares the **SMTP protocol dance** DNA with [SALES-BOT](sales-bot.md) (both leverage low-level internet protocols for business advantage).
-
-## Case-study angle
-The most "scrappy startup ops" project in the portfolio: Alex built his own ZoomInfo replacement because the real tool costs money and the data is public anyway. SMTP verification without sending mail is a genuinely underused technique, and the deep-crawl pattern shows he thinks beyond "scrape a single page." **It's a lead-sourcing engine that costs zero monthly recurring and returns verified data.**

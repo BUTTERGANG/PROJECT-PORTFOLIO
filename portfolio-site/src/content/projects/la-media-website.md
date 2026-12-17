@@ -40,13 +40,6 @@ LA Media existed as talent and a camera, not as a business a stranger could buy 
 - Client lifecycle handled end to end — login, gallery view, expiry warning email, renewal page.
 - Category pages span the studio's actual offering: portraits, sports, weddings, boudoir.
 
-## What to show
-- **Demo:** Deploy the React `client/` build to a public URL (repo stays private). Land on Home, click through Weddings/Portraits, and show the cart; a seeded demo client account can show the portal + a gallery.
-- **Visuals needed:** the home hero and a category gallery (react-photo-album + lightbox); the cart/checkout; the client portal dashboard and gallery-renewal page (blur real client names/emails and any Dropbox links); a before/after note on the Supabase → NeonDB migration. Mark client PII as blur-sensitive.
-
 ## Cross-links
 - The commercial front door to the same business whose back office is the [LA Media Dashboard](la-media-dashboard.md) — both run on NeonDB + Stripe, both did an "own-your-data" migration.
 - Part of the Photography & LA Media cluster with [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
-
-## Case-study angle
-Alex took a photography hobby and stood up the actual business around it — a bookable, paid, gallery-delivering site — and then re-platformed its entire backend (Supabase → NeonDB + Better Auth + Dropbox) on a live site without dropping the clients already using it.

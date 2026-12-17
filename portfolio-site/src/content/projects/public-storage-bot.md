@@ -33,12 +33,5 @@ Storage pricing is opaque and time-sensitive — the same unit swings in price, 
 - AI deal judgment delivered to a chat app, always-on via systemd.
 - An early, small version of the "scrape a market → AI decides" pattern.
 
-## What to show
-- **Demo:** None — it's a Telegram bot / CLI. **Case-study-only.**
-- **Visuals needed:** a Telegram screenshot of a deal verdict; a sample of the aggregated CSV; a one-line diagram (scrape → CSV → Claude → Telegram).
-
 ## Cross-links
 - Same **scrape-then-AI-judge** DNA as [POLYBOT](polybot.md) (markets), [thrift-lens](thrift-lens.md) (resale), and [Hermes](hermes.md) (delivery to chat).
-
-## Case-study angle
-A tidy proof of a repeated instinct: Alex keeps building the same useful shape — aggregate a confusing market, then let an AI give a plain buy/skip answer where he'll actually see it. POLYBOT is this idea grown up.

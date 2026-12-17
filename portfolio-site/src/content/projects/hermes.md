@@ -37,13 +37,6 @@ Most "AI agent" projects live on someone else's platform and die when the free t
 - Real migration executed in production (Telegram → Discord) without losing the pipeline.
 - Human-review loop makes the output usable by a non-engineer.
 
-## What to show
-- **Demo:** None — it's backend infrastructure on a private VPS. **Case-study-only.**
-- **Visuals needed:** a screenshot of the n8n workflow canvas (nodes visible); an example Discord summary post; a simple diagram (schedule → MCP search → summarize → deliver). Redact any keys/endpoints.
-
 ## Cross-links
 - Shares the **MCP + AI + scheduled delivery** DNA with [POLYBOT](polybot.md) (n8n workflow, Discord) and the job-market scraper that also surfaces in [JOB-HUNTER](job-hunter.md).
 - Part of the off-repo infrastructure story with [Home Infrastructure](home-infrastructure.md) and [Security Research](security-research.md).
-
-## Case-study angle
-The project that proves "builder" means infrastructure too: Alex stood up and maintains an always-on, self-hosted AI agent on his own VPS — provisioning, tool integration, channel migration, and a human-review loop included.

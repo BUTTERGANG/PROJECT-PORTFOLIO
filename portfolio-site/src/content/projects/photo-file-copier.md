@@ -1,7 +1,7 @@
 ---
 project: Photo File Copier
 repo: BUTTERGANG/photo-file-copier
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: photo
@@ -34,12 +34,5 @@ After a shoot you review the take and pick keepers. Getting just those files fro
 - Native desktop app (tkinter), not a terminal script.
 - Public and installable.
 
-## What to show
-- **Demo:** It's a desktop app, so "demo" = a short screen-recording or screenshots plus the public repo/download, not a hosted URL.
-- **Visuals needed:** the app window; a before/after of a paste → copied-selects run.
-
 ## Cross-links
 - Photo/LA Media cluster with [LIGHTLOG](lightlog.md), [la-media-dashboard](la-media-dashboard.md), and [LA-MEDIA-WEBSITE](la-media-website.md).
-
-## Case-study angle
-The clearest micro-example of the Build Loop: a repeated 5-minute annoyance in the photo workflow became a small native app that removes it entirely. Not flashy — just exactly the kind of thing an operator builds for himself.

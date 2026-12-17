@@ -1,7 +1,8 @@
 // Sync the case-study docs from ../docs into src/content/projects/.
 //
 // docs/ is the single source of truth. This copies each project markdown into
-// the Astro content collection, deriving `slug` from the filename. It also
+// the Astro content collection, deriving `slug` from the filename. Authoring
+// notes are stripped on the way (see stripInternal); docs/ keeps them. It also
 // parses each doc's "What to show" section to seed a media manifest of TODO
 // placeholders (public/media/<slug>/manifest.json) when none exists yet.
 //
@@ -52,6 +53,21 @@ function extractShotList(md) {
   return shots;
 }
 
+// Authoring notes stay in docs/ but never reach the published pages: the
+// "What to show" shot list (TODOs, blur/PII reminders), the "Case-study angle"
+// pitch line, and "> Note:" asides about the portfolio itself.
+const INTERNAL_SECTION = /^##\s+(What to show|Case-study angle)\b/i;
+function stripInternal(md) {
+  const out = [];
+  let skip = false;
+  for (const line of md.split('\n')) {
+    if (/^##\s/.test(line)) skip = INTERNAL_SECTION.test(line);
+    if (skip || /^>\s*Note:/i.test(line)) continue;
+    out.push(line);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
 async function main() {
   await fs.mkdir(CONTENT_DIR, { recursive: true });
 
@@ -71,8 +87,8 @@ async function main() {
     const fm = readFrontmatter(md);
     const slug = file.replace(/\.md$/, '');
 
-    // Copy the doc verbatim into the content collection.
-    await fs.writeFile(path.join(CONTENT_DIR, file), md, 'utf8');
+    // Copy the doc into the content collection, minus its authoring notes.
+    await fs.writeFile(path.join(CONTENT_DIR, file), stripInternal(md), 'utf8');
     copied++;
 
     // Seed a media manifest of TODO placeholders if none exists yet.

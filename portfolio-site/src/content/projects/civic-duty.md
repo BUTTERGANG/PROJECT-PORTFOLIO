@@ -44,12 +44,5 @@ Local government is where decisions actually touch your street — zoning, contr
 - Staggered nightly-to-weekly scraping across sources with different access methods, all logged for freshness tracking.
 - PDF-to-structured-data parsing, not just HTML scraping.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo stays private) with seeded/public data behind a demo login.
-- **Visuals needed:** the unified dashboard/search; a council-votes or zoning detail view; the alert-rule creation flow; a small diagram of the 3-region, ~20-source ingestion schedule.
-
 ## Cross-links
 - Shares the **Playwright scraping + scheduled ingestion** craft with [Mind Games](mind-games.md), [price-scrapers](price-scrapers.md), and [k9-overwatch](k9-overwatch.md).
-
-## Case-study angle
-Civic-tech that's really a data-engineering showcase: Alex built a self-updating pipeline that started covering one city and grew, source by source, into a 3-region platform spanning ~20 hostile municipal and county data sources with live alerting — the kind of unglamorous, reliable ingestion work that runs a real operation, and that scales cleanly when the scope grows past the original plan.

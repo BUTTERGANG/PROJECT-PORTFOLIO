@@ -1,7 +1,7 @@
 ---
 project: Photo File Copier
 repo: BUTTERGANG/photo-file-copier
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: photo
@@ -35,7 +35,7 @@ After a shoot you review the take and pick keepers. Getting just those files fro
 - Public and installable.
 
 ## What to show
-- **Demo:** It's a desktop app, so "demo" = a short screen-recording or screenshots plus the public repo/download, not a hosted URL.
+- **Demo:** It's a desktop app, so "demo" = a short screen-recording or screenshots plus a download, not a hosted URL.
 - **Visuals needed:** the app window; a before/after of a paste → copied-selects run.
 
 ## Cross-links

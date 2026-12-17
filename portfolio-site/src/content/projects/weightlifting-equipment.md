@@ -1,7 +1,7 @@
 ---
 project: Weightlifting Equipment Price Tracker
 repo: BUTTERGANG/weightlifting-equipment
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: lifting
@@ -33,17 +33,10 @@ Weightlifting equipment is sold across dozens of specialty retailers (Rogue, Rep
 - **Architecture:** Per-retailer scraper (Playwright) → intermediate `products.json` → SQLite → public dataset.
 
 ## Proof points
-- **20+ retailers instrumented** — the widest equipment price coverage in any public repository. Every major specialty retailer included.
+- **20+ retailers instrumented** — wider equipment price coverage than any public repository. Every major specialty retailer included.
 - **Public dataset** — the collected price history is committed to the repo, not behind a dashboard or login.
 - **Replit in-app scraping** — the scrapers run in a hosted environment without needing local infrastructure.
-
-## What to show
-- **Demo:** Deploy the Replit app to a public URL. The price browse page with category filters is the hero view.
-- **Visuals needed:** the browse interface showing barbell prices across retailers; a product detail view showing price history; the retailer adapter count.
 
 ## Cross-links
 - The **retailer-specific extraction** approach connects to [price-scrapers](price-scrapers.md) (grocery, same technique, different category) and the Playwright discipline shared across [EARLS](earls.md), [infra-metals-dashboard](infra-metals-dashboard.md), and [theknot-scraper](theknot-scraper.md).
 - Sits in the **weightlifting cluster** with [Mind Games](mind-games.md), [VBT-PROTOTYPE](vbt-prototype.md), and [WORKOUTFLOW](workoutflow.md) — the practical-data side of the same sport.
-
-## Case-study angle
-A direct demonstration of the "build the tool that helps me buy gear" ethos, scaled to 20+ retailers. The public dataset commitment (the data lives in the repo, not behind a login) shows Alex thinks about value beyond the code itself. **It's data collection as a public good for the lifting community.**

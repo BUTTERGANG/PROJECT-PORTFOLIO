@@ -38,13 +38,6 @@ The wedding-vendor dataset (1,734 vendors, 32,613 reviews across TheKnot and Zol
 - **Living dataset** — snapshots refresh on a schedule (2026-08-31 and 2026-09-07 shipped so far), so the numbers stay current.
 - **~11MB snapshot** — the entire national dataset ships inside the repo.
 
-## What to show
-- **Demo:** Case-study-only (gated internal tool). Screenshots of the Overview KPIs and the Ask-the-Data answer flow.
-- **Visuals needed:** the overview page with KPI cards; a filtered vendor table; an ask-the-data question with its SQL + result table.
-
 ## Cross-links
 - Built directly on the dataset from [wedding-pricing-compare](wedding-pricing-compare.md) and [theknot-scraper](theknot-scraper.md) — the interface layer of the same data story.
 - The **text-to-SQL** pattern connects to [SALES-BOT](sales-bot.md) (LLM over a fixed domain schema).
-
-## Case-study angle
-Every data pipeline needs a last mile. Alex turned a scraped database into a gated product his team can actually use — filters for the common questions, text-to-SQL for everything else, and vendor-reply filtering so the sentiment numbers stay honest.

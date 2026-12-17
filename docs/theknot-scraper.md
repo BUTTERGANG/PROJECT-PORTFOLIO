@@ -1,7 +1,7 @@
 ---
 project: TheKnot Vendor Scraper
 repo: BUTTERGANG/theknot-scraper
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting

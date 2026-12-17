@@ -1,7 +1,7 @@
 ---
 project: 3D Car Manual
 repo: BUTTERGANG/3D-CAR-MANUAL
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -32,12 +32,5 @@ Car maintenance info is fragmented — a PDF manual, YouTube, forum posts — an
 - Demonstrates range into 3D/graphics and RAG, outside Alex's usual app stack.
 - Grounded in a real object he owns and maintains.
 
-## What to show
-- **Demo:** Deploy the front end to a public URL (repo is public) so visitors can spin the model and click parts. Flag clearly which features are live vs. planned.
-- **Visuals needed:** the interactive 3D model; a part-detail panel; a diagnosis example.
-
 ## Cross-links
 - Life-admin cluster with [personal-finance-dashboard](personal-finance-dashboard.md) and [ECHO](echo.md) — all "built for my own life."
-
-## Case-study angle
-A range-stretcher: it shows Alex will reach for an unfamiliar stack (3D rendering, RAG) when the problem calls for it — here, turning his own truck into a clickable manual. Frame honestly as a prototype exploring new tech, not a finished product.

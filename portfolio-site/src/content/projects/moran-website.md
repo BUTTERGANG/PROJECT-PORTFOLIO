@@ -46,14 +46,7 @@ A working strength gym had talent, athletes, and programming — but no system. 
 - Front-of-house and back-of-house in one codebase: marketing site, approval flow, athlete portal, and full admin panel.
 - Kept shipping after launch: coach-facing trends dashboards, a public leaderboard, scheduled sync with failure alerting, a waiver-text drift guard, and automated DB backups — the kind of post-launch operational hardening that separates a real production app from a portfolio demo.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo stays private). Land on the public home page, walk through Programs and Coaches, then log into a seeded demo athlete account to show the portal and an assigned program; a seeded admin account can show the program builder and check-in sparklines.
-- **Visuals needed:** the public home hero and coaches page; the admin program builder (Block → Week → Day → Exercise) with preview mode; the check-in compliance sparklines; the approval-gated registration flow; the waiver signature/audit view. Blur real athlete names, emails, and any waiver PII as blur-sensitive.
-
 ## Cross-links
 - The client-delivered sibling of [WorkoutFlow](workoutflow.md) — both are team-programming platforms for strength coaching; WorkoutFlow is the self-driven R&D, this is the shipped-for-a-real-gym build.
 - Shares the same "public site + authenticated portal + Stripe + Postgres migration" shape as the [LA Media Website](la-media-website.md) — the client-facing web pattern, applied to a different business.
 - Part of the Weightlifting & Coaching cluster with [Mind Games](mind-games.md) and [VBT Prototype](vbt-prototype.md) — the domain expertise that makes the software correct.
-
-## Case-study angle
-Alex built and shipped a real gym's entire operating system — public site, approval-gated athlete portal, and a block-periodization program builder — with production-grade access control and a legally-defensible waiver audit trail, for a business with real athletes' data on the line.

@@ -1,7 +1,7 @@
 ---
 project: Strain Catalog
 repo: BUTTERGANG/strain-catalog
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -39,14 +39,7 @@ Cannabis strain data is scattered across SEO content farms: WikiLeaf has names a
 - **Multi-source enrichment with published coverage** — 4,800 strains, 3,089 with breeder, 2,661 with terpene profiles, 4,349 with effects.
 - **Shipped hardening in the first week** — sessions, rate limiting, XSS fixes, graceful failure paths.
 
-## What to show
-- **Demo:** The running app (strain detail with terpene bars and lineage tree is the hero).
-- **Visuals needed:** strain detail page with terpene bars + lineage tree; the similar-strains engine output; the effect browse hub; the dispensary map.
-
 ## Cross-links
 - The **multi-source enrichment pipeline with honest coverage** is the same discipline as [wedding-pricing-compare](wedding-pricing-compare.md) (3 marketplaces, deduped) and [WINE](wine.md) (OSM/TTB/WhiskeyFYI venues).
 - Leaflet map + POI data connects to [WINE](wine.md) and [k9-overwatch](k9-overwatch.md).
 - Structured-reference-over-marketing-content is the [bible-study-app](bible-study-app.md) and [petcare-companion](petcare-companion.md) (AKC breeds) pattern.
-
-## Case-study angle
-Alex took the messiest possible data domain — SEO farms, ad copy, missing lineage — and built the structured reference he wished existed, with coverage percentages published instead of hidden. **The data pipeline IS the product; the UI is just how you read it.**

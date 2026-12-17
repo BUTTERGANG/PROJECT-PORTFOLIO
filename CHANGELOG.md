@@ -2,6 +2,25 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-17 — Hide authoring notes, honest repo/demo labels, contact limits
+
+- Project pages no longer show the docs' internal sections: "What to show"
+  (shot lists, TODOs, blur/PII reminders), "Case-study angle", and the
+  "> Note:" asides. `sync-content.mjs` strips them when copying `docs/` into
+  the content collection; the docs keep them. The gallery also stops
+  rendering placeholder items, whose captions came from that shot list.
+- All 25 docs marked `visibility: public` now say `private`, matching GitHub,
+  so no page links to a repo visitors can't open. Body text and `_INDEX.md`
+  no longer call those repos public.
+- The "live demo" chip only shows when a project has a `demo_url` (2 do).
+  Others show "case study". mindgames.fit was briefly returning 500; it is
+  back up, so its button stays.
+- `robots.txt` points at the alexbutterfield.com sitemap, not the old
+  replit.app host.
+- Contact form: the per-IP limit uses the rightmost `X-Forwarded-For` entry
+  (the left part can be forged), and a global cap of 30 accepted inquiries an
+  hour / 100 a day stops a sender rotating IPs.
+
 ## 2026-12-06 — Butterfield LLC, privacy and terms
 
 - Footer copyright is now Butterfield LLC, with links to new `/privacy/` and
