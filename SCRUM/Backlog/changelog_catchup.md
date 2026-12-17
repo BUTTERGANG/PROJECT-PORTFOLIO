@@ -7,7 +7,7 @@ claimed_at: null
 updated: 2026-12-17
 ---
 
-# CHANGELOG entries for demo-video and cross-link fixes
+# CHANGELOG and README catch-up after PR #20
 
 > **Repo:** PROJECT-PORTFOLIO
 > **Area:** docs
@@ -23,4 +23,5 @@ Add after #20 merges.
 
 ## Acceptance Criteria
 
-- [ ] One entry per fix under the right date
+- [ ] One entry per fix under the right date (demo videos, cross-project links, build link check)
+- [ ] portfolio-site/README.md Commands: add `npm run check:links` and note that `npm run build` runs it (left out of chore/build-link-check to avoid a README conflict with #20)
