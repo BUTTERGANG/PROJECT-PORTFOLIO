@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# ECHO
 **One-liner:** A local-first voice journal — talk, get it transcribed and optionally summarized, track habits and mood — built so my thoughts live on my device, not on someone's server.
 
 ## Origin (the Build Loop)

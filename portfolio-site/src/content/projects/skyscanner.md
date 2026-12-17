@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Skyscanner Flight Tracker
 **One-liner:** A weekend flight-deal platform that beats Skyscanner's PerimeterX anti-bot — mobile-API PX cookie solving + residential proxies feeding a self-hosted deal tracker with price history and 200+ destination coverage.
 
 ## Origin (the Build Loop)

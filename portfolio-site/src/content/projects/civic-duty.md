@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# CivicDuty
 **One-liner:** A civic-data aggregator that grew from a single city into a 3-region platform — Fishers, Indianapolis public safety, and Hamilton County GIS — unifying council votes, procurement bids, campaign finance, zoning, court records, crime/crash/use-of-force data, 311 requests, and county parcel/school/park layers into one searchable, alerting dashboard.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Business Recon
 **One-liner:** A B2B lead discovery and enrichment pipeline — SMTP-verify emails, deep-crawl company websites, and render the results as a CRM view.
 
 ## Origin (the Build Loop)

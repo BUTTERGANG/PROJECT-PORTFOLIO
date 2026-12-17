@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Live DJ Co-Pilot
 **One-liner:** A DJ suggestion engine that reads the room and suggests next tracks, transitions, and crowd-management moves — built as a FastAPI + mobile PWA.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# PetCare Companion
 **One-liner:** A pet-care app built for non-technical pet owners — medical records, breed reference, weight tracking, and a printable vet report, all in one clean PWA.
 
 ## Origin (the Build Loop)

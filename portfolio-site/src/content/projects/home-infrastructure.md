@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Home Infrastructure & CCS Proxy
 **One-liner:** A self-run home stack — NAS, mesh VPN, backups, and a self-hosted multi-account AI proxy — debugged at the OS and network level.
 
 ## Origin (the Build Loop)

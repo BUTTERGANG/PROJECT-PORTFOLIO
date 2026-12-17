@@ -7,6 +7,7 @@
     "prebuild": "node scripts/sync-content.mjs",
     "dev": "node scripts/sync-content.mjs && ASTRO_DEV_BACKGROUND=0 astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "serve": "node server/server.mjs",
     "sync": "node scripts/sync-content.mjs"
@@ -21,5 +22,9 @@
   "allowScripts": {
     "sharp@0.34.5": true,
     "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

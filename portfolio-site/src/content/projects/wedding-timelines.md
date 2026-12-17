@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Wedding Timeline Planner
 **One-liner:** A planner that generates and formats the day-of run-of-show timeline for a wedding — the second, full rebuild of a tool I first shipped as a simple public version.
 
 ## Origin (the Build Loop)

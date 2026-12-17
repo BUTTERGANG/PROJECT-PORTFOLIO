@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Photo File Copier
 **One-liner:** A lightweight macOS desktop app that copies photo selects out of a shoot folder — by pasted shot numbers or in bulk — so culling a gallery stops meaning dragging files by hand.
 
 ## Origin (the Build Loop)

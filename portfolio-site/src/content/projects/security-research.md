@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Security Research & Pentest Tooling
 **One-liner:** A personal penetration-testing framework, custom MCP servers for Kali Linux and Metasploit, and ~18 months of hands-on bug-bounty work — 78 verified findings across 21 targets on HackerOne and public VDPs — applied security R&D, not CTF hobby work.
 
 ## Origin (the Build Loop)

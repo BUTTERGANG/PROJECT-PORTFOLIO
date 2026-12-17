@@ -9,7 +9,6 @@ tier: standard
 status: prototype
 ---
 
-# Bible Study App
 **One-liner:** A Logos-style Bible study app — commentary, word study, and an AI study assistant — built because the established software costs a fortune.
 
 ## Origin (the Build Loop)

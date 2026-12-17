@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# SALES-BOT
 **One-liner:** A sales negotiation co-pilot for wedding vendors — import a call transcript and get a report card on what you said, what the client signaled, and what to try next.
 
 ## Origin (the Build Loop)

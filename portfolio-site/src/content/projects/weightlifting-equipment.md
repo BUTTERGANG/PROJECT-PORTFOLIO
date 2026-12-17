@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Weightlifting Equipment Price Tracker
 **One-liner:** Collects pricing data from 20+ weightlifting equipment retailers — barbells, plates, racks, belts, apparel, and shoes — and makes it publicly browsable.
 
 ## Origin (the Build Loop)

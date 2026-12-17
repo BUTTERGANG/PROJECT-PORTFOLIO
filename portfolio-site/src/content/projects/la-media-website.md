@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# LA Media Website
 **One-liner:** The commercial front door for LA Media — a portraits/sports/weddings photography site with a cart and a client portal — built to turn "shooting favors for friends" into a packaged offering people can actually book and pay for.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: anchor
 status: live
 ---
 
-# Mind Games
 **One-liner:** An IWF-compliant Olympic weightlifting competition simulator, built end-to-end as a data platform on ~7,000 real USAW competition records.
 
 ## Origin (the Build Loop)

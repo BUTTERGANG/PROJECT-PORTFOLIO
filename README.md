@@ -31,8 +31,9 @@ npm run build      # runs sync-content, then astro build → dist/
 npm run dev        # local preview
 ```
 
-Ships zero client JavaScript beyond a few tiny inline scripts (theme, scroll
-reveals, a lightbox). System font stack, no framework runtime. Media is
+Ships zero client JavaScript beyond a few tiny inline scripts (logo boot
+sequence, scroll reveals, a lightbox, the photo carousel). Self-hosted fonts, no
+framework runtime. Media is
 committed as optimized WebP/WebM; `scripts/optimize-media.mjs` downscales and
 re-encodes anything the capture harness produces.
 
@@ -42,8 +43,8 @@ re-encodes anything the capture harness produces.
   (contact email, design system) and gotchas found in earlier passes.
 
 - **Pages:** `/live-execution/`, `/photography/`, `/builder/`, `/business/`,
-  `/next-chapter/`, `/contact/`, plus a `/projects/<slug>/` page for every
-  anchor/advanced case study.
+  `/next-chapter/`, `/contact/`, `/privacy/`, `/terms/`, a 404 page, plus a
+  `/projects/<slug>/` page for each of the 35 anchor/advanced case studies.
 - `/photography/` is the LA Media photo/video portfolio. Its images are
   committed WebP under `portfolio-site/public/photography/`, resized and
   re-encoded from the live LA Media site's own photo set (see

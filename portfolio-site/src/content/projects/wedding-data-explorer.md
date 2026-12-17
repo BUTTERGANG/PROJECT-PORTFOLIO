@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Wedding Data Explorer
 **One-liner:** A gated, read-only web UI over the nationwide wedding vendor dataset — browse 1,734 vendors, explore 32k+ reviews, and ask plain-English questions with text-to-SQL.
 
 ## Origin (the Build Loop)

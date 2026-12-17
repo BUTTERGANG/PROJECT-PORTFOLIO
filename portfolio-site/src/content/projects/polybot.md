@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# POLYBOT
 **One-liner:** An AI-forecaster trading bot for Polymarket that finds mispriced prediction markets and trades the edge — with a real risk manager and the discipline to stay in paper-trade mode until the data earns real money.
 
 ## Origin (the Build Loop)

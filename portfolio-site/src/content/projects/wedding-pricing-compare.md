@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Wedding Pricing Compare
 **One-liner:** A multi-source wedding vendor pricing research tool that scrapes DJ, coordinator, and photobooth pricing from TheKnot, Zola, and WeddingWire — surfacing market rates for a data-advantaged sales approach.
 
 ## Origin (the Build Loop)

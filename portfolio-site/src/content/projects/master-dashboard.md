@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Master Dashboard
 **One-liner:** A live command center for every project in this portfolio — real-time GitHub stats over Server-Sent Events, an agent-facing JSON API multiple Claude Code sessions can safely read and write concurrently, and human login + email 2FA gating the view — the tool built to manage the tools.
 
 ## Origin (the Build Loop)

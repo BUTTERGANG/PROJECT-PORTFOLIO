@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# LightLog
 **One-liner:** A photography lighting tracker that tells you exactly when and how to shoot — astronomical sun/moon math plus live weather feeding AI camera-setting recommendations.
 
 ## Origin (the Build Loop)

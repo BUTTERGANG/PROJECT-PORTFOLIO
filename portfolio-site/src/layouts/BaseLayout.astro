@@ -18,7 +18,15 @@ const {
   description = 'I run live events for a living and build the tools that make them — and the businesses behind them — better. A portfolio organized by the Build Loop.',
   ogImage = '/media/og-default.png',
   nextStep,
+  noindex = false,
 } = Astro.props;
+
+// Search engines cut descriptions at ~160 characters, so trim long ones
+// (project pages use the doc's one-liner) at a word boundary.
+const MAX_DESC = 160;
+const metaDescription = description.length <= MAX_DESC
+  ? description
+  : description.slice(0, MAX_DESC - 1).replace(/[\s,;:—–-]+\S*$/, '') + '…';
 
 // "Where to next?" closes every page except home (it has the path picker up
 // top) and contact (it IS the next step). A page can pass nextStep={false}.
@@ -33,19 +41,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="description" content={metaDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#030405" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

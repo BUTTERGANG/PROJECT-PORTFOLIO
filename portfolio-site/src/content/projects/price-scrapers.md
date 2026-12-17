@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Grocery Price Scrapers
 **One-liner:** Automated price collection across fourteen Indianapolis-area grocery retailers — each one reverse-engineered with the specific technique that store's site actually requires, including a Trader Joe's scraper that beats an Akamai WAF — into a PostgreSQL database for trend tracking and cross-retailer comparison.
 
 ## Origin (the Build Loop)

@@ -10,7 +10,7 @@ const links = [
 // Contact isn't a plain link: it's the filled "Get in touch" button, the one
 // action we want every visitor to see.
 const path = Astro.url.pathname;
-const isActive = (href) => path === href || (href !== '/' && path.startsWith(href));
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const onContact = path.startsWith('/contact');
 ---
 <header class="nav" id="site-nav">

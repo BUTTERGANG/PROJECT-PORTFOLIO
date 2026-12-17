@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Job Hunter
 **One-liner:** A personal job-hunting dashboard that scrapes five job boards, AI-ranks every listing, benchmarks the pay against government wage data, and pings me on Discord when a good one lands — the Build Loop pointed straight at my own career.
 
 ## Origin (the Build Loop)

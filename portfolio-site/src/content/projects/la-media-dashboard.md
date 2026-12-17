@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# LA Media Dashboard
 **One-liner:** The operating system for a two-person photo/video business — projects, invoicing, contracts, proposals, and CRM — built to replace the pile of spreadsheets and HoneyBook that were running the studio.
 
 ## Origin (the Build Loop)

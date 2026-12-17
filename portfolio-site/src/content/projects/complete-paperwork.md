@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# DJ Ops — Paperwork Digitizer
 **One-liner:** A mobile-first PWA that photographs a physical event contract or run-of-show sheet and extracts the details into a searchable database with Claude Vision — so "where's that paperwork?" stops being a question I ask mid-event.
 
 ## Origin (the Build Loop)

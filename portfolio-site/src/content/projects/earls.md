@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Earl's Auction Scraper & Monitor
 **One-liner:** A Playwright scraper that watches every lot at Earl's live auctions, tracks each bid over time, looks up the retail price, and tells me the actual dollars-and-percent savings — so I know which lots are a real deal before I bid.
 
 ## Origin (the Build Loop)

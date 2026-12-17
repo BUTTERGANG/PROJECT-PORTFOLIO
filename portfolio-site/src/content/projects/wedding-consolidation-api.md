@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# Wedding Consolidation API
 **One-liner:** The backend that collapses a wedding vendor's 4–5 tool stack — CRM, galleries/delivery, file storage, email — into one multi-org service, with vendors bringing their own Dropbox, their own branded email templates, and their own gear inventory.
 
 ## Origin (the Build Loop)

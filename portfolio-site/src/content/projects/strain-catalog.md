@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Strain Catalog
 **One-liner:** A cannabis strain catalog with genetic lineage trees, terpene profiles, effect browsing, and a dispensary map — 4,800 strains enriched from a four-source data pipeline with 59K genetic relationships.
 
 ## Origin (the Build Loop)

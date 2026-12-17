@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Indiana Jobs Data
 **One-liner:** A knowledge base and analytics pipeline for the daily Indiana job market — structured data from multiple job boards, trend analysis, and DOCX-ready reports.
 
 ## Origin (the Build Loop)
