@@ -47,6 +47,6 @@ A working strength gym had talent, athletes, and programming — but no system. 
 - Kept shipping after launch: coach-facing trends dashboards, a public leaderboard, scheduled sync with failure alerting, a waiver-text drift guard, and automated DB backups — the kind of post-launch operational hardening that separates a real production app from a portfolio demo.
 
 ## Cross-links
-- The client-delivered sibling of [WorkoutFlow](workoutflow.md) — both are team-programming platforms for strength coaching; WorkoutFlow is the self-driven R&D, this is the shipped-for-a-real-gym build.
-- Shares the same "public site + authenticated portal + Stripe + Postgres migration" shape as the [LA Media Website](la-media-website.md) — the client-facing web pattern, applied to a different business.
-- Part of the Weightlifting & Coaching cluster with [Mind Games](mind-games.md) and [VBT Prototype](vbt-prototype.md) — the domain expertise that makes the software correct.
+- The client-delivered sibling of [WorkoutFlow](/projects/workoutflow/) — both are team-programming platforms for strength coaching; WorkoutFlow is the self-driven R&D, this is the shipped-for-a-real-gym build.
+- Shares the same "public site + authenticated portal + Stripe + Postgres migration" shape as the [LA Media Website](/projects/la-media-website/) — the client-facing web pattern, applied to a different business.
+- Part of the Weightlifting & Coaching cluster with [Mind Games](/projects/mind-games/) and [VBT Prototype](/projects/vbt-prototype/) — the domain expertise that makes the software correct.

@@ -13,7 +13,7 @@ status: live
 **One-liner:** A B2B lead discovery and enrichment pipeline — SMTP-verify emails, deep-crawl company websites, and render the results as a CRM view.
 
 ## Origin (the Build Loop)
-> Because I **needed to find and qualify B2B leads without paying for ZoomInfo or Lusha**, I kept hitting **the fact that every lead-generation tool is $100+/month and the underlying data is mostly public — you just have to find it on the right three pages**, so I built **a pipeline that SMTP-verifies email addresses, deep-crawls company sites, and presents the enrichment as a CRM view**, that **takes a raw lead and returns a research file ready to send. It taught me **that most business data is "public but not published" — it lives on an about-us page, a LinkedIn profile, or a PDF that Google crawled three years ago.**
+> Because I **needed to find and qualify B2B leads without paying for ZoomInfo or Lusha**, I kept hitting **the fact that every lead-generation tool is $100+/month and the underlying data is mostly public — you just have to find it on the right three pages**, so I built **a pipeline that SMTP-verifies email addresses, deep-crawls company sites, and presents the enrichment as a CRM view**, that **takes a raw lead and returns a research file ready to send**. It taught me **that most business data is "public but not published" — it lives on an about-us page, a LinkedIn profile, or a PDF that Google crawled three years ago.**
 
 ## The problem
 B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data is often stale. The raw information — company size, funding, tech stack, recent hires, email format — is public on the company's own website, LinkedIn, and industry directories. The work is finding it, verifying it, and formatting it. I wanted to enter a company name and get back a complete lead file without paying per-record.
@@ -41,5 +41,5 @@ B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data
 - **CRM view** — structured lead table with verification confidence, enrichment status, and admin controls.
 
 ## Cross-links
-- The **data-enrichment pipeline architecture** connects to [WEDDING-PRICING-COMPARE](wedding-pricing-compare.md) (enrich raw vendors → structured DB) and [theknot-scraper](theknot-scraper.md) (enrich raw marketplace data).
-- Shares the **SMTP protocol dance** DNA with [SALES-BOT](sales-bot.md) (both leverage low-level internet protocols for business advantage).
+- The **data-enrichment pipeline architecture** connects to [WEDDING-PRICING-COMPARE](/projects/wedding-pricing-compare/) (enrich raw vendors → structured DB) and [theknot-scraper](/projects/theknot-scraper/) (enrich raw marketplace data).
+- Shares the **SMTP protocol dance** DNA with [SALES-BOT](/projects/sales-bot/) (both leverage low-level internet protocols for business advantage).

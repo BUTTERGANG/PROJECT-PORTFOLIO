@@ -46,5 +46,5 @@ Earl's runs live online auctions where prices move as people bid. The whole game
 - Exports to **CSV and JSON** for offline sorting of the best deals.
 
 ## Cross-links
-- Shares the **scrape → resolve a comp → compute savings** shape with [price-scrapers](price-scrapers.md) (grocery prices across stores) and the retail-comparison half of [thrift-lens](thrift-lens.md).
-- Real-browser rendering of a JavaScript-heavy site is the same core challenge taken much further in [TheKnot scraper](theknot-scraper.md).
+- Shares the **scrape → resolve a comp → compute savings** shape with [price-scrapers](/projects/price-scrapers/) (grocery prices across stores) and the retail-comparison half of [thrift-lens](/projects/thrift-lens/).
+- Real-browser rendering of a JavaScript-heavy site is the same core challenge taken much further in [TheKnot scraper](/projects/theknot-scraper/).

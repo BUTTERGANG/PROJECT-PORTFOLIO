@@ -42,6 +42,6 @@ WeddingOS handles the vendor-facing UI. But vendors still need: file storage (Dr
 - **Designed as a platform seam** — WeddingOS (UI) and this service (platform) have a contract, not a tangle.
 
 ## Cross-links
-- **Direct companion to [WeddingOS](weddingos.md)** — the platform layer under the UI layer.
-- Shares the **multi-tenant security discipline** with [WeddingOS](weddingos.md) (Zod/CSRF/CSP) and [WORKOUTFLOW](workoutflow.md) (NIST-grade hardening).
-- The **BYO-storage OAuth pattern** connects to [gear-rental](gear-rental.md) (rental concepts feeding the same vendor stack).
+- **Direct companion to [WeddingOS](/projects/weddingos/)** — the platform layer under the UI layer.
+- Shares the **multi-tenant security discipline** with [WeddingOS](/projects/weddingos/) (Zod/CSRF/CSP) and [WORKOUTFLOW](/projects/workoutflow/) (NIST-grade hardening).
+- The **BYO-storage OAuth pattern** connects to [gear-rental](/projects/gear-rental/) (rental concepts feeding the same vendor stack).

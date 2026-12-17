@@ -35,4 +35,4 @@ After a shoot you review the take and pick keepers. Getting just those files fro
 - Public and installable.
 
 ## Cross-links
-- Photo/LA Media cluster with [LIGHTLOG](lightlog.md), [la-media-dashboard](la-media-dashboard.md), and [LA-MEDIA-WEBSITE](la-media-website.md).
+- Photo/LA Media cluster with [LIGHTLOG](/projects/lightlog/), [la-media-dashboard](/projects/la-media-dashboard/), and [LA-MEDIA-WEBSITE](/projects/la-media-website/).

@@ -42,5 +42,5 @@ A working DJ manages three things at once: what's playing now, what comes next, 
 - **Real-event workflow** — built for Alex's own weekend workflow, not a hypothetical use case.
 
 ## Cross-links
-- Sits in the **weddings/DJ cluster** with [Wedding Timeline Planner](wedding-timelines.md), [WeddingOS](weddingos.md), and [COMPLETE-PAPERWORK](complete-paperwork.md).
-- The **LLM-structured-output** pattern connects to [SALES-BOT](sales-bot.md) and [POLYBOT](polybot.md).
+- Sits in the **weddings/DJ cluster** with [Wedding Timeline Planner](/projects/wedding-timelines/), [WeddingOS](/projects/weddingos/), and [COMPLETE-PAPERWORK](/projects/complete-paperwork/).
+- The **LLM-structured-output** pattern connects to [SALES-BOT](/projects/sales-bot/) and [POLYBOT](/projects/polybot/).

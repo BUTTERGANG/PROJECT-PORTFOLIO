@@ -13,7 +13,7 @@ status: live
 **One-liner:** A mobile-first PWA that photographs a physical event contract or run-of-show sheet and extracts the details into a searchable database with Claude Vision — so "where's that paperwork?" stops being a question I ask mid-event.
 
 ## Origin (the Build Loop)
-> Because I **DJ 25–40 weddings and events a year**, I kept hitting **the moment on the floor where I needed a detail off a signed contract or run-of-show and it was a photo buried in my phone or a sheet in a folder in the car**, so I built **a PWA that snaps the paperwork, reads it with Claude Vision, and files the extracted fields into a searchable database**, that **puts every event's details one search away, live, from my phone**. It taught me **that the photograph-it-and-extract pattern is reusable — I later built the same core into [thrift-lens](thrift-lens.md).**
+> Because I **DJ 25–40 weddings and events a year**, I kept hitting **the moment on the floor where I needed a detail off a signed contract or run-of-show and it was a photo buried in my phone or a sheet in a folder in the car**, so I built **a PWA that snaps the paperwork, reads it with Claude Vision, and files the extracted fields into a searchable database**, that **puts every event's details one search away, live, from my phone**. It taught me **that the photograph-it-and-extract pattern is reusable — I later built the same core into [thrift-lens](/projects/thrift-lens/).**
 
 ## The problem
 Working DJs run on paper: contracts, run-of-show sheets, pay details, timelines. In the moment — mic in one hand, next song cued — you don't want to be scrolling a camera roll or digging through a folder for the one number you need. I wanted to photograph the paperwork once and have it become structured, searchable data I could pull up instantly at the next event.
@@ -39,5 +39,5 @@ Working DJs run on paper: contracts, run-of-show sheets, pay details, timelines.
 - Same Vision-extraction core later reused in a completely different domain (resale) — proof of a repeatable skill.
 
 ## Cross-links
-- **Direct sibling of [thrift-lens](thrift-lens.md)** — same photograph-it-and-extract Claude Vision pattern, different domain. This pair is the portfolio's clearest "reusable pattern, not one-off" evidence.
-- Complements the off-repo Node.js/docx **run-of-show generator** and the [wedding timeline planners](wedding-timelines.md) in the weddings cluster.
+- **Direct sibling of [thrift-lens](/projects/thrift-lens/)** — same photograph-it-and-extract Claude Vision pattern, different domain. This pair is the portfolio's clearest "reusable pattern, not one-off" evidence.
+- Complements the off-repo Node.js/docx **run-of-show generator** and the [wedding timeline planners](/projects/wedding-timelines/) in the weddings cluster.

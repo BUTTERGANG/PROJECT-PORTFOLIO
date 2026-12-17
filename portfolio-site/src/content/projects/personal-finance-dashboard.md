@@ -44,5 +44,5 @@ My finances were scattered across Fidelity, Chase, Citi, PayPal, and Venmo. Answ
 - Overview page fully built (4 metric cards, 180-day net-worth chart, MoM spend comparison, budget alerts); 7 further pages scaffolded for Phase 2.
 
 ## Cross-links
-- Shares the **"self-hosted aggregator I own end-to-end rather than trusting a third party"** shape with [CivicDuty](civic-duty.md) (my own civic-data pipeline) and [K9-Overwatch](k9-overwatch.md) (my own multi-source scraper).
-- The **encryption-at-rest + secrets-hygiene** discipline echoes the risk-first posture in [POLYBOT](polybot.md).
+- Shares the **"self-hosted aggregator I own end-to-end rather than trusting a third party"** shape with [CivicDuty](/projects/civic-duty/) (my own civic-data pipeline) and [K9-Overwatch](/projects/k9-overwatch/) (my own multi-source scraper).
+- The **encryption-at-rest + secrets-hygiene** discipline echoes the risk-first posture in [POLYBOT](/projects/polybot/).

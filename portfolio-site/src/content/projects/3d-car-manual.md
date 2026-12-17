@@ -33,4 +33,4 @@ Car maintenance info is fragmented — a PDF manual, YouTube, forum posts — an
 - Grounded in a real object he owns and maintains.
 
 ## Cross-links
-- Life-admin cluster with [personal-finance-dashboard](personal-finance-dashboard.md) and [ECHO](echo.md) — all "built for my own life."
+- Life-admin cluster with [personal-finance-dashboard](/projects/personal-finance-dashboard/) and [ECHO](/projects/echo/) — all "built for my own life."

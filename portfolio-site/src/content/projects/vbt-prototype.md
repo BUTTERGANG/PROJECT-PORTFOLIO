@@ -45,5 +45,5 @@ Velocity-based training only works if you can actually measure bar speed rep to 
 - CI enforces Replit/Docker environment parity on every push.
 
 ## Cross-links
-- Part of the weightlifting toolchain with [Mind Games](mind-games.md) (the anchor case study — the competition/data side of the sport) and [WORKOUTFLOW](workoutflow.md) (the programming/team side). VBT Tracker is the in-the-gym measurement layer of that trio.
+- Part of the weightlifting toolchain with [Mind Games](/projects/mind-games/) (the anchor case study — the competition/data side of the sport) and [WORKOUTFLOW](/projects/workoutflow/) (the programming/team side). VBT Tracker is the in-the-gym measurement layer of that trio.
 - Shares the **offline-first PWA + IndexedDB caching** pattern with the wedding/DJ paperwork PWA work.

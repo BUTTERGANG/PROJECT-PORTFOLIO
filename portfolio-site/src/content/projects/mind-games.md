@@ -41,5 +41,5 @@ Olympic weightlifting meets are as much strategy as strength: when you open, how
 - Separate USA Masters dataset/config — the platform generalizes beyond one data source.
 
 ## Cross-links
-- Shares the **Playwright + real-browser data-collection** discipline with [EARLS](earls.md), [the TheKnot scraper](theknot-scraper.md), and [CIVIC-DUTY](civic-duty.md).
-- Sits at the top of the weightlifting toolchain with [VBT-PROTOTYPE](vbt-prototype.md) and [WORKOUTFLOW](workoutflow.md).
+- Shares the **Playwright + real-browser data-collection** discipline with [EARLS](/projects/earls/), [the TheKnot scraper](/projects/theknot-scraper/), and [CIVIC-DUTY](/projects/civic-duty/).
+- Sits at the top of the weightlifting toolchain with [VBT-PROTOTYPE](/projects/vbt-prototype/) and [WORKOUTFLOW](/projects/workoutflow/).

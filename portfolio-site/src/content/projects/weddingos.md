@@ -46,5 +46,5 @@ Most wedding tech solves one piece: HoneyBook for CRM, Pixieset for galleries, C
 - **Full-stack from one person** — design, schema, API, contracts, payments, email, security, CI.
 
 ## Cross-links
-- Shares the **vendor-workflow domain** with [SALES-BOT](sales-bot.md) (add-on sales negotiation for wedding vendors), [WEDDING-PRICING-COMPARE](wedding-pricing-compare.md), and [Wedding Timeline Planner](wedding-timelines.md).
-- The **security hardening** pattern is used across the portfolio (see [WORKOUTFLOW](workoutflow.md) for the same discipline).
+- Shares the **vendor-workflow domain** with [SALES-BOT](/projects/sales-bot/) (add-on sales negotiation for wedding vendors), [WEDDING-PRICING-COMPARE](/projects/wedding-pricing-compare/), and [Wedding Timeline Planner](/projects/wedding-timelines/).
+- The **security hardening** pattern is used across the portfolio (see [WORKOUTFLOW](/projects/workoutflow/) for the same discipline).

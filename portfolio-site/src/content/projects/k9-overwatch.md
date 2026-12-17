@@ -42,4 +42,4 @@ When a pet goes missing, reports land across a patchwork of services — shelter
 - Live and functional (not shelved).
 
 ## Cross-links
-- Multi-source API-reversing joins the scraping thread with [price-scrapers](price-scrapers.md), [Mind Games](mind-games.md), [CIVIC-DUTY](civic-duty.md), and [EARLS](earls.md).
+- Multi-source API-reversing joins the scraping thread with [price-scrapers](/projects/price-scrapers/), [Mind Games](/projects/mind-games/), [CIVIC-DUTY](/projects/civic-duty/), and [EARLS](/projects/earls/).

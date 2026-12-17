@@ -42,5 +42,5 @@ Security tooling is powerful but fragmented — Kali utilities, Metasploit modul
 - Structured, repeatable methodology rather than ad-hoc testing.
 
 ## Cross-links
-- Shares the **MCP-server-building** skill with [Hermes](hermes.md) and the broader AI-tooling work.
-- Complements [Home Infrastructure](home-infrastructure.md) — the same OS/network-level comfort.
+- Shares the **MCP-server-building** skill with [Hermes](/projects/hermes/) and the broader AI-tooling work.
+- Complements Home Infrastructure — the same OS/network-level comfort.

@@ -40,6 +40,6 @@ Cannabis strain data is scattered across SEO content farms: WikiLeaf has names a
 - **Shipped hardening in the first week** — sessions, rate limiting, XSS fixes, graceful failure paths.
 
 ## Cross-links
-- The **multi-source enrichment pipeline with honest coverage** is the same discipline as [wedding-pricing-compare](wedding-pricing-compare.md) (3 marketplaces, deduped) and [WINE](wine.md) (OSM/TTB/WhiskeyFYI venues).
-- Leaflet map + POI data connects to [WINE](wine.md) and [k9-overwatch](k9-overwatch.md).
-- Structured-reference-over-marketing-content is the [bible-study-app](bible-study-app.md) and [petcare-companion](petcare-companion.md) (AKC breeds) pattern.
+- The **multi-source enrichment pipeline with honest coverage** is the same discipline as [wedding-pricing-compare](/projects/wedding-pricing-compare/) (3 marketplaces, deduped) and [WINE](/projects/wine/) (OSM/TTB/WhiskeyFYI venues).
+- Leaflet map + POI data connects to [WINE](/projects/wine/) and [k9-overwatch](/projects/k9-overwatch/).
+- Structured-reference-over-marketing-content is the bible-study-app and [petcare-companion](/projects/petcare-companion/) (AKC breeds) pattern.

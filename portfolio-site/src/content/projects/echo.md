@@ -45,5 +45,5 @@ I wanted to journal by voice — talking is faster and more honest than typing. 
 - Prompt versioning stored per summary so AI output can be reproduced/audited across prompt revisions.
 
 ## Cross-links
-- Shares the **local-first, "I own the data" posture** with [Personal Finance Dashboard](personal-finance-dashboard.md) (self-hosted, never-public).
-- Reuses the **Claude-behind-a-server-proxy, key-never-in-the-client** pattern from [POLYBOT](polybot.md).
+- Shares the **local-first, "I own the data" posture** with [Personal Finance Dashboard](/projects/personal-finance-dashboard/) (self-hosted, never-public).
+- Reuses the **Claude-behind-a-server-proxy, key-never-in-the-client** pattern from [POLYBOT](/projects/polybot/).

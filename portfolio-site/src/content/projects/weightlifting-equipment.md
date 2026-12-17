@@ -38,5 +38,5 @@ Weightlifting equipment is sold across dozens of specialty retailers (Rogue, Rep
 - **Replit in-app scraping** — the scrapers run in a hosted environment without needing local infrastructure.
 
 ## Cross-links
-- The **retailer-specific extraction** approach connects to [price-scrapers](price-scrapers.md) (grocery, same technique, different category) and the Playwright discipline shared across [EARLS](earls.md), [infra-metals-dashboard](infra-metals-dashboard.md), and [theknot-scraper](theknot-scraper.md).
-- Sits in the **weightlifting cluster** with [Mind Games](mind-games.md), [VBT-PROTOTYPE](vbt-prototype.md), and [WORKOUTFLOW](workoutflow.md) — the practical-data side of the same sport.
+- The **retailer-specific extraction** approach connects to [price-scrapers](/projects/price-scrapers/) (grocery, same technique, different category) and the Playwright discipline shared across [EARLS](/projects/earls/), [infra-metals-dashboard](/projects/infra-metals-dashboard/), and [theknot-scraper](/projects/theknot-scraper/).
+- Sits in the **weightlifting cluster** with [Mind Games](/projects/mind-games/), [VBT-PROTOTYPE](/projects/vbt-prototype/), and [WORKOUTFLOW](/projects/workoutflow/) — the practical-data side of the same sport.

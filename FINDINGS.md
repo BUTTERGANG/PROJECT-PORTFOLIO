@@ -97,6 +97,10 @@ Last updated: 2026-12-06
   and "> Note:" lines are stripped by `scripts/sync-content.mjs`. Put
   authoring notes there, not in the published sections. Placeholder media
   items (seeded from "What to show") aren't rendered either.
+- **Link between docs as `[Name](slug.md)`.** `sync-content.mjs` points it at
+  `/projects/<slug>/` (or `/<page>/` for a site page) and drops the link,
+  keeping the text, when the target has no page (standard tier, `_INDEX.md`).
+  Never hand-write `/projects/...` URLs in docs; they break on GitHub.
 - **`visibility` must match GitHub.** `public` makes the site link the repo;
   a private repo linked from the site is a 404 for visitors. Check with
   `gh repo view <owner/name> --json visibility`. The "live demo" chip needs a

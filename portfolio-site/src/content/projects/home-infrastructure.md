@@ -38,4 +38,4 @@ Depending entirely on hosted services is fragile and expensive. I wanted my own 
 - A track record of OS/network-level fixes (symlinks, service timing, OAuth, proxy state), not just app config.
 
 ## Cross-links
-- Same system-level comfort behind [Hermes](hermes.md) (VPS ops) and [Security Research](security-research.md).
+- Same system-level comfort behind [Hermes](/projects/hermes/) (VPS ops) and [Security Research](/projects/security-research/).

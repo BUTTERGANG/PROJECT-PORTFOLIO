@@ -13,7 +13,7 @@ status: live
 **One-liner:** A civic-data aggregator that grew from a single city into a 3-region platform — Fishers, Indianapolis public safety, and Hamilton County GIS — unifying council votes, procurement bids, campaign finance, zoning, court records, crime/crash/use-of-force data, 311 requests, and county parcel/school/park layers into one searchable, alerting dashboard.
 
 ## Origin (the Build Loop)
-> Because I **wanted to actually know what my local government was doing**, I kept hitting **the reality that the information exists but is scattered across a dozen municipal portals nobody reads**, so I built **a scheduled aggregator that scrapes each source nightly and unifies it into one dashboard**, that **makes local government activity searchable in one place**. It taught me **to orchestrate reliable, scheduled data collection across many hostile sources — the same scraping discipline behind [Mind Games](mind-games.md).**
+> Because I **wanted to actually know what my local government was doing**, I kept hitting **the reality that the information exists but is scattered across a dozen municipal portals nobody reads**, so I built **a scheduled aggregator that scrapes each source nightly and unifies it into one dashboard**, that **makes local government activity searchable in one place**. It taught me **to orchestrate reliable, scheduled data collection across many hostile sources — the same scraping discipline behind [Mind Games](/projects/mind-games/).**
 
 ## The problem
 Local government is where decisions actually touch your street — zoning, contracts, who's funding whom — but it's published across separate portals in separate formats, updated on nobody's schedule, and effectively invisible. I wanted a single dashboard that watched all of it, starting with Fishers (a city in Hamilton County) and kept itself current without me babysitting it.
@@ -45,4 +45,4 @@ Local government is where decisions actually touch your street — zoning, contr
 - PDF-to-structured-data parsing, not just HTML scraping.
 
 ## Cross-links
-- Shares the **Playwright scraping + scheduled ingestion** craft with [Mind Games](mind-games.md), [price-scrapers](price-scrapers.md), and [k9-overwatch](k9-overwatch.md).
+- Shares the **Playwright scraping + scheduled ingestion** craft with [Mind Games](/projects/mind-games/), [price-scrapers](/projects/price-scrapers/), and [k9-overwatch](/projects/k9-overwatch/).

@@ -2,7 +2,9 @@
 //
 // docs/ is the single source of truth. This copies each project markdown into
 // the Astro content collection, deriving `slug` from the filename. Authoring
-// notes are stripped on the way (see stripInternal); docs/ keeps them. It also
+// notes are stripped on the way (see stripInternal), and links between docs
+// (`[Mind Games](mind-games.md)`) are pointed at real pages (see linkDocs);
+// docs/ keeps both as written, so they still work on GitHub. It also
 // parses each doc's "What to show" section to seed a media manifest of TODO
 // placeholders (public/media/<slug>/manifest.json) when none exists yet.
 //
@@ -68,6 +70,36 @@ function stripInternal(md) {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
+// Docs link to each other the way they read on GitHub: [Mind Games](mind-games.md),
+// [Where It's Heading](../next-chapter.md). On the site those relative links
+// resolved to /projects/<page>/mind-games.md, a 404. Map each one to:
+//   - a project with its own page (tier anchor/advanced) → /projects/<slug>/
+//   - a site page (src/pages/<name>.astro)              → /<name>/
+//   - anything else (a standard-tier project, _INDEX.md, a doc that isn't
+//     published) → plain text, no link.
+async function linkTargets(docs) {
+  const map = new Map();
+  for (const f of await fs.readdir(path.join(ROOT, 'src', 'pages'))) {
+    const m = f.match(/^([a-z0-9-]+)\.astro$/);
+    if (m && m[1] !== 'index' && m[1] !== '404') map.set(m[1], `/${m[1]}/`);
+  }
+  for (const [slug, fm] of docs) if (fm.tier && fm.tier !== 'standard') map.set(slug, `/projects/${slug}/`);
+  return map;
+}
+
+const DOC_LINK = /\[([^\]]+)\]\((?!\w+:|\/|#)((?:[^()\s#]*\/)?([^()\s/#]+)\.md)(#[^()\s]*)?\)/g;
+function linkDocs(md, targets) {
+  let fence = false;
+  return md.split('\n').map((line) => {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    if (fence) return line;
+    return line.replace(DOC_LINK, (_m, text, _href, name, hash = '') => {
+      const url = targets.get(name.toLowerCase());
+      return url ? `[${text}](${url}${hash})` : text;
+    });
+  }).join('\n');
+}
+
 async function main() {
   await fs.mkdir(CONTENT_DIR, { recursive: true });
 
@@ -80,6 +112,12 @@ async function main() {
     (f) => f.endsWith('.md') && !EXCLUDE.has(f) && !f.startsWith('_')
   );
 
+  const docs = new Map();
+  for (const file of files) {
+    docs.set(file.replace(/\.md$/, ''), readFrontmatter(await fs.readFile(path.join(DOCS_DIR, file), 'utf8')));
+  }
+  const targets = await linkTargets(docs);
+
   let copied = 0, manifests = 0;
   for (const file of files) {
     const src = path.join(DOCS_DIR, file);
@@ -87,8 +125,9 @@ async function main() {
     const fm = readFrontmatter(md);
     const slug = file.replace(/\.md$/, '');
 
-    // Copy the doc into the content collection, minus its authoring notes.
-    await fs.writeFile(path.join(CONTENT_DIR, file), stripInternal(md), 'utf8');
+    // Copy the doc into the content collection, minus its authoring notes,
+    // with links between docs pointed at real pages.
+    await fs.writeFile(path.join(CONTENT_DIR, file), linkDocs(stripInternal(md), targets), 'utf8');
     copied++;
 
     // Seed a media manifest of TODO placeholders if none exists yet.

@@ -40,6 +40,6 @@ Romaleos 2s haven't been made in years. eBay is the only market, listings are hi
 - 30-minute background polling with startup backfill, deployed and running.
 
 ## Cross-links
-- The **track → filter → alert** shape is the deal-hunting thread with [EARLS](earls.md), [price-scrapers](price-scrapers.md), and [public-storage-bot](public-storage-bot.md).
-- Shares the **official-API-with-OAuth** approach (vs. scraping) with [ebay-endpoint](ebay-endpoint.md) and [k9-overwatch](k9-overwatch.md)'s Petfinder integration.
-- The weightlifting tie-in puts it alongside [mind-games](mind-games.md) and [weightlifting-equipment](weightlifting-equipment.md).
+- The **track → filter → alert** shape is the deal-hunting thread with [EARLS](/projects/earls/), [price-scrapers](/projects/price-scrapers/), and public-storage-bot.
+- Shares the **official-API-with-OAuth** approach (vs. scraping) with ebay-endpoint and [k9-overwatch](/projects/k9-overwatch/)'s Petfinder integration.
+- The weightlifting tie-in puts it alongside [mind-games](/projects/mind-games/) and weightlifting-equipment.

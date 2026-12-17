@@ -44,5 +44,5 @@ Running this many self-directed projects — many of them worked on by AI coding
 
 ## Cross-links
 - The meta-project of the portfolio: built to manage the other ~37 projects documented here, including this site.
-- Shares the **webhook + real-time push** pattern with [k9-overwatch](k9-overwatch.md)'s Discord alerting and [job-hunter](job-hunter.md)'s scheduled Discord pings.
-- Shares the **auth + rate-limited login** discipline with [moran-website](moran-website.md) and [weddingos](weddingos.md).
+- Shares the **webhook + real-time push** pattern with [k9-overwatch](/projects/k9-overwatch/)'s Discord alerting and [job-hunter](/projects/job-hunter/)'s scheduled Discord pings.
+- Shares the **auth + rate-limited login** discipline with [moran-website](/projects/moran-website/) and [weddingos](/projects/weddingos/).

@@ -47,6 +47,6 @@ The wedding industry's vendor data lives on sites that are hard to read programm
 - Grew from one vendor page's worth of fields into a 3-marketplace pipeline with its own rule-based sentiment classifier and 29-category complaint/praise taxonomy — the discipline (tests, Docker, written analysis) held as the scope grew.
 
 ## Cross-links
-- The real-browser data-collection problem here is the deep end of the same challenge in [Earl's Auction scraper](earls.md) and the harder-to-read retailers in [price-scrapers](price-scrapers.md).
+- The real-browser data-collection problem here is the deep end of the same challenge in [Earl's Auction scraper](/projects/earls/) and the harder-to-read retailers in [price-scrapers](/projects/price-scrapers/).
 - Wedding-vendor data ties into the weddings/DJ cluster (TIMELINE, WEDDINGTIMELINE, COMPLETE-PAPERWORK) — the deal-hunting toolchain feeding the wedding work.
-- Shares the same vendor/review dataset with [Wedding Pricing Compare](wedding-pricing-compare.md), viewed through a different lens: that project analyzes the data for **pricing** (medians, ranges by metro); this one analyzes it for **sentiment** (complaint/praise patterns, vendor-reply handling).
+- Shares the same vendor/review dataset with [Wedding Pricing Compare](/projects/wedding-pricing-compare/), viewed through a different lens: that project analyzes the data for **pricing** (medians, ranges by metro); this one analyzes it for **sentiment** (complaint/praise patterns, vendor-reply handling).

@@ -44,6 +44,6 @@ Two photographers, one shared business, and every moving part lived somewhere di
 - Iterated in public via a dated changelog — from first backend (Feb 2026) through invoicing, contracts/proposals (the "HoneyBook-replacement" phase), and a full CI/CD + security hardening pass (Jun 2026).
 
 ## Cross-links
-- Shares the **NeonDB + Drizzle + Express + React/Radix/TanStack** stack and the "own-your-data migration" move with [Mind Games](mind-games.md).
-- The commercial front door for the same business is [the LA Media website](la-media-website.md) — this dashboard is the back office behind it.
-- Part of the Photography & LA Media cluster with [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
+- Shares the **NeonDB + Drizzle + Express + React/Radix/TanStack** stack and the "own-your-data migration" move with [Mind Games](/projects/mind-games/).
+- The commercial front door for the same business is [the LA Media website](/projects/la-media-website/) — this dashboard is the back office behind it.
+- Part of the Photography & LA Media cluster with [LightLog](/projects/lightlog/) and [photo-file-copier](/projects/photo-file-copier/).
