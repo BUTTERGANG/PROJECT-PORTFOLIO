@@ -1,7 +1,7 @@
 ---
 project: Weightlifting Equipment Price Tracker
 repo: BUTTERGANG/weightlifting-equipment
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: lifting
@@ -33,7 +33,7 @@ Weightlifting equipment is sold across dozens of specialty retailers (Rogue, Rep
 - **Architecture:** Per-retailer scraper (Playwright) → intermediate `products.json` → SQLite → public dataset.
 
 ## Proof points
-- **20+ retailers instrumented** — the widest equipment price coverage in any public repository. Every major specialty retailer included.
+- **20+ retailers instrumented** — wider equipment price coverage than any public repository. Every major specialty retailer included.
 - **Public dataset** — the collected price history is committed to the repo, not behind a dashboard or login.
 - **Replit in-app scraping** — the scrapers run in a hosted environment without needing local infrastructure.
 

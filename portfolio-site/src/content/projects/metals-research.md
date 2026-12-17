@@ -1,7 +1,7 @@
 ---
 project: Metals Research
 repo: BUTTERGANG/metals-research
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra
@@ -37,13 +37,6 @@ The Infra Metals Dashboard is excellent at showing what's happening now — 93 d
 - **Macro-scale analysis** — not single-quarter trends but multi-decade cycle structures that drive commodity super-cycles.
 - **Directed research** — every write-up is thesis-driven, not just "here's a chart of this series."
 
-## What to show
-- **Demo:** Case-study-only (research repository). The silver supply model chart with byproduct breakdown is the hero; the thesis write-ups show the thinking process.
-- **Visuals needed:** the silver byproduct supply-model chart (mine production split by primary vs byproduct); a macro-cycle timeline annotated with policy/price milestones; the dashboard-series reference table per thesis.
-
 ## Cross-links
 - Direct companion to [Infra Metals Dashboard](infra-metals-dashboard.md) — the research layer behind the 93-series dashboard.
 - Shares the **commodity-macro analysis** approach with the broader infra cluster ([hermes](hermes.md), [security-research](security-research.md), [home-infrastructure](home-infrastructure.md)).
-
-## Case-study angle
-The project that proves Alex doesn't just collect data — he forms theses from it. The silver supply-side model reveals a structural constraint that most casual metal watchers miss entirely (byproduct dependency), and connects it to real-world drivers (solar panel manufacturing). **It's the difference between a data collector and a research analyst.**

@@ -1,7 +1,7 @@
 ---
 project: Job Hunter
 repo: BUTTERGANG/JOB-HUNTER
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: job-search

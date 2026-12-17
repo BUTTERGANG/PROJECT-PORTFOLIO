@@ -36,13 +36,6 @@ Skyscanner sits behind PerimeterX: plain requests get fingerprinted and blocked,
 - **200+ destinations tracked daily** with price history and visual comparison.
 - **Running in production** — VPS API auto-starts on boot; the app refreshes on a schedule without babysitting.
 
-## What to show
-- **Demo:** The SkyApp dashboard (weekend grid + price history). The scraper side is credential-heavy — case-study-only.
-- **Visuals needed:** the weekend-deal grid for a home airport; a price-history chart for one route; the architecture diagram (mobile API → PX solver → proxy → feed → app).
-
 ## Cross-links
 - The **anti-bot ladder** (mobile API → stealth browser → managed proxy) is the most advanced rung of the scraping thread: [price-scrapers](price-scrapers.md), [EARLS](earls.md), [theknot-scraper](theknot-scraper.md), [infra-metals-dashboard](infra-metals-dashboard.md).
 - The **track → history → alert** app shape matches [romaleos-2-tracker](romaleos-2-tracker.md) and [public-storage-bot](public-storage-bot.md).
-
-## Case-study angle
-The portfolio's deepest anti-bot work: a PerimeterX bypass good enough to run daily against Skyscanner, wrapped in a two-repo architecture that keeps credentials off the public app. **Scraper-as-infrastructure, not scraper-as-script.**

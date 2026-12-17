@@ -1,7 +1,7 @@
 ---
 project: WINE
 repo: BUTTERGANG/WINE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin

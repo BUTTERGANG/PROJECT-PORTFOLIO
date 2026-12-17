@@ -38,13 +38,6 @@ Sales coaching for wedding vendors doesn't exist — there's no "go practice you
 - **Dual-mode analysis** — works fully with rules alone, improves with LLM enrichment when the key is set.
 - **Domain-specific knowledge encoded** — the playbook grows from real calls, not generic sales training.
 
-## What to show
-- **Demo:** The dashboard at the configured port showing a sample transcript report card and the growing playbook.
-- **Visuals needed:** the report card view showing scores per category; the playbook page showing accumulated patterns; a sample transcript annotated by the tool.
-
 ## Cross-links
 - Built as a **WeddingOS companion** — SALES-BOT closes the loop from lead inquiry to signed contract with better margin.
 - Shares the **domain-specific analysis** DNA with [POLYBOT](polybot.md) (where the domain is betting markets, not sales calls).
-
-## Case-study angle
-This is a perfect example of Alex building for his own daily workflow: a wedding-vendor salesperson who built his own post-call coach because the training doesn't exist elsewhere. The rule+LLM hybrid means it works regardless of budget, and the playbook grows from real Indianapolis wedding leads. **It's the domain-moat principle applied to sales.**

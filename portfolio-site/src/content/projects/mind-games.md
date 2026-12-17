@@ -40,13 +40,6 @@ Olympic weightlifting meets are as much strategy as strength: when you open, how
 - End-to-end: scraper → ETL → database → API → interactive simulator, all one person.
 - Separate USA Masters dataset/config — the platform generalizes beyond one data source.
 
-## What to show
-- **Demo:** Deploy the Replit build to a public URL (repo stays private). Seed with a real historical meet so a visitor can run a simulation in one click.
-- **Visuals needed:** the simulation screen mid-meet; a standings/leaderboard view; a small architecture diagram (scrapers → ETL → Neon → UI); optionally a screenshot of the ETL run count.
-
 ## Cross-links
 - Shares the **Playwright + real-browser data-collection** discipline with [EARLS](earls.md), [the TheKnot scraper](theknot-scraper.md), and [CIVIC-DUTY](civic-duty.md).
 - Sits at the top of the weightlifting toolchain with [VBT-PROTOTYPE](vbt-prototype.md) and [WORKOUTFLOW](workoutflow.md).
-
-## Case-study angle
-The clearest proof that Alex builds where his lived expertise is deepest: a rules-correct Olympic-lifting simulator that only exists because he knew the sport well enough to model it — and was persistent enough to build the authenticated pipeline that collected 7,000 files to feed it. **This is the anchor case study for the whole portfolio.**

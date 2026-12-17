@@ -1,7 +1,7 @@
 ---
 project: Romaleos 2 Tracker
 repo: BUTTERGANG/romaleos-2-tracker
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: deal-hunting

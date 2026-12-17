@@ -1,7 +1,7 @@
 ---
 project: AI Pricing Research
 repo: BUTTERGANG/ai-pricing-research
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra

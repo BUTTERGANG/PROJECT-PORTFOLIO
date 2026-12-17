@@ -1,7 +1,7 @@
 ---
 project: Grocery Price Scrapers
 repo: BUTTERGANG/price-scrapers
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting
@@ -40,12 +40,5 @@ Grocery prices vary meaningfully store to store, and each retailer exposes its d
 - Real, documented working/blocked status per store — no pretending.
 - Full pipeline: scrape → Postgres → API → dashboard.
 
-## What to show
-- **Demo:** The scrapers are backend/CLI, but the **React comparison dashboard is deployable** — consider a live demo of that with cached data. Otherwise case-study screenshots + the retailer/method table (it's genuinely impressive on its own).
-- **Visuals needed:** the retailer×method table from the README; a comparison-dashboard screenshot; a price-trend chart.
-
 ## Cross-links
 - Deepest example of the **scraping-craft** thread running through [Mind Games](mind-games.md), [EARLS](earls.md), [the TheKnot scraper](theknot-scraper.md), and [k9-overwatch](k9-overwatch.md).
-
-## Case-study angle
-The clearest proof that Alex doesn't have "a scraper" — he has scraping *judgment*: fourteen sites, fourteen tailored approaches (including a real Akamai WAF bypass), each one's data model understood and either solved or honestly marked unsupported. That per-target discrimination is what separates a real data engineer from someone who copied a tutorial.

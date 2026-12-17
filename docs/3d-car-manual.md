@@ -1,7 +1,7 @@
 ---
 project: 3D Car Manual
 repo: BUTTERGANG/3D-CAR-MANUAL
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -33,7 +33,7 @@ Car maintenance info is fragmented — a PDF manual, YouTube, forum posts — an
 - Grounded in a real object he owns and maintains.
 
 ## What to show
-- **Demo:** Deploy the front end to a public URL (repo is public) so visitors can spin the model and click parts. Flag clearly which features are live vs. planned.
+- **Demo:** Deploy the front end to a public URL (repo stays private) so visitors can spin the model and click parts. Flag clearly which features are live vs. planned.
 - **Visuals needed:** the interactive 3D model; a part-detail panel; a diagnosis example.
 
 ## Cross-links

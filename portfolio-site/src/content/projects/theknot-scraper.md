@@ -1,7 +1,7 @@
 ---
 project: TheKnot Vendor Scraper
 repo: BUTTERGANG/theknot-scraper
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting
@@ -46,14 +46,7 @@ The wedding industry's vendor data lives on sites that are hard to read programm
 - Dockerized with health checks, resource limits, and horizontal scaling via docker-compose.
 - Grew from one vendor page's worth of fields into a 3-marketplace pipeline with its own rule-based sentiment classifier and 29-category complaint/praise taxonomy — the discipline (tests, Docker, written analysis) held as the scope grew.
 
-## What to show
-- **Demo:** None clickable — it's a data-collection service. This is a **case-study** on engineering rigor.
-- **Visuals needed:** an excerpt of the engineering analysis (especially the "this is NOT an access problem — it's a page-type mismatch" conclusion); the README success-rate table; the extracted vendor Pydantic model; the docker-compose health-check block. This project sells the *documentation and process* as much as the code.
-
 ## Cross-links
 - The real-browser data-collection problem here is the deep end of the same challenge in [Earl's Auction scraper](earls.md) and the harder-to-read retailers in [price-scrapers](price-scrapers.md).
 - Wedding-vendor data ties into the weddings/DJ cluster (TIMELINE, WEDDINGTIMELINE, COMPLETE-PAPERWORK) — the deal-hunting toolchain feeding the wedding work.
 - Shares the same vendor/review dataset with [Wedding Pricing Compare](wedding-pricing-compare.md), viewed through a different lens: that project analyzes the data for **pricing** (medians, ranges by metro); this one analyzes it for **sentiment** (complaint/praise patterns, vendor-reply handling).
-
-## Case-study angle
-Alex treated a hard data-collection problem as a real engineering problem — technical analysis, real-browser reliability stack, test suite, Docker, and a written post-mortem that caught a misdiagnosed failure — proving he can ship production data-collection infrastructure, not just a script that works once.

@@ -1,7 +1,7 @@
 ---
 project: USAW Club Pricing
 repo: BUTTERGANG/usaw-club-pricing
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: lifting

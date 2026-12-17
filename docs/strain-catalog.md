@@ -1,7 +1,7 @@
 ---
 project: Strain Catalog
 repo: BUTTERGANG/strain-catalog
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin

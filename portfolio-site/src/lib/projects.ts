@@ -76,7 +76,7 @@ export function repoUrl(data: Project['data']): string | null {
 export function chipsFor(data: Project['data']) {
   const chips: { label: string; kind: string }[] = [];
   if (data.tier === 'anchor') chips.push({ label: '★ anchor', kind: 'accent' });
-  if (data.demo_type === 'live') chips.push({ label: '🖥 live demo', kind: 'live' });
+  if (data.demo_type === 'live' && data.demo_url) chips.push({ label: '🖥 live demo', kind: 'live' });
   else chips.push({ label: '📄 case study', kind: 'info' });
   if (data.visibility === 'private') chips.push({ label: '🔒 private repo', kind: 'private' });
   else if (data.visibility === 'off-repo') chips.push({ label: '🔒 off-repo', kind: 'private' });

@@ -1,7 +1,7 @@
 ---
 project: K9-Overwatch
 repo: BUTTERGANG/k9-overwatch
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: civic
@@ -42,7 +42,7 @@ When a pet goes missing, reports land across a patchwork of services — shelter
 - Live and functional (not shelved).
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). The interactive map with real aggregated Indy-area listings is the hero view.
+- **Demo:** Deploy to a public URL (repo stays private). The interactive map with real aggregated Indy-area listings is the hero view.
 - **Visuals needed:** the map with filters applied; a lost→found match example; the source-analysis table from `docs/`.
 
 ## Cross-links

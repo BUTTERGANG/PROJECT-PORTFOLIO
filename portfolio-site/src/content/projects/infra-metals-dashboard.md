@@ -1,7 +1,7 @@
 ---
 project: Infra Metals Dashboard
 repo: BUTTERGANG/infra-metals-dashboard
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra
@@ -41,14 +41,7 @@ Professional macro research costs $2,000+/month for Bloomberg or Reuters termina
 - **Tin thesis confirmed** — the dashboard's demand-vs-output divergence analysis flagged tin supply tightness before mainstream coverage.
 - **Dalio categorization** applied to every series — not just raw numbers, but the lens that institutional research desks use.
 
-## What to show
-- **Demo:** Case-study-only (private VPS + Replit host). The dashboard itself is the deliverable — it's a fully rendered static HTML page with 93 charts.
-- **Visuals needed:** the dashboard overview page showing the 93-series grid; the copper COT ladder chart with commercial vs non-commercial positioning; the Dalio-views panel showing category breakdown; the SHFE extraction flow (playwright → PDF → data).
-
 ## Cross-links
 - The **Playwright extraction discipline** connects this to [EARLS](earls.md), [price-scrapers](price-scrapers.md), and [theknot-scraper](theknot-scraper.md).
 - The **cron + dashboard delivery pattern** is the same architecture as [productivity-tracker](productivity-tracker.md) and the Master Dashboard.
 - Shares the **commodity domain** with [metals-research](metals-research.md).
-
-## Case-study angle
-This is the best proof that Alex can do institutional-quality research without an institutional budget. Twelve distinct data sources, three extraction techniques (API, Playwright, PDF), 93 series, all maintained by automated cron — and the analysis is sophisticated enough to catch a real supply-tightness signal before it hit the news. **He built his own Bloomberg terminal from government PDFs and Chinese exchange portals.**

@@ -1,7 +1,7 @@
 ---
 project: DJ Ops (Complete Paperwork)
 repo: BUTTERGANG/COMPLETE-PAPERWORK
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: weddings
@@ -39,7 +39,7 @@ Working DJs run on paper: contracts, run-of-show sheets, pay details, timelines.
 - Same Vision-extraction core later reused in a completely different domain (resale) — proof of a repeatable skill.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). Seed with a sample (non-real) contract so a visitor can scan → see extracted fields → search. Use a dummy document, not a client's real contract.
+- **Demo:** Deploy to a public URL (repo stays private). Seed with a sample (non-real) contract so a visitor can scan → see extracted fields → search. Use a dummy document, not a client's real contract.
 - **Visuals needed:** the scan/capture screen; the extracted-fields result; the search view. Blur or fake any real client/PII.
 
 ## Cross-links

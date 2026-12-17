@@ -1,7 +1,7 @@
 ---
 project: Metals Research
 repo: BUTTERGANG/metals-research
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra

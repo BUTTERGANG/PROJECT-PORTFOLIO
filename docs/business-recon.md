@@ -1,7 +1,7 @@
 ---
 project: Business Recon
 repo: BUTTERGANG/business-recon
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: deal-hunting
@@ -41,7 +41,7 @@ B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data
 - **CRM view** — structured lead table with verification confidence, enrichment status, and admin controls.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). The CRM view with a populated lead table and the SMTP verification results is the hero.
+- **Demo:** Deploy to a public URL (repo stays private). The CRM view with a populated lead table and the SMTP verification results is the hero.
 - **Visuals needed:** the CRM view showing enriched leads with verification scores; the deep-crawl results panel per company; the retry queue showing "unknown → verified" progression.
 
 ## Cross-links

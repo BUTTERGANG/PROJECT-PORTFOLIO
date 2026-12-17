@@ -48,6 +48,11 @@ Last updated: 2026-12-06
   wrote except a sanitized first name; it's rate-capped per address and per IP.
   Don't add their message to the auto-reply, or the form becomes a spam relay.
 - Spam: a hidden `botcheck` honeypot; bots get a fake success.
+- Rate limits: 5/hour per IP, taken from the **rightmost** `X-Forwarded-For`
+  entry (the left part is client-supplied and forgeable), plus a global cap
+  of 30/hour and 100/day across all senders. If Replit's proxy ever adds a
+  second hop, the rightmost entry becomes a proxy IP and everyone shares
+  one bucket: check the logs if the form starts returning 429s.
 - `?topic=hiring|shoot|project|hello` preselects the reason. Photography's
   `BOOK` uses `shoot`; Next Chapter's links use `hiring`.
 - When changing the form, rerun the headless test pattern (topic preselect,
@@ -87,6 +92,15 @@ Last updated: 2026-12-06
   photo). It delays the LCP image, and headless screenshots show it as an empty box.
 
 ## Content & accessibility
+
+- **Doc sections that never publish:** "What to show", "Case-study angle"
+  and "> Note:" lines are stripped by `scripts/sync-content.mjs`. Put
+  authoring notes there, not in the published sections. Placeholder media
+  items (seeded from "What to show") aren't rendered either.
+- **`visibility` must match GitHub.** `public` makes the site link the repo;
+  a private repo linked from the site is a 404 for visitors. Check with
+  `gh repo view <owner/name> --json visibility`. The "live demo" chip needs a
+  `demo_url`, not just `demo_type: live`.
 
 - **Check alt text against the actual image.** The wedding `hero.webp` was
   described as "outdoor wedding at golden hour"; it's a black-and-white couple on
