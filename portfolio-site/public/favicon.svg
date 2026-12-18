@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0c1220"/>
-  <path d="M9 23V9h6.2c2.9 0 4.6 1.4 4.6 3.7 0 1.6-.9 2.7-2.3 3.1 1.7.3 2.8 1.5 2.8 3.3 0 2.4-1.8 3.9-4.8 3.9H9zm3-8.3h2.6c1.2 0 1.9-.6 1.9-1.6s-.7-1.5-1.9-1.5H12v3.1zm0 5.6h2.8c1.3 0 2-.6 2-1.7s-.7-1.6-2-1.6H12v3.3z" fill="#f2b161"/>
+  <!-- The AB reticle from the site header, simplified for 16px: black tile,
+       amber badge, coral and amber arcs. Letters are Chakra Petch Bold
+       outlines, so no font is needed to render it. -->
+  <rect width="32" height="32" rx="7" fill="#030405"/>
+  <circle cx="16" cy="16" r="13.4" fill="none" stroke="#2b333d" stroke-width="1"/>
+  <circle cx="16" cy="16" r="13.4" fill="none" stroke="#ff6b4a" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="30 70" transform="rotate(95 16 16)"/>
+  <circle cx="16" cy="16" r="13.4" fill="none" stroke="#f2b161" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91" transform="rotate(-60 16 16)"/>
+  <circle cx="16" cy="16" r="10.4" fill="#f2b161"/>
+  <g fill="#030405" transform="translate(9.347 19.678) scale(0.010510 -0.010510)">
+    <path d="M261 700H385L641 0H503L446 155H200L143 0H5ZM416 267 323 533H321L231 267Z"/>
+    <path transform="translate(626 0)" d="M65 700H504L604 600V404L564 363L635 291V108L527 0H65ZM434 407 470 443V551L435 586H198V407ZM458 114 501 157V255L458 298H198V114Z"/>
+  </g>
 </svg>
