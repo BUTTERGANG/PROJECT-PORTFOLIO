@@ -9,7 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "serve": "node server/server.mjs",
-    "sync": "node scripts/sync-content.mjs"
+    "sync": "node scripts/sync-content.mjs",
+    "postbuild": "node scripts/check-links.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

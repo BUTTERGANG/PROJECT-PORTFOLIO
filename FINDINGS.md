@@ -101,6 +101,10 @@ Last updated: 2026-12-06
   `/projects/<slug>/` (or `/<page>/` for a site page) and drops the link,
   keeping the text, when the target has no page (standard tier, `_INDEX.md`).
   Never hand-write `/projects/...` URLs in docs; they break on GitHub.
+- **`npm run build` checks links.** `scripts/check-links.mjs` runs as
+  `postbuild`: a link or asset missing from `dist/`, or a raw `slug.md` link,
+  fails the build, and so the Replit deploy build and CI. A missing `#anchor`
+  is only a warning. Re-run alone with `npm run check:links`.
 - **`visibility` must match GitHub.** `public` makes the site link the repo;
   a private repo linked from the site is a 404 for visitors. Check with
   `gh repo view <owner/name> --json visibility`. The "live demo" chip needs a
