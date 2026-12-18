@@ -28,7 +28,7 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 - [x] "venues played" stat tile, computed from the data
 - [x] No overflow at 320–1280; build and check-links pass
 - [ ] Alex confirms groupings, cities, and the three venues taken from existing page copy
-- [ ] Cities for The Wilds, Bash & Industry, Three Fat Labs, The Barn at Bay Horse Inn (left blank rather than guessed)
+- [ ] Cities for The Wilds, Three Fat Labs, The Barn at Bay Horse Inn (left blank rather than guessed)
 - [ ] Optional later: event counts per venue, to feature the top 6–8
 
 ---
@@ -36,3 +36,4 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 ## Work Log
 
 - 2026-12-18: built on `feat/venue-wall`. Groups pack as CSS columns (2 on desktop/tablet, 1 on phones). Also fixed the stat row on prose pages sitting 20px right of the text (`.prose ul` padding).
+- 2026-12-18: per Alex, Bash (Carmel) and Industry (Indianapolis) are two venues; added Black Iris Estate (Fishers). 21 venues.

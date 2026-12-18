@@ -23,6 +23,7 @@ export const venueGroups: VenueGroup[] = [
       { name: 'The Rathskeller', city: 'Indianapolis' },
       { name: 'Coxhall Mansion', city: 'Carmel' },
       { name: 'The Bluffs at Conner Prairie', city: 'Fishers' },
+      { name: 'Black Iris Estate', city: 'Fishers' },
     ],
   },
   {
@@ -31,7 +32,8 @@ export const venueGroups: VenueGroup[] = [
       { name: 'Crane Bay', city: 'Indianapolis' },
       { name: 'Regions Tower', city: 'Indianapolis' },
       { name: 'Visionloft Events', city: 'Indianapolis' },
-      { name: 'Bash & Industry' },
+      { name: 'Bash', city: 'Carmel' },
+      { name: 'Industry', city: 'Indianapolis' },
       { name: 'Three Fat Labs' },
     ],
   },
