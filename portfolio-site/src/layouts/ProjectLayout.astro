@@ -28,7 +28,7 @@ const description = oneLiner ?? `${data.project} case study.`;
       <nav class="proj__crumbs" aria-label="Breadcrumb">
         <a href={pillar?.slug ?? '/builder/'}>{pillar?.label ?? 'Software'}</a>
         <span aria-hidden="true">/</span>
-        <a href={`/builder/#${cluster.key}`}>{cluster.label}</a>
+        <a href={`${cluster.pillar === 'next' ? '/next-chapter/' : '/builder/'}#${cluster.key}`}>{cluster.label}</a>
       </nav>
 
       <header class="proj__hero">
