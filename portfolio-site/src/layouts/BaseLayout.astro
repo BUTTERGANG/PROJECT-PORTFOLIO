@@ -132,8 +132,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           });
         }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
 
+        // Content already on screen when the page loads is shown in its final
+        // state at once (no fade, no count-up): animating it read as the page
+        // loading twice. Only what you scroll to animates in.
+        var root = document.documentElement, vh = window.innerHeight;
+        root.classList.add('reveal-instant');
         document.querySelectorAll('.reveal, .reveal-group, .tl__bar, [data-count]')
-          .forEach(function (el) { io.observe(el); });
+          .forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < vh && r.bottom > 0) el.classList.add('is-visible', 'is-grown');
+            else io.observe(el);
+          });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { root.classList.remove('reveal-instant'); });
+        });
       })();
     </script>
   </body>

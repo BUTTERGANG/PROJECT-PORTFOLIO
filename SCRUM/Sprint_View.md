@@ -14,6 +14,7 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Area | Priority | Branch |
 |------|------|----------|--------|
+| [page_transition_flash](Working/page_transition_flash.md) (review) | performance, ui | P1 | perf/page-transitions |
 
 ---
 

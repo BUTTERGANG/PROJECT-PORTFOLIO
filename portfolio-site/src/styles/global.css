@@ -251,6 +251,19 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
    initial state (opacity:0) only ever applies when JS is present to un-hide it.
    No-JS and reduced-motion users get the final, fully-visible state with zero
    motion. The JS in BaseLayout adds `.is-visible` / `.is-grown` on scroll. */
+/* Page changes: the browser keeps the old page up until the new one can
+   paint, then crossfades (Chrome, Edge, Safari 18.2+; others just navigate). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .18s; }
+}
+/* Set by BaseLayout while it shows on-screen content in its final state, so
+   what's visible on load doesn't fade or grow in. */
+html.reveal-instant .reveal,
+html.reveal-instant .reveal-group > *,
+html.reveal-instant .tl__bar span { transition: none !important; }
+
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal {
     opacity: 0;
