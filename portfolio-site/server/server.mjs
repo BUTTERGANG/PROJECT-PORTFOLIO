@@ -19,6 +19,7 @@
 import http from 'node:http';
 import { promises as fs, createReadStream } from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -61,13 +62,52 @@ async function serveStatic(req, res, url) {
   if (!file) { file = await resolveFile('/404.html'); status = 404; }
   if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
   const ext = path.extname(file);
-  res.writeHead(status, {
+  const headers = {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff',
-  });
+  };
+  if (COMPRESSIBLE.has(ext)) {
+    headers.Vary = 'Accept-Encoding';
+    const enc = pickEncoding(req.headers['accept-encoding']);
+    if (enc) {
+      const body = await compressed(file, enc);
+      res.writeHead(status, { ...headers, 'Content-Encoding': enc, 'Content-Length': body.length });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
+  }
+  res.writeHead(status, headers);
   if (req.method === 'HEAD') return res.end();
   createReadStream(file).pipe(res);
+}
+
+// ── Compression ───────────────────────────────────────────────────────────
+// dist/ doesn't change while the server runs, so each text file is compressed
+// once (max quality) and kept in memory. Images, video and fonts are already
+// compressed and are streamed as-is.
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg']);
+const zipCache = new Map();
+
+// Honors q-values, so "br;q=0" means no brotli.
+function pickEncoding(accept = '') {
+  const q = {};
+  for (const part of String(accept).toLowerCase().split(',')) {
+    const [name, ...params] = part.split(';').map((s) => s.trim());
+    const qp = params.find((p) => p.startsWith('q='));
+    q[name] = qp ? Number(qp.slice(2)) : 1;
+  }
+  return q.br > 0 ? 'br' : q.gzip > 0 ? 'gzip' : null;
+}
+
+async function compressed(file, enc) {
+  const key = enc + ':' + file;
+  if (!zipCache.has(key)) {
+    const raw = await fs.readFile(file);
+    zipCache.set(key, enc === 'br'
+      ? zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
+      : zlib.gzipSync(raw, { level: 9 }));
+  }
+  return zipCache.get(key);
 }
 
 // ── Rate limits (in memory, best effort: resets on restart, per instance) ──

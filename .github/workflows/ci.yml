@@ -46,6 +46,10 @@ jobs:
         working-directory: portfolio-site
         run: npm ci --prefer-offline
 
+      - name: Typecheck
+        working-directory: portfolio-site
+        run: npm run check
+
       - name: Build
         working-directory: portfolio-site
         run: npm run build

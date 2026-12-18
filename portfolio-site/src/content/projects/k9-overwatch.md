@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# K9-Overwatch
 **One-liner:** A lost-and-found pet platform for the Indianapolis metro that scrapes five separate pet-listing sources — each one reverse-engineered differently — geocodes them onto one map, and matches lost dogs against found reports.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Public Storage Rate Aggregator & AI Analyzer
 **One-liner:** A tool that pulls live Public Storage unit pricing across locations and a Telegram bot that uses Claude to tell me whether the current rate is actually a good deal.
 
 ## Origin (the Build Loop)

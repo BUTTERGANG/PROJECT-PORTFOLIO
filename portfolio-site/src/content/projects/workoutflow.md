@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Workout Programming Platform
 **One-liner:** A professional weightlifting team-management platform — coaches build and assign periodized programs, athletes log workouts mobile-first, and progression is tracked end to end.
 
 ## Origin (the Build Loop)

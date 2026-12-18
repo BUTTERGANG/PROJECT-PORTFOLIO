@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# WINE
 **One-liner:** A social wine tracking & discovery app — snap a bottle *or a glass*, tag where you're drinking on an interactive map, rate it, and see what your community is uncorking nearby, backed by a ~50,000-winery location database.
 
 ## Origin (the Build Loop)

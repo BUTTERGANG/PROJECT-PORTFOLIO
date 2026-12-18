@@ -9,7 +9,6 @@ tier: anchor
 status: live
 ---
 
-# WeddingOS
 **One-liner:** An all-in-one wedding platform that replaces HoneyBook + Pixieset + Calendly + DocuSign in one tenant — CRM, galleries, invoicing, timeline, contracts, print store, and partial payments.
 
 ## Origin (the Build Loop)

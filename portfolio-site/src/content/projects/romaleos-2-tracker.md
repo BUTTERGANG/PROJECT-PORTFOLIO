@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Romaleos 2 Tracker
 **One-liner:** A price tracker and listing finder for Nike Romaleos 2 weightlifting shoes — live eBay Browse API search, US-size extraction, smart watches, and Discord alerts.
 
 ## Origin (the Build Loop)

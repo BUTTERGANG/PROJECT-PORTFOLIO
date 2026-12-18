@@ -1,27 +1,32 @@
 # Alex Butterfield — Portfolio Site
 
-A static Astro site organizing 26 project case studies around the **Build Loop**
+An Astro site (static build plus a small Node server for the contact form)
+organizing 48 project case studies around the **Build Loop**
 narrative. Repos stay private; projects are shown via media (screenshots/GIFs/
 recordings) and, where deployed, public demo URLs.
 
 ## How it works
 
-- **Content source of truth:** `../docs/*.md` (the 26 case-study docs). They are NOT
+- **Content source of truth:** `../docs/*.md` (the 48 case-study docs). They are NOT
   edited by the site. `scripts/sync-content.mjs` copies them into
-  `src/content/projects/` on every `dev`/`build` and seeds a media manifest per project.
-- **Schema:** `src/content/config.ts` mirrors the docs' frontmatter exactly.
+  `src/content/projects/` on every `dev`/`build`, minus each doc's `# Title` and its
+  internal "What to show" / "Case-study angle" sections, and seeds a media manifest
+  per project.
+- **Schema:** `src/content.config.ts` mirrors the docs' frontmatter exactly.
 - **Narrative structure:** `src/data/pillars.ts` (4 pillars) + `src/data/clusters.ts`
   (8 origin clusters). Nav order = narrative arc, not alphabetical.
-- **Tiering:** `anchor` + `advanced` projects get a full page at `/projects/<slug>/`;
-  `standard` projects render as compact expandable cards only.
+- **Tiering:** `anchor` + `advanced` projects (35) get a full page at `/projects/<slug>/`;
+  `standard` projects (13) render as compact expandable cards only.
 
 ## Commands
 
 ```bash
 npm install
 npm run dev        # sync docs + Astro dev server (localhost:4321)
-npm run build      # → dist/  (static, ~620K, zero external JS)
-npm run preview    # serve the built dist/
+npm run build      # → dist/  (static HTML + media)
+npm run check      # astro check (typecheck; CI runs it too)
+npm run serve      # production server: dist/ + POST /api/contact
+npm run preview    # serve the built dist/ (no /api/contact)
 npm run sync       # re-copy docs → content (also runs automatically)
 ```
 
@@ -33,7 +38,7 @@ Each project has a drop-zone: `public/media/<slug>/`.
    `.mp4/.webm` (video; autoplays muted+looped, far smaller than a GIF).
 2. Edit `public/media/<slug>/manifest.json` — set each item's `file`, `caption`,
    and `type` (`image` | `gif` | `video`). Anything left as `type: "placeholder"`
-   renders a labeled TODO box whose caption is the shot list.
+   isn't rendered: its caption is the internal shot list.
 3. The per-project `README.md` in each media folder lists exactly what to capture
    (auto-derived from the doc's "What to show" section).
 
@@ -42,13 +47,14 @@ they loop like a GIF at a fraction of the size.
 
 ## Deploying on Replit
 
-Static Deployment:
+Autoscale Deployment (not Static: the contact form needs the server):
 
 - **Build command:** `npm install && npm run build`
-- **Public directory:** `dist`
+- **Run command:** `node server/server.mjs` (serves `dist/`, gzip/brotli, the 404
+  page and `POST /api/contact`; needs the `AGENTMAIL_KEY` secret)
 
-`.replit` already encodes this. After the first deploy, set the real URL in
-`astro.config.mjs` (`site:`) so sitemap/OG tags use absolute URLs.
+`.replit` already encodes this. `site:` in `astro.config.mjs` stays
+`https://alexbutterfield.com` so sitemap/OG tags use the canonical domain.
 
 ## Filling in demo URLs
 
@@ -56,10 +62,9 @@ When you deploy an individual app (Mind Games, Job Hunter, etc.) to its own publ
 URL, set `demo_url:` in that project's `docs/<slug>.md` frontmatter. The site picks
 it up on the next build and shows an "Open live demo ↗" button.
 
-## Open TODOs (non-blocking, marked `[TODO]` on-site)
+## Open TODOs
 
-- Resume PDF → `public/assets/resume.pdf` (linked from Next Chapter + Contact).
-- Email / phone / LinkedIn on Contact.
-- Final wedding metrics on Live Execution; LA Media package pricing on Business.
-- Real media assets per project (placeholders + shot lists ship now).
-- `public/media/og-default.png` social-share image (referenced by BaseLayout).
+- Resume PDF → `public/assets/resume.pdf`, then flip `resumeReady` in
+  `src/pages/contact.astro`.
+- Real media for the projects that still have none (their galleries say
+  "being added").

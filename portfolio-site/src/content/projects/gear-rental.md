@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Gear Rental
 **One-liner:** The rental desk LA Media never had — a FastAPI platform that prices a lens off live eBay comps, writes and e-signs the rental agreement, takes the fee up front, holds a damage deposit on the same card, and chases the gear until it comes back.
 
 ## Origin (the Build Loop)

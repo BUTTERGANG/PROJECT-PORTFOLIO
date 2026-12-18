@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# ThriftLens
 **One-liner:** Snap a photo of a thrift find and get a HOT/GOOD/PASS deal score in under 20 seconds — Claude Vision identifies the item, live eBay comps price it, and the app tells me whether the margin is real before I ever put it in the cart.
 
 ## Origin (the Build Loop)

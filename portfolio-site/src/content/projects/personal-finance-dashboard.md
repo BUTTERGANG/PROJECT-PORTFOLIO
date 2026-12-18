@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# Personal Finance Dashboard
 **One-liner:** A self-hosted dashboard that pulls my real money — Fidelity, Chase, Citi, PayPal, and Venmo — into one net-worth view, so I stop logging into five sites to answer one question.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: standard
 status: prototype
 ---
 
-# 3D Car Manual
 **One-liner:** An interactive 3D maintenance manual for my own 2011 Chevrolet Traverse — click any part of the model to get service procedures, troubleshooting, and AI-assisted diagnosis.
 
 ## Origin (the Build Loop)

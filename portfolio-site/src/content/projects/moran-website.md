@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# MASS Gym Platform
 **One-liner:** A full gym-management platform for a real weightlifting gym — public marketing site, athlete portal, and an admin back office with a block-periodization program builder — built on Next.js, Prisma, and NeonDB.
 
 ## Origin (the Build Loop)

@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# AI Pricing Research
 **One-liner:** A structured knowledge base of LLM API pricing — 216 price points across 11 providers with historical trends (2020–2026), free-model availability, and market context — plus a generated dashboard and report.
 
 ## Origin (the Build Loop)

@@ -197,8 +197,7 @@ chromium --headless=new --no-sandbox --hide-scrollbars \
   --screenshot=/path/to/out.png http://localhost:4329/
 ```
 
-Check widths 390 and 1280 at least, plus the light theme (set
-`localStorage.theme = 'light'` before loading). Astro 7's preview runs itself in
+Check widths 390 and 1280 at least. Astro 7's preview runs itself in
 the background: stop it with `npx astro preview stop`. Don't use `pkill -f
 "astro preview…"`: the pattern matches the shell running the command, and the
 shell kills itself.

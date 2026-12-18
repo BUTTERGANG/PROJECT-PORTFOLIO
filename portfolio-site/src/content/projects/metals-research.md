@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Metals Research
 **One-liner:** A research companion to the Infra Metals Dashboard — silver supply-side modeling, decades-long macro series, and the analytical write-ups that turn raw data into investment decisions.
 
 ## Origin (the Build Loop)

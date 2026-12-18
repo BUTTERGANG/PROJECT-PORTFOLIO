@@ -2,6 +2,23 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-17 — 404 page, compression, one h1, typecheck in CI
+
+- New `/404` page (noindex), served by `server.mjs` with status 404.
+- `server.mjs` serves text assets with brotli or gzip (per `Accept-Encoding`,
+  q-values honored), compressed once and cached in memory. Homepage 27 KB →
+  6 KB; images, video and fonts are untouched.
+- Project pages have one `<h1>`: `sync-content.mjs` drops each doc's
+  `# Title` (the layout renders it), replacing a CSS `display: none`.
+- Meta, Open Graph and Twitter descriptions are trimmed to 160 characters at
+  a word boundary (longest was 348).
+- One-liners no longer show raw `*italic*` / `**bold**` markers (e.g. Wine's
+  "snap a bottle \*or a glass\*") in the hero, cards, meta or alt text.
+- CI runs `astro check` before the build; fixed its 7 type errors and removed
+  the debug logging in `projects/[slug].astro`.
+- READMEs, PLAN.md, replit.md and the `astro.config` comment updated: 48 case
+  studies (35 with pages), Autoscale deploy, dark only, current TODOs.
+
 ## 2026-12-17 — Hide authoring notes, honest repo/demo labels, contact limits
 
 - Project pages no longer show the docs' internal sections: "What to show"

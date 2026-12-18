@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# TheKnot Vendor Scraper
 **One-liner:** A production-grade, Dockerized scraper that started as a single-site vendor collector and grew into a nationwide, 3-marketplace vendor-and-review intelligence pipeline with its own sentiment-analysis dashboard — a written engineering analysis, a test suite, and pre-commit gates behind it the whole way.
 
 ## Origin (the Build Loop)

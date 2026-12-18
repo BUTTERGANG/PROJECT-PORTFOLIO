@@ -35,7 +35,8 @@ export async function projectsByPillar(pillar: PillarKey): Promise<Project[]> {
  * blockquote so it can be rendered prominently outside the full markdown body.
  * Returns the inner text (markdown bold preserved) or null.
  */
-export function extractOrigin(body: string): string | null {
+export function extractOrigin(body: string | undefined): string | null {
+  if (!body) return null;
   const sec = body.match(/##\s+Origin[^\n]*\n([\s\S]*?)(?:\n##\s|\n*$)/);
   if (!sec) return null;
   const quote = sec[1]
@@ -47,10 +48,16 @@ export function extractOrigin(body: string): string | null {
   return quote || null;
 }
 
-/** Extract the "**One-liner:** ..." hook line. */
-export function extractOneLiner(body: string): string | null {
+/**
+ * Extract the "**One-liner:** ..." hook line as plain text. It is rendered as
+ * text (lede, card) and reused in meta descriptions and alt text, so inline
+ * `**bold**` / `*italic*` markers are stripped rather than shown raw.
+ */
+export function extractOneLiner(body: string | undefined): string | null {
+  if (!body) return null;
   const m = body.match(/\*\*One-liner:\*\*\s*(.+)/);
-  return m ? m[1].trim() : null;
+  if (!m) return null;
+  return m[1].replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(\S(?:.*?\S)?)\*/g, '$1').trim();
 }
 
 /**

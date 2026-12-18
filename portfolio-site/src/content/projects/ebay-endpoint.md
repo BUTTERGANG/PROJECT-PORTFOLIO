@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# eBay Endpoint
 **One-liner:** A standalone eBay Marketplace webhook service — challenge-response verification, ECDSA-signed deletion notifications, and a status dashboard — the compliance plumbing every eBay marketplace app must have.
 
 ## Origin (the Build Loop)

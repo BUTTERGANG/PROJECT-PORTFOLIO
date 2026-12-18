@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# 365 Day Productivity Tracker
 **One-liner:** A GitHub-style contribution grid for personal productivity — track daily tasks, build streaks, and see the whole year at a glance.
 
 ## Origin (the Build Loop)

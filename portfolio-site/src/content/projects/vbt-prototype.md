@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# VBT Tracker
 **One-liner:** A camera-first velocity-based training PWA that turns any phone into a bar-speed sensor — with AI autoregulation, BLE hardware support, and a live coaching dashboard.
 
 ## Origin (the Build Loop)

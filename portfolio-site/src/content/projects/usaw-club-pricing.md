@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# USAW Club Pricing
 **One-liner:** A research-grade dataset and interactive dashboard covering 770 USAW-affiliated weightlifting clubs across all 50 states — with public pricing for 331 (43%) — built entirely from free public web research.
 
 ## Origin (the Build Loop)

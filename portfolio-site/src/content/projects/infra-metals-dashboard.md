@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Infra Metals Dashboard
 **One-liner:** A zero-budget commodities and macro-cycle dashboard tracking 93 data series across 8 metals, 15 stocks, 28 macro indicators, COT, LME, and ERCOT — all from free sources.
 
 ## Origin (the Build Loop)

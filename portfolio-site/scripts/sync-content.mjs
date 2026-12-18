@@ -57,12 +57,14 @@ function extractShotList(md) {
 
 // Authoring notes stay in docs/ but never reach the published pages: the
 // "What to show" shot list (TODOs, blur/PII reminders), the "Case-study angle"
-// pitch line, and "> Note:" asides about the portfolio itself.
+// pitch line, and "> Note:" asides about the portfolio itself. The doc's
+// "# Title" goes too: ProjectLayout renders the page's one <h1> itself.
 const INTERNAL_SECTION = /^##\s+(What to show|Case-study angle)\b/i;
 function stripInternal(md) {
   const out = [];
-  let skip = false;
+  let skip = false, titleDropped = false;
   for (const line of md.split('\n')) {
+    if (!titleDropped && /^#\s/.test(line)) { titleDropped = true; continue; }
     if (/^##\s/.test(line)) skip = INTERNAL_SECTION.test(line);
     if (skip || /^>\s*Note:/i.test(line)) continue;
     out.push(line);

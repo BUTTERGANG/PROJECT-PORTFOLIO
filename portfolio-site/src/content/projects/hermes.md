@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Hermes + n8n Automation Stack
 **One-liner:** A self-hosted market-intelligence agent and automation layer running on a personal VPS — proof that Alex builds infrastructure, not just apps.
 
 ## Origin (the Build Loop)
