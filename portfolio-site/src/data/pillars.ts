@@ -21,7 +21,7 @@ export const PILLARS: Pillar[] = [
     label: 'Live Execution',
     tagline: 'Performs under pressure, in real time, with people watching.',
     teaser:
-      '120+ weddings and events as a DJ/MC — 90%+ NPS, Rookie of the Year, #1 DJ Q3 2025. Built on a decade of operations at scale: Amazon logistics, multi-event coordination. Zero do-overs, every time.',
+      '160+ weddings and events as a DJ/MC, 1,100+ hours live — 90%+ NPS, Rookie of the Year, #1 DJ Q3 2025. Built on a decade of operations at scale: Amazon logistics, multi-event coordination. Zero do-overs, every time.',
     order: 1,
   },
   {
