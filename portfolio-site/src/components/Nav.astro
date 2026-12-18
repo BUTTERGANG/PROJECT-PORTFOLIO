@@ -73,9 +73,13 @@ const onContact = path.startsWith('/contact');
   }
   .nav.is-scrolled { box-shadow: var(--shadow); border-bottom-color: var(--border-strong); }
 
+  /* Slides in with the boot sequence on the first page of a visit only:
+     replaying it on every page hid the menu you had just clicked. */
   @media (prefers-reduced-motion: no-preference) {
-    html.js .nav { animation: nav-in .5s cubic-bezier(.2,.7,.2,1) both; }
+    html.boot .nav { animation: nav-in .5s cubic-bezier(.2,.7,.2,1) both; }
   }
+  /* Its own view-transition group, so it holds still while pages crossfade. */
+  .nav { view-transition-name: site-nav; }
   @keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
   .nav__inner {

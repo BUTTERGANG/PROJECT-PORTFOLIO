@@ -1,6 +1,8 @@
 modules = ["nodejs-24", "web"]
 
-run = "cd portfolio-site && npm run dev -- --host 0.0.0.0 --port 5000"
+# The Run button previews the production build (what alexbutterfield.com serves).
+# For live reload while editing, run the "Dev server (live reload)" workflow instead.
+run = "cd portfolio-site && npm run build && PORT=5000 node server/server.mjs"
 
 [nix]
 channel = "stable-25_05"
@@ -20,6 +22,10 @@ externalPort = 80
 [[ports]]
 localPort = 5001
 externalPort = 3000
+
+[[ports]]
+localPort = 5077
+externalPort = 3002
 
 # ── Deployment (Autoscale) ───────────────────────────────────────────
 # A tiny zero-dependency Node server (portfolio-site/server/server.mjs) serves
@@ -46,6 +52,20 @@ args = "Start application"
 
 [[workflows.workflow]]
 name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd portfolio-site && npm run build && PORT=5000 node server/server.mjs"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+# Astro's dev server: live reload for editing, but pages load in pieces, so
+# it looks rougher than the real site. Same port; run one or the other.
+[[workflows.workflow]]
+name = "Dev server (live reload)"
 author = "agent"
 
 [[workflows.workflow.tasks]]

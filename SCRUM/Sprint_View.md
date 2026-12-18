@@ -52,6 +52,8 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Completed | Branch / commit |
 |------|-----------|-----------------|
+| [page_transition_flash](Archive/page_transition_flash.md) | 2026-12-18 | perf/page-transitions (PR #26) |
+| Footer collaboration line | 2026-12-18 | feat/footer-collab (PR #27) |
 | [venue_wall](Archive/venue_wall.md) | 2026-12-18 | feat/venue-wall (PR #25) |
 | [ui_review_fixes](Archive/ui_review_fixes.md) | 2026-12-18 | fix/review-findings (PR #23) |
 | [build_time_link_check](Archive/build_time_link_check.md) | 2026-12-18 | chore/build-link-check (PR #22) |
