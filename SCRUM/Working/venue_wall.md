@@ -24,12 +24,13 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 
 ## Acceptance Criteria
 
-- [x] "Where I've played" section with venues grouped by type, city where known
-- [x] "venues played" stat tile, computed from the data
-- [x] No overflow at 320–1280; build and check-links pass
-- [ ] Alex confirms groupings, cities, and the three venues taken from existing page copy
-- [ ] Cities for The Wilds, Three Fat Labs, The Barn at Bay Horse Inn (left blank rather than guessed)
-- [ ] Optional later: event counts per venue, to feature the top 6–8
+- [x] "Where I've played": a "Most played" ranked bar list (venues with 4+ events) and every venue grouped by area
+- [x] Data from Alex's event export: 68 venues, 159 events; residences and the corporate office left out; Ritz Charles + Pavilion and both Visionloft locations merged
+- [x] "venues played" stat tile and the totals computed from `src/data/venues.ts`
+- [x] No overflow at 320/375/768/1280; build, check-links and astro check pass
+- [ ] Alex: the "120+ events completed" stat vs. 162 events in the export (out of date, or does the export include future bookings?)
+- [ ] Alex: Black Iris Estate is Carmel in the export but Fishers in chat; the page uses Carmel
+- [ ] Alex: area groupings (Indianapolis, North suburbs, South, West, North & East)
 
 ---
 
@@ -38,3 +39,4 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 - 2026-12-18: built on `feat/venue-wall`. Groups pack as CSS columns (2 on desktop/tablet, 1 on phones). Also fixed the stat row on prose pages sitting 20px right of the text (`.prose ul` padding).
 - 2026-12-18: per Alex, Bash (Carmel) and Industry (Indianapolis) are two venues; added Black Iris Estate (Fishers). 21 venues.
 - 2026-12-18: added The Crystal Coop (Anderson, barn-style; city confirmed from its listings). Alex confirmed Regions Tower (Indianapolis). 22 venues.
+- 2026-12-18: rebuilt from Alex's full event export (72 lines). Grouped by area instead of venue type, since the export gives every city but type would have been guessed for ~15 venues. Most played = 10 venues with 4+ events. The Renaissance (Carmel) kept from Alex's earlier list with no count.

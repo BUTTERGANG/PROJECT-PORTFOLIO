@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pillarByKey, chapterWord } from '../data/pillars';
-import { venueGroups, venueCount } from '../data/venues';
+import { venueAreas, venueCount, venueEventTotal, mostPlayed } from '../data/venues';
+const top = mostPlayed(4);
+const topMax = top[0]?.events ?? 1;
 const pillar = pillarByKey('live')!;
 ---
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
@@ -25,8 +27,8 @@ const pillar = pillarByKey('live')!;
       across central Indiana — reading the floor and adjusting song flow in real time rather than
       running a fixed playlist. Often doubles as day-of coordinator: primary point of contact on the
       timeline, orchestrating 2–5 vendors per event so the night stays seamless. Crowds run 100–250
-      guests, the largest <strong>1,000</strong>, at venues including The Omni, Ritz Charles, Regions
-      Tower, and Laurel Hall (<a href="#venues">the full list</a>).
+      guests, the largest <strong>1,000</strong>, at {venueCount} venues around the state
+      (<a href="#venues">where I’ve played</a>).
     </p>
     <ul class="stat-band reveal-group">
       <li class="stat" style="--i:0"><span class="stat__num" data-count="120+">120+</span><span class="stat__label">events completed</span></li>
@@ -47,19 +49,34 @@ const pillar = pillarByKey('live')!;
     <section class="venues" id="venues" aria-labelledby="venues-h">
       <h3 id="venues-h">Where I’ve played</h3>
       <p class="venues__intro">
-        {venueCount} venues across central Indiana, from hotel ballrooms to barns. Every room
-        runs differently, from load-in and power to sound limits and the timeline, and I’ve
-        learned each one.
+        {venueEventTotal} events at {venueCount} venues across Indiana, from hotel ballrooms and
+        downtown lofts to barns and vineyards. Every room runs differently, from load-in and power
+        to sound limits and the timeline, and I’ve learned each one.
       </p>
-      <div class="venues__grid reveal-group">
-        {venueGroups.map((g, i) => (
-          <div class="venues__group" style={`--i:${i}`}>
-            <p class="venues__label">{g.label}</p>
+
+      <div class="top">
+        <p class="venues__label" id="top-h">Most played · events per venue</p>
+        <ol class="top__list" aria-labelledby="top-h">
+          {top.map((v) => (
+            <li class="top__row">
+              <span class="top__name">{v.name} <span class="top__city">{v.city}</span></span>
+              <span class="top__bar" aria-hidden="true">
+                <span class="top__fill" style={`width:${((v.events ?? 0) / topMax) * 100}%`}></span>
+              </span>
+              <span class="top__count">{v.events}<span class="visually-hidden"> events</span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="venues__grid">
+        {venueAreas.map((a) => (
+          <div class="venues__group">
+            <p class="venues__label">{a.label} · {a.venues.length}</p>
             <ul class="venues__list">
-              {g.venues.map((v) => (
+              {a.venues.map((v) => (
                 <li>
-                  <span class="venues__name">{v.name}</span>
-                  {v.city && <span class="venues__city">{v.city}</span>}
+                  {v.name}{v.city && v.city !== a.label && <span class="venues__city"> {v.city}</span>}
                 </li>
               ))}
             </ul>
@@ -131,25 +148,42 @@ const pillar = pillarByKey('live')!;
   .venues { margin: 1.5rem 0 1rem; scroll-margin-top: 5rem; }
   .venues h3 { margin-top: 0; }
   .venues__intro { color: var(--text-dim); }
-  /* Columns, not a grid: groups differ in length, so they pack top to bottom
-     instead of stretching to a shared row height. */
-  .venues__grid { columns: 2 260px; column-gap: var(--gap); margin-top: 1.2rem; }
+  .venues__label {
+    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em;
+    color: var(--accent-label); margin: 0 0 .6rem;
+  }
+  .venues__label::before { content: "// "; opacity: .7; }
+
+  /* Most played: ranked horizontal bars, one hue, baseline on the left,
+     rounded data end; the count is printed beside each bar. */
+  .top {
+    background: var(--bg-raised); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.1rem .8rem; margin: 1.2rem 0 var(--gap);
+  }
+  .top__list { list-style: none; padding: 0; margin: 0; }
+  .top__row {
+    display: grid; grid-template-columns: minmax(0, 18rem) 1fr 2ch;
+    align-items: center; gap: .3rem .9rem; margin: 0; padding: .32rem 0;
+  }
+  .top__name { color: var(--text); font-weight: 500; line-height: 1.3; }
+  .top__city { font-family: var(--font-mono); font-size: .74rem; color: var(--text-faint); margin-left: .3rem; white-space: nowrap; }
+  .top__bar { height: 8px; }
+  .top__fill { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .top__count { font-variant-numeric: tabular-nums; text-align: right; color: var(--text); font-weight: 600; }
+  @media (max-width: 560px) {
+    .top__row { grid-template-columns: 1fr 2ch; padding: .45rem 0; }
+    .top__name { grid-column: 1 / -1; }
+  }
+
+  /* All venues by area. Columns, not a grid: areas differ in length, so they
+     pack top to bottom instead of stretching to a shared row height. */
+  .venues__grid { columns: 2 260px; column-gap: var(--gap); }
   .venues__group {
     break-inside: avoid; margin-bottom: var(--gap);
     background: var(--bg-raised); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem 1.1rem .7rem;
+    border-radius: var(--radius); padding: 1rem 1.1rem .8rem;
   }
-  .venues__label {
-    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em;
-    color: var(--accent-label); margin: 0 0 .5rem;
-  }
-  .venues__label::before { content: "// "; opacity: .7; }
-  .venues__list { list-style: none; padding: 0; margin: 0; }
-  .venues__list li {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: .1rem .8rem; margin: 0; padding: .45rem 0; border-top: 1px solid var(--border);
-  }
-  .venues__list li:first-child { border-top: 0; }
-  .venues__name { color: var(--text); font-weight: 500; }
-  .venues__city { font-family: var(--font-mono); font-size: .78rem; color: var(--text-faint); }
+  .venues__list { list-style: none; padding: 0; margin: 0; font-size: .92rem; }
+  .venues__list li { margin: 0; padding: .22rem 0; line-height: 1.35; color: var(--text); }
+  .venues__city { font-family: var(--font-mono); font-size: .74rem; color: var(--text-faint); white-space: nowrap; }
 </style>
