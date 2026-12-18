@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 priority: P2
 area: ui, content
 agent_claimed: claude-code
@@ -29,8 +29,8 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 - [x] "venues played" stat tile and the totals computed from `src/data/venues.ts`
 - [x] No overflow at 320/375/768/1280; build, check-links and astro check pass
 - [x] Events stat: 120+ → 160+ (export: 162 DJ events); new 1,100+ hours tile and a per-year hours line (Alex's booked-DJ spreadsheet: 387 service rows, ~1,121 hours). Home chapter card updated to match
-- [ ] Alex: Black Iris Estate is Carmel in the export but Fishers in chat; the page uses Carmel
-- [ ] Alex: area groupings (Indianapolis, North suburbs, South, West, North & East)
+- [x] Black Iris Estate: Carmel (confirmed by Alex)
+- [x] Area groupings approved
 
 ---
 
@@ -42,3 +42,4 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 - 2026-12-18: rebuilt from Alex's full event export (72 lines). Grouped by area instead of venue type, since the export gives every city but type would have been guessed for ~15 venues. Most played = 10 venues with 4+ events. The Renaissance (Carmel) kept from Alex's earlier list with no count.
 - 2026-12-18: counts are DJ events only (heading says so). The Mill Top's 4 undercounts Alex's work there: he also works events on staff (security, back of house, setup/tear-down) that the export doesn't track, so its row carries a note. Counts dated "As of December 2026".
 - 2026-12-18: stats from Alex's booked-DJ sheet: ~1,121 hours (131 in 2023, 345 in 2024, 338 in 2025, 308 in 2026 to date). 387 is service rows, not events, so it isn't published. Five-tile stat rows lay out 3 over 2 from 541px up.
+- 2026-12-18: "25–40 live weddings and events a year" → "40+" (162 events since 2023, ~45 a year in full years). Alex approved; merged as PR #25.

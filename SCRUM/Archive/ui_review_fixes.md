@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 priority: P2
 area: accessibility, ui
 agent_claimed: claude-code
@@ -41,3 +41,4 @@ Recapturing the timeline (WeddingOS) and strain detail (Strain Catalog) screens 
 ## Work Log
 
 - 2026-12-18: fixes above on `fix/review-findings` (stacked on chore/build-link-check). Verified in headless Chromium: dots measure 26x32 / 46x32 and still switch panels; stat tiles 158/158/335 at 375px; no overflow, console errors or failed loads on home, photography, business, live-execution, weddingos, strain-catalog at 320/375/414/768/1280. Build and link check pass.
+- 2026-12-18: merged to main as PR #23.

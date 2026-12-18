@@ -14,9 +14,6 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Area | Priority | Branch |
 |------|------|----------|--------|
-| [build_time_link_check](Working/build_time_link_check.md) (review) | testing | P1 | chore/build-link-check |
-| [ui_review_fixes](Working/ui_review_fixes.md) (review) | accessibility, ui | P2 | fix/review-findings |
-| [venue_wall](Working/venue_wall.md) (review) | ui, content | P2 | feat/venue-wall |
 
 ---
 
@@ -55,6 +52,9 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Completed | Branch / commit |
 |------|-----------|-----------------|
+| [venue_wall](Archive/venue_wall.md) | 2026-12-18 | feat/venue-wall (PR #25) |
+| [ui_review_fixes](Archive/ui_review_fixes.md) | 2026-12-18 | fix/review-findings (PR #23) |
+| [build_time_link_check](Archive/build_time_link_check.md) | 2026-12-18 | chore/build-link-check (PR #22) |
 | [job_search_anchor](Archive/job_search_anchor.md) | 2026-12-18 | fix/review-findings |
 | [outage_diagnosis_2026-12-17](Archive/outage_diagnosis_2026-12-17.md) | 2026-12-17 | — |
 | [one_liner_markdown_markers](Archive/one_liner_markdown_markers.md) | 2026-12-17 | fix/portfolio-batch-two `f95bfe5` |

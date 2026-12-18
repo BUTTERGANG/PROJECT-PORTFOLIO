@@ -17,7 +17,7 @@ updated: 2026-12-18
 
 ## Context
 
-A low-variance scan of all screenshots plus first frames of every video flagged the WeddingOS and Strain Catalog shots (removed in [ui_review_fixes](../Working/ui_review_fixes.md)). The romaleos-2-tracker video shows an "eBay API not configured" banner and "No listings found".
+A low-variance scan of all screenshots plus first frames of every video flagged the WeddingOS and Strain Catalog shots (removed in [ui_review_fixes](../Archive/ui_review_fixes.md)). The romaleos-2-tracker video shows an "eBay API not configured" banner and "No listings found".
 
 ---
 
