@@ -15,6 +15,7 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 | Task | Area | Priority | Branch |
 |------|------|----------|--------|
 | [build_time_link_check](Working/build_time_link_check.md) (review) | testing | P1 | chore/build-link-check |
+| [ui_review_fixes](Working/ui_review_fixes.md) (review) | accessibility, ui | P2 | fix/review-findings |
 
 ---
 
@@ -24,6 +25,9 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 |-----------|------|----------|--------|
 | [rebuild_after_pr20_merge](Backlog/rebuild_after_pr20_merge.md) | testing, ops | P1 | waiting on #20 |
 | [job_search_anchor](Backlog/job_search_anchor.md) | ux | P2 | sprint |
+| [duplicate_origin_section](Backlog/duplicate_origin_section.md) | ui | P2 | after #20 |
+| [media_caption_audit](Backlog/media_caption_audit.md) | ui | P2 | needs Alex |
+| [xff_proxy_hops_check](Backlog/xff_proxy_hops_check.md) | security | P2 | needs Alex |
 | [security_headers](Backlog/security_headers.md) | security | P2 | after #20 |
 | [immutable_asset_caching](Backlog/immutable_asset_caching.md) | performance | P2 | after #20 |
 | [bare_slug_link_text](Backlog/bare_slug_link_text.md) | ui, docs | P2 | sprint |
@@ -32,7 +36,11 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 | [specific_video_labels](Backlog/specific_video_labels.md) | accessibility | P3 | sprint |
 | [lightbox_empty_img](Backlog/lightbox_empty_img.md) | accessibility, ui | P3 | sprint |
 | [standard_tier_link_targets](Backlog/standard_tier_link_targets.md) | ux | P3 | sprint |
-| [changelog_catchup](Backlog/changelog_catchup.md) (CHANGELOG + README) | docs | P3 | after #20 |
+| [changelog_catchup](Backlog/changelog_catchup.md) (CHANGELOG, README, PLAN, FINDINGS, replit.md drift) | docs | P3 | after #20 |
+| [server_input_hardening](Backlog/server_input_hardening.md) | security | P3 | after #20 |
+| [small_footer_link_targets](Backlog/small_footer_link_targets.md) | accessibility | P3 | after #20 |
+| [build_dep_advisories](Backlog/build_dep_advisories.md) | security | P3 | sprint |
+| [contact_global_cap_tradeoff](Backlog/contact_global_cap_tradeoff.md) | security | P3 | needs Alex |
 | [scrum_shutdown_vs_sync](Backlog/scrum_shutdown_vs_sync.md) | docs | P3 | sprint |
 | [replit_port_autoedit](Backlog/replit_port_autoedit.md) | ops | P3 | needs Alex |
 | [stray_your_file](Backlog/stray_your_file.md) | ops | P3 | needs Alex |

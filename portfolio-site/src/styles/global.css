@@ -285,3 +285,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-variant-numeric: tabular-nums; display: block;
 }
 .stat__label { margin-top: .45rem; font-size: .88rem; color: var(--text-dim); }
+/* Two columns on phones; an odd last tile takes the full row instead of
+   sitting alone in the left column. */
+@media (max-width: 540px) {
+  .stat-band { grid-template-columns: 1fr 1fr; }
+  .stat-band > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

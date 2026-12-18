@@ -623,12 +623,20 @@ const packages = [
   .reel__arrow:hover { color: var(--accent-text); border-color: var(--accent); }
   .reel__arrow:active { transform: scale(.94); }
   .reel__dots { display: flex; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+  /* The button is a 32px-tall tap target; the visible bar is its ::before. */
   .reel__dot {
-    width: 26px; height: 4px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
-    background: var(--border-strong);
-    transition: background-color .3s ease, width .35s cubic-bezier(.2,.7,.2,1);
+    position: relative; display: block;
+    width: 26px; height: 32px; padding: 0; border: 0; border-radius: 4px; cursor: pointer;
+    background: transparent;
+    transition: width .35s cubic-bezier(.2,.7,.2,1);
   }
-  .reel__dot.is-active { background: var(--accent); width: 46px; }
+  .reel__dot::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
+    border-radius: 99px; background: var(--border-strong);
+    transition: background-color .3s ease;
+  }
+  .reel__dot.is-active { width: 46px; }
+  .reel__dot.is-active::before { background: var(--accent); }
 
   /* ── The panel that drops in below ──────────────────────────────────────── */
   /* Only the active panel renders once JS is up. Without `html.js` (no JS at
@@ -721,6 +729,14 @@ const packages = [
   @media (max-width: 720px) {
     .masonry { columns: 2 160px; }
     .phero { min-height: min(66svh, 520px); }
+    /* On a phone the text covers most of the photo, including the bright veil,
+       so the middle of the scrim has to be much darker to keep it readable. */
+    .phero__scrim {
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--bg) 70%, transparent) 0%,
+        color-mix(in srgb, var(--bg) 82%, transparent) 40%,
+        color-mix(in srgb, var(--bg) 96%, transparent) 100%);
+    }
   }
   @media (max-width: 560px) {
     /* Cards a touch narrower so a second cover always peeks in, which is the
