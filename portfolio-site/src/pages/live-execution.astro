@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pillarByKey, chapterWord } from '../data/pillars';
-import { venueAreas, venueCount, venueEventTotal, mostPlayed } from '../data/venues';
+import { venueAreas, venueCount, venueEventTotal, venueCountsAsOf, mostPlayed } from '../data/venues';
 const top = mostPlayed(4);
 const topMax = top[0]?.events ?? 1;
 const pillar = pillarByKey('live')!;
@@ -56,6 +56,7 @@ const pillar = pillarByKey('live')!;
 
       <div class="top">
         <p class="venues__label" id="top-h">Most played · events per venue</p>
+        <p class="top__asof">As of {venueCountsAsOf}</p>
         <ol class="top__list" aria-labelledby="top-h">
           {top.map((v) => (
             <li class="top__row">
@@ -160,6 +161,7 @@ const pillar = pillarByKey('live')!;
     background: var(--bg-raised); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 1rem 1.1rem .8rem; margin: 1.2rem 0 var(--gap);
   }
+  .top__asof { margin: -.35rem 0 .6rem; font-family: var(--font-mono); font-size: .72rem; color: var(--text-faint); }
   .top__list { list-style: none; padding: 0; margin: 0; }
   .top__row {
     display: grid; grid-template-columns: minmax(0, 18rem) 1fr 2ch;

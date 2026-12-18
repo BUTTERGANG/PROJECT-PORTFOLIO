@@ -4,6 +4,9 @@
 // office. Same-venue rooms are merged (Ritz Charles + Pavilion; both Visionloft
 // locations). To add one, add a line to its area; totals update themselves.
 
+/** When the counts were last taken from the export. Update with the numbers. */
+export const venueCountsAsOf = 'December 2026';
+
 export interface Venue { name: string; city?: string; events?: number; }
 export interface VenueArea { label: string; venues: Venue[]; }
 
