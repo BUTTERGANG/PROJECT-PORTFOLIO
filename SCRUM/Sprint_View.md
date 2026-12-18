@@ -24,7 +24,6 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 | Task File | Area | Priority | Status |
 |-----------|------|----------|--------|
 | [rebuild_after_pr20_merge](Backlog/rebuild_after_pr20_merge.md) | testing, ops | P1 | waiting on #20 |
-| [job_search_anchor](Backlog/job_search_anchor.md) | ux | P2 | sprint |
 | [duplicate_origin_section](Backlog/duplicate_origin_section.md) | ui | P2 | after #20 |
 | [media_caption_audit](Backlog/media_caption_audit.md) | ui | P2 | needs Alex |
 | [xff_proxy_hops_check](Backlog/xff_proxy_hops_check.md) | security | P2 | needs Alex |
@@ -55,6 +54,7 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Completed | Branch / commit |
 |------|-----------|-----------------|
+| [job_search_anchor](Archive/job_search_anchor.md) | 2026-12-18 | fix/review-findings |
 | [outage_diagnosis_2026-12-17](Archive/outage_diagnosis_2026-12-17.md) | 2026-12-17 | — |
 | [one_liner_markdown_markers](Archive/one_liner_markdown_markers.md) | 2026-12-17 | fix/portfolio-batch-two `f95bfe5` |
 | [demo_video_playback](Archive/demo_video_playback.md) | 2026-12-17 | fix/demo-video-playback `29c9990` |
