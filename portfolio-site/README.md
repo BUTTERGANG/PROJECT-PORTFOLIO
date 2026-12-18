@@ -23,8 +23,9 @@ recordings) and, where deployed, public demo URLs.
 ```bash
 npm install
 npm run dev        # sync docs + Astro dev server (localhost:4321)
-npm run build      # → dist/  (static HTML + media)
+npm run build      # → dist/  (static HTML + media), then the link check
 npm run check      # astro check (typecheck; CI runs it too)
+npm run check:links  # re-run the broken-link check on dist/ alone
 npm run serve      # production server: dist/ + POST /api/contact
 npm run preview    # serve the built dist/ (no /api/contact)
 npm run sync       # re-copy docs → content (also runs automatically)
@@ -53,7 +54,9 @@ Autoscale Deployment (not Static: the contact form needs the server):
 - **Run command:** `node server/server.mjs` (serves `dist/`, gzip/brotli, the 404
   page and `POST /api/contact`; needs the `AGENTMAIL_KEY` secret)
 
-`.replit` already encodes this. `site:` in `astro.config.mjs` stays
+`.replit` already encodes this. In the workspace, the Run button builds and
+serves the same production site on port 5000; a separate "Dev server (live
+reload)" workflow runs `npm run dev` on that port (see `../replit.md`). `site:` in `astro.config.mjs` stays
 `https://alexbutterfield.com` so sitemap/OG tags use the canonical domain.
 
 ## Filling in demo URLs
