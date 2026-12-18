@@ -16,6 +16,7 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 |------|------|----------|--------|
 | [build_time_link_check](Working/build_time_link_check.md) (review) | testing | P1 | chore/build-link-check |
 | [ui_review_fixes](Working/ui_review_fixes.md) (review) | accessibility, ui | P2 | fix/review-findings |
+| [venue_wall](Working/venue_wall.md) (review) | ui, content | P2 | feat/venue-wall |
 
 ---
 

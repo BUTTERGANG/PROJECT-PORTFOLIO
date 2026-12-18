@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pillarByKey, chapterWord } from '../data/pillars';
+import { venueGroups, venueCount } from '../data/venues';
 const pillar = pillarByKey('live')!;
 ---
 <BaseLayout title={`${pillar.label} — Alex Butterfield`} description={pillar.tagline}>
@@ -25,12 +26,13 @@ const pillar = pillarByKey('live')!;
       running a fixed playlist. Often doubles as day-of coordinator: primary point of contact on the
       timeline, orchestrating 2–5 vendors per event so the night stays seamless. Crowds run 100–250
       guests, the largest <strong>1,000</strong>, at venues including The Omni, Ritz Charles, Regions
-      Tower, and Laurel Hall.
+      Tower, and Laurel Hall (<a href="#venues">the full list</a>).
     </p>
     <ul class="stat-band reveal-group">
       <li class="stat" style="--i:0"><span class="stat__num" data-count="120+">120+</span><span class="stat__label">events completed</span></li>
       <li class="stat" style="--i:1"><span class="stat__num" data-count="90%+">90%+</span><span class="stat__label">Net Promoter Score</span></li>
       <li class="stat" style="--i:2"><span class="stat__num" data-count="1,000">1,000</span><span class="stat__label">largest crowd</span></li>
+      <li class="stat" style="--i:3"><span class="stat__num" data-count={String(venueCount)}>{venueCount}</span><span class="stat__label">venues played</span></li>
     </ul>
     <ul class="awards">
       <li>🏆 Rookie of the Year 2023</li>
@@ -41,6 +43,30 @@ const pillar = pillarByKey('live')!;
       Labs), Long-Merits (Laurel Hall), Kane (Ghibli / Tyler Childers theme), Aping, Lowers
       (alt/rock, no rap, no country), Nortel (The Sycamore at Mallow Run).
     </p>
+
+    <section class="venues" id="venues" aria-labelledby="venues-h">
+      <h3 id="venues-h">Where I’ve played</h3>
+      <p class="venues__intro">
+        {venueCount} venues across central Indiana, from hotel ballrooms to barns. Every room
+        runs differently, from load-in and power to sound limits and the timeline, and I’ve
+        learned each one.
+      </p>
+      <div class="venues__grid reveal-group">
+        {venueGroups.map((g, i) => (
+          <div class="venues__group" style={`--i:${i}`}>
+            <p class="venues__label">{g.label}</p>
+            <ul class="venues__list">
+              {g.venues.map((v) => (
+                <li>
+                  <span class="venues__name">{v.name}</span>
+                  {v.city && <span class="venues__city">{v.city}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <h2>Fight-sport content — BKFC</h2>
     <p>
@@ -100,4 +126,30 @@ const pillar = pillarByKey('live')!;
     font-weight: 600;
   }
   .next { margin-top: 2rem; font-weight: 600; }
+
+  /* ── Venue wall ─────────────────────────────────────────────────────────── */
+  .venues { margin: 1.5rem 0 1rem; scroll-margin-top: 5rem; }
+  .venues h3 { margin-top: 0; }
+  .venues__intro { color: var(--text-dim); }
+  /* Columns, not a grid: groups differ in length, so they pack top to bottom
+     instead of stretching to a shared row height. */
+  .venues__grid { columns: 2 260px; column-gap: var(--gap); margin-top: 1.2rem; }
+  .venues__group {
+    break-inside: avoid; margin-bottom: var(--gap);
+    background: var(--bg-raised); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.1rem .7rem;
+  }
+  .venues__label {
+    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em;
+    color: var(--accent-label); margin: 0 0 .5rem;
+  }
+  .venues__label::before { content: "// "; opacity: .7; }
+  .venues__list { list-style: none; padding: 0; margin: 0; }
+  .venues__list li {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: .1rem .8rem; margin: 0; padding: .45rem 0; border-top: 1px solid var(--border);
+  }
+  .venues__list li:first-child { border-top: 0; }
+  .venues__name { color: var(--text); font-weight: 500; }
+  .venues__city { font-family: var(--font-mono); font-size: .78rem; color: var(--text-faint); }
 </style>
