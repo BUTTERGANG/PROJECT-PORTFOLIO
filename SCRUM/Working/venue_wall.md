@@ -40,3 +40,4 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 - 2026-12-18: per Alex, Bash (Carmel) and Industry (Indianapolis) are two venues; added Black Iris Estate (Fishers). 21 venues.
 - 2026-12-18: added The Crystal Coop (Anderson, barn-style; city confirmed from its listings). Alex confirmed Regions Tower (Indianapolis). 22 venues.
 - 2026-12-18: rebuilt from Alex's full event export (72 lines). Grouped by area instead of venue type, since the export gives every city but type would have been guessed for ~15 venues. Most played = 10 venues with 4+ events. The Renaissance (Carmel) kept from Alex's earlier list with no count.
+- 2026-12-18: counts are DJ events only (heading says so). The Mill Top's 4 undercounts Alex's work there: he also works events on staff (security, back of house, setup/tear-down) that the export doesn't track, so its row carries a note. Counts dated "As of December 2026".

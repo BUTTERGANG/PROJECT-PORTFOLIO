@@ -7,7 +7,8 @@
 /** When the counts were last taken from the export. Update with the numbers. */
 export const venueCountsAsOf = 'December 2026';
 
-export interface Venue { name: string; city?: string; events?: number; }
+/** `events` counts DJ events only; `note` covers work there in other roles. */
+export interface Venue { name: string; city?: string; events?: number; note?: string; }
 export interface VenueArea { label: string; venues: Venue[]; }
 
 export const venueAreas: VenueArea[] = [
@@ -42,7 +43,8 @@ export const venueAreas: VenueArea[] = [
       { name: 'The Sixpence', city: 'Whitestown', events: 10 },
       { name: 'The Ritz Charles', city: 'Carmel', events: 7 },
       { name: 'Finley Creek Vineyards', city: 'Zionsville', events: 6 },
-      { name: 'The Mill Top', city: 'Noblesville', events: 4 },
+      { name: 'The Mill Top', city: 'Noblesville', events: 4,
+        note: 'plus many more on staff: security, back of house, setup and tear-down' },
       { name: 'Bash', city: 'Carmel', events: 2 },
       { name: 'Black Iris Estate', city: 'Carmel', events: 2 },
       { name: 'The Bluffs at Conner Prairie', city: 'Fishers', events: 2 },
