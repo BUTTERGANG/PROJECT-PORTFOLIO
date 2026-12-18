@@ -48,6 +48,7 @@ export const venueGroups: VenueGroup[] = [
     label: 'Barns, wineries & outdoors',
     venues: [
       { name: 'The Sycamore at Mallow Run', city: 'Bargersville' },
+      { name: 'The Crystal Coop', city: 'Anderson' },
       { name: 'The Wilds' },
       { name: 'The Barn at Bay Horse Inn' },
     ],

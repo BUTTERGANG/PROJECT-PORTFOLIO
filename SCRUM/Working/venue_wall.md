@@ -37,3 +37,4 @@ Alex supplied 16 venues on 2026-12-18; Regions Tower, The Barn at Bay Horse Inn 
 
 - 2026-12-18: built on `feat/venue-wall`. Groups pack as CSS columns (2 on desktop/tablet, 1 on phones). Also fixed the stat row on prose pages sitting 20px right of the text (`.prose ul` padding).
 - 2026-12-18: per Alex, Bash (Carmel) and Industry (Indianapolis) are two venues; added Black Iris Estate (Fishers). 21 venues.
+- 2026-12-18: added The Crystal Coop (Anderson, barn-style; city confirmed from its listings). Alex confirmed Regions Tower (Indianapolis). 22 venues.
