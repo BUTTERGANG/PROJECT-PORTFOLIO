@@ -41,5 +41,5 @@ LA Media existed as talent and a camera, not as a business a stranger could buy 
 - Category pages span the studio's actual offering: portraits, sports, weddings, boudoir.
 
 ## Cross-links
-- The commercial front door to the same business whose back office is the [LA Media Dashboard](la-media-dashboard.md) — both run on NeonDB + Stripe, both did an "own-your-data" migration.
-- Part of the Photography & LA Media cluster with [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
+- The commercial front door to the same business whose back office is the [LA Media Dashboard](/projects/la-media-dashboard/) — both run on NeonDB + Stripe, both did an "own-your-data" migration.
+- Part of the Photography & LA Media cluster with [LightLog](/projects/lightlog/) and [photo-file-copier](/projects/photo-file-copier/).

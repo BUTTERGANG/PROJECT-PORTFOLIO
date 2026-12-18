@@ -31,7 +31,7 @@ A wedding lives or dies on its timeline — when the party starts, grand entranc
 ## Proof points
 - A v1 → v2 progression (TIMELINE → WEDDINGTIMELINE) that shows learning from a shipped tool.
 - Test coverage on a personal project.
-- Used against the real event workflow behind [DJ Ops paperwork](complete-paperwork.md).
+- Used against the real event workflow behind [DJ Ops paperwork](/projects/complete-paperwork/).
 
 ## Cross-links
-- Weddings cluster with [DJ Ops paperwork digitizer](complete-paperwork.md); connects to the off-repo Node.js/docx **run-of-show generator** script.
+- Weddings cluster with [DJ Ops paperwork digitizer](/projects/complete-paperwork/); connects to the off-repo Node.js/docx **run-of-show generator** script.

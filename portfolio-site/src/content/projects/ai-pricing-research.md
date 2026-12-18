@@ -39,5 +39,5 @@ LLM pricing is published as current-state marketing pages. Historical price move
 - Directly informs model selection across the portfolio's OpenRouter-powered projects.
 
 ## Cross-links
-- The **cost-data foundation** for every OpenRouter-powered project: [SALES-BOT](sales-bot.md), [live-dj-copilot](live-dj-copilot.md), [wedding-data-explorer](wedding-data-explorer.md).
-- The **knowledge-base-over-marketing-pages** approach matches [api-access](../docs/_INDEX.md) and [metals-research](metals-research.md).
+- The **cost-data foundation** for every OpenRouter-powered project: [SALES-BOT](/projects/sales-bot/), live-dj-copilot, wedding-data-explorer.
+- The **knowledge-base-over-marketing-pages** approach matches api-access and metals-research.

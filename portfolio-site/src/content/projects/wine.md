@@ -46,6 +46,6 @@ The wine app market has 70M+ users across Vivino, CellarTracker, Wine-Searcher, 
 - **Live on :8002** and iterating daily — groups, notifications, security, and map modes all shipped in its first week.
 
 ## Cross-links
-- The **map + geocoding + POI aggregation** DNA is shared with [k9-overwatch](k9-overwatch.md) (lost pets on a map) and [civic-duty](civic-duty.md) (civic data on a map).
-- The **free-data sourcing discipline** (TTB/OSM/government sets) is the same muscle as [api-access](../docs/_INDEX.md) and [infra-metals-dashboard](infra-metals-dashboard.md).
-- Photo-ID-of-objects is the pattern from [thrift-lens](thrift-lens.md) and [complete-paperwork](complete-paperwork.md) pointed at wine.
+- The **map + geocoding + POI aggregation** DNA is shared with [k9-overwatch](/projects/k9-overwatch/) (lost pets on a map) and [civic-duty](/projects/civic-duty/) (civic data on a map).
+- The **free-data sourcing discipline** (TTB/OSM/government sets) is the same muscle as api-access and [infra-metals-dashboard](/projects/infra-metals-dashboard/).
+- Photo-ID-of-objects is the pattern from [thrift-lens](/projects/thrift-lens/) and [complete-paperwork](/projects/complete-paperwork/) pointed at wine.

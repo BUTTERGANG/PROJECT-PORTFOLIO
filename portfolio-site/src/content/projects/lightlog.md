@@ -41,5 +41,5 @@ The quality of a photo is set before you ever press the shutter, by the light. K
 - MIT-licensed, documented (`README`, `SETUP.md`, `IMPLEMENTATION.md`, `CONTRIBUTING.md`), React 18 / Node 20 / TypeScript 5.
 
 ## Cross-links
-- Part of the Photography & LA Media cluster with [LA Media Dashboard](la-media-dashboard.md), [LA Media website](la-media-website.md), and [photo-file-copier](photo-file-copier.md).
-- Shares the **React + Radix + TanStack + Wouter + Zod + Vite** app skeleton with [LA Media Dashboard](la-media-dashboard.md) and [Mind Games](mind-games.md) — the same stack reused across builds.
+- Part of the Photography & LA Media cluster with [LA Media Dashboard](/projects/la-media-dashboard/), [LA Media website](/projects/la-media-website/), and [photo-file-copier](/projects/photo-file-copier/).
+- Shares the **React + Radix + TanStack + Wouter + Zod + Vite** app skeleton with [LA Media Dashboard](/projects/la-media-dashboard/) and [Mind Games](/projects/mind-games/) — the same stack reused across builds.

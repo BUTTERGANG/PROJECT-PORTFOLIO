@@ -33,4 +33,4 @@ Ordinary task apps live in the present: check a box, it disappears, and you lose
 - A good "built for myself, ships clean" example.
 
 ## Cross-links
-- Life-admin cluster with [ECHO](echo.md) (journaling/streaks) and [personal-finance-dashboard](personal-finance-dashboard.md).
+- Life-admin cluster with [ECHO](/projects/echo/) (journaling/streaks) and [personal-finance-dashboard](/projects/personal-finance-dashboard/).

@@ -42,5 +42,5 @@ Prediction markets price events as probabilities. If a market says "30% chance" 
 - Deliberately un-shipped to production capital — paper-trade gate is the point, not a limitation.
 
 ## Cross-links
-- Shares the "**AI reasoning over scraped/market data with a discipline layer**" shape with [thrift-lens](thrift-lens.md) (Vision + comps + deal score) and [public-storage-bot](public-storage-bot.md) (rates + Claude "is this a deal?").
-- Part of the off-repo infra story alongside [Hermes](hermes.md) (n8n, MCP, VPS).
+- Shares the "**AI reasoning over scraped/market data with a discipline layer**" shape with [thrift-lens](/projects/thrift-lens/) (Vision + comps + deal score) and public-storage-bot (rates + Claude "is this a deal?").
+- Part of the off-repo infra story alongside [Hermes](/projects/hermes/) (n8n, MCP, VPS).

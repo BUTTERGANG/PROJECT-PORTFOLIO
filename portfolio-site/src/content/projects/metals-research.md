@@ -38,5 +38,5 @@ The Infra Metals Dashboard is excellent at showing what's happening now — 93 d
 - **Directed research** — every write-up is thesis-driven, not just "here's a chart of this series."
 
 ## Cross-links
-- Direct companion to [Infra Metals Dashboard](infra-metals-dashboard.md) — the research layer behind the 93-series dashboard.
-- Shares the **commodity-macro analysis** approach with the broader infra cluster ([hermes](hermes.md), [security-research](security-research.md), [home-infrastructure](home-infrastructure.md)).
+- Direct companion to [Infra Metals Dashboard](/projects/infra-metals-dashboard/) — the research layer behind the 93-series dashboard.
+- Shares the **commodity-macro analysis** approach with the broader infra cluster ([hermes](/projects/hermes/), [security-research](/projects/security-research/), home-infrastructure).

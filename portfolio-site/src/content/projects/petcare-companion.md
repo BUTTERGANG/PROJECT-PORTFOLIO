@@ -42,5 +42,5 @@ Pet owners need to track vaccinations, vet visits, weights, and medications — 
 - **31 API routes** covering every feature module.
 
 ## Cross-links
-- Shares the **PWA + FastAPI + SQLite** pattern with the [live-dj-copilot](live-dj-copilot.md) and [k9-overwatch](k9-overwatch.md).
+- Shares the **PWA + FastAPI + SQLite** pattern with the live-dj-copilot and [k9-overwatch](/projects/k9-overwatch/).
 - The **non-technical-user design discipline** is the opposite of most portfolio projects, which is what makes it a good range signal.

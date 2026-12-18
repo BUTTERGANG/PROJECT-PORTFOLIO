@@ -38,5 +38,5 @@ USAW club pricing doesn't exist as a dataset. Clubs bury rates behind contact fo
 - **Zero paid APIs** — built from club sites alone.
 
 ## Cross-links
-- Sits in the **weightlifting cluster** with [mind-games](mind-games.md), [weightlifting-equipment](weightlifting-equipment.md), and [vbt-prototype](vbt-prototype.md) — the domain-moat applied to market research.
-- The **free-public-data + honest-coverage** approach mirrors [infra-metals-dashboard](infra-metals-dashboard.md) (93 series from government/exchange sites) and [strain-catalog](strain-catalog.md).
+- Sits in the **weightlifting cluster** with [mind-games](/projects/mind-games/), weightlifting-equipment, and [vbt-prototype](/projects/vbt-prototype/) — the domain-moat applied to market research.
+- The **free-public-data + honest-coverage** approach mirrors [infra-metals-dashboard](/projects/infra-metals-dashboard/) (93 series from government/exchange sites) and [strain-catalog](/projects/strain-catalog/).

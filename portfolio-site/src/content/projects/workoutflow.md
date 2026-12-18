@@ -45,5 +45,5 @@ Coaching a weightlifting team is a data problem wearing a clipboard. A coach wri
 - End-to-end data model: Organization → Team → Program (Weeks/Days/Exercises) → Workout Session → Exercise Log → Set Log, with comprehensive atomic cascade deletes.
 
 ## Cross-links
-- The programming/team half of the weightlifting toolchain with [Mind Games](mind-games.md) (the competition/data anchor) and [VBT Tracker](vbt-prototype.md) (the in-gym bar-speed measurement layer). Same domain expertise — Olympic weightlifting — expressed at three different layers.
+- The programming/team half of the weightlifting toolchain with [Mind Games](/projects/mind-games/) (the competition/data anchor) and [VBT Tracker](/projects/vbt-prototype/) (the in-gym bar-speed measurement layer). Same domain expertise — Olympic weightlifting — expressed at three different layers.
 - Shares the **Drizzle + Neon PostgreSQL + Replit** stack with Mind Games.

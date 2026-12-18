@@ -38,5 +38,5 @@ Job boards are built for search, not analysis. You can find a job, but you can't
 - **Market-intel output** — answers questions like "which companies are hiring most right now" and "what are the salary ranges for this title."
 
 ## Cross-links
-- Sibling project to [JOB-HUNTER](job-hunter.md) (same domain, different output — JOB-HUNTER is the application tool, Indiana Jobs Data is the market-intel side).
-- The **scheduled pipeline + DOCX generation** pattern connects to [JOB-HUNTER](job-hunter.md) (DOCX defense) and [SALES-BOT](sales-bot.md) (cron-triggered data flow).
+- Sibling project to [JOB-HUNTER](/projects/job-hunter/) (same domain, different output — JOB-HUNTER is the application tool, Indiana Jobs Data is the market-intel side).
+- The **scheduled pipeline + DOCX generation** pattern connects to [JOB-HUNTER](/projects/job-hunter/) (DOCX defense) and [SALES-BOT](/projects/sales-bot/) (cron-triggered data flow).

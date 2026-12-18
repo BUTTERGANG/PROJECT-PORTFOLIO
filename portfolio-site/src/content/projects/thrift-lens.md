@@ -47,5 +47,5 @@ Sourcing thrift items to flip means making a buy/pass call in seconds, in the ai
 - **Zero image storage** and **zero accounts** — privacy is a stated product feature, not an afterthought.
 
 ## Cross-links
-- **Same photograph-it-and-extract Vision pattern** as the DJ paperwork PWA, [COMPLETE-PAPERWORK](complete-paperwork.md) — point the camera at a real-world artifact, let Claude Vision turn it into structured data, act on the result. ThriftLens applies that pattern to resale sourcing instead of wedding paperwork.
-- Shares the **"AI says: is this actually a deal?"** shape with [public-storage-bot](public-storage-bot.md) (rates → Claude verdict) and [POLYBOT](polybot.md) (market price vs. AI estimate → trade/skip).
+- **Same photograph-it-and-extract Vision pattern** as the DJ paperwork PWA, [COMPLETE-PAPERWORK](/projects/complete-paperwork/) — point the camera at a real-world artifact, let Claude Vision turn it into structured data, act on the result. ThriftLens applies that pattern to resale sourcing instead of wedding paperwork.
+- Shares the **"AI says: is this actually a deal?"** shape with public-storage-bot (rates → Claude verdict) and [POLYBOT](/projects/polybot/) (market price vs. AI estimate → trade/skip).

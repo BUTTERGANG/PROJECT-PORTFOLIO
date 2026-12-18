@@ -40,4 +40,4 @@ Sales coaching for wedding vendors doesn't exist — there's no "go practice you
 
 ## Cross-links
 - Built as a **WeddingOS companion** — SALES-BOT closes the loop from lead inquiry to signed contract with better margin.
-- Shares the **domain-specific analysis** DNA with [POLYBOT](polybot.md) (where the domain is betting markets, not sales calls).
+- Shares the **domain-specific analysis** DNA with [POLYBOT](/projects/polybot/) (where the domain is betting markets, not sales calls).

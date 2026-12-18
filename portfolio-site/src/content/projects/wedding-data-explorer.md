@@ -39,5 +39,5 @@ The wedding-vendor dataset (1,734 vendors, 32,613 reviews across TheKnot and Zol
 - **~11MB snapshot** — the entire national dataset ships inside the repo.
 
 ## Cross-links
-- Built directly on the dataset from [wedding-pricing-compare](wedding-pricing-compare.md) and [theknot-scraper](theknot-scraper.md) — the interface layer of the same data story.
-- The **text-to-SQL** pattern connects to [SALES-BOT](sales-bot.md) (LLM over a fixed domain schema).
+- Built directly on the dataset from [wedding-pricing-compare](/projects/wedding-pricing-compare/) and [theknot-scraper](/projects/theknot-scraper/) — the interface layer of the same data story.
+- The **text-to-SQL** pattern connects to [SALES-BOT](/projects/sales-bot/) (LLM over a fixed domain schema).

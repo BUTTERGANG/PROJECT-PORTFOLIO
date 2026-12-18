@@ -42,6 +42,6 @@ Professional macro research costs $2,000+/month for Bloomberg or Reuters termina
 - **Dalio categorization** applied to every series — not just raw numbers, but the lens that institutional research desks use.
 
 ## Cross-links
-- The **Playwright extraction discipline** connects this to [EARLS](earls.md), [price-scrapers](price-scrapers.md), and [theknot-scraper](theknot-scraper.md).
-- The **cron + dashboard delivery pattern** is the same architecture as [productivity-tracker](productivity-tracker.md) and the Master Dashboard.
-- Shares the **commodity domain** with [metals-research](metals-research.md).
+- The **Playwright extraction discipline** connects this to [EARLS](/projects/earls/), [price-scrapers](/projects/price-scrapers/), and [theknot-scraper](/projects/theknot-scraper/).
+- The **cron + dashboard delivery pattern** is the same architecture as [productivity-tracker](/projects/productivity-tracker/) and the Master Dashboard.
+- Shares the **commodity domain** with metals-research.

@@ -53,11 +53,20 @@ export function extractOneLiner(body: string): string | null {
   return m ? m[1].trim() : null;
 }
 
-/** Very small **bold** → <strong> renderer for the origin/one-liner snippets. */
+/**
+ * Very small markdown → HTML renderer for the origin/one-liner snippets:
+ * **bold** and [links](…). sync-content has already pointed links between
+ * docs at real pages; any other link that isn't site-absolute or http(s)
+ * keeps only its text.
+ */
 export function mdBoldToHtml(s: string): string {
   const esc = s
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return esc
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text: string, href: string) => {
+      return /^(\/|https?:)/.test(href) ? `<a href="${href}">${text}</a>` : text;
+    })
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
 
 /**

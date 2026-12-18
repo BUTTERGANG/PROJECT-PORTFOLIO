@@ -38,5 +38,5 @@ eBay's Marketplace Account Deletion/Closure notifications are a hard requirement
 - Security-first defaults: signed-only POSTs, negative caching, body caps, rate limiting, metadata-only dashboard.
 
 ## Cross-links
-- The compliance layer behind [romaleos-2-tracker](romaleos-2-tracker.md) and the eBay comps in [thrift-lens](thrift-lens.md) and [EARLS](earls.md).
+- The compliance layer behind romaleos-2-tracker and the eBay comps in [thrift-lens](/projects/thrift-lens/) and [EARLS](/projects/earls/).
 - Same "extract the shared service" instinct as the business-recon CRM serving multiple scrape flows.

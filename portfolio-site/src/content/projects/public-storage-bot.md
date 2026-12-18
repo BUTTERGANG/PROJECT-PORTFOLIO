@@ -13,7 +13,7 @@ status: live
 **One-liner:** A tool that pulls live Public Storage unit pricing across locations and a Telegram bot that uses Claude to tell me whether the current rate is actually a good deal.
 
 ## Origin (the Build Loop)
-> Because I **was pricing self-storage units**, I kept hitting **the fact that Public Storage rates fluctuate constantly and there's no easy way to know if right now is a good time to book**, so I built **an aggregator that scrapes rates across locations plus a Claude-powered Telegram bot that judges the deal**, that **turns "is this a good rate?" into an on-demand answer in my chat app**. It taught me **the reusable pattern: scrape a market, then let an AI make the buy/skip call — the same shape I later scaled up in [POLYBOT](polybot.md).**
+> Because I **was pricing self-storage units**, I kept hitting **the fact that Public Storage rates fluctuate constantly and there's no easy way to know if right now is a good time to book**, so I built **an aggregator that scrapes rates across locations plus a Claude-powered Telegram bot that judges the deal**, that **turns "is this a good rate?" into an on-demand answer in my chat app**. It taught me **the reusable pattern: scrape a market, then let an AI make the buy/skip call — the same shape I later scaled up in [POLYBOT](/projects/polybot/).**
 
 ## The problem
 Storage pricing is opaque and time-sensitive — the same unit swings in price, and the "sale" may or may not be real. I wanted real-time pricing across locations and a quick verdict on whether to book, without building a whole dashboard I'd never open.
@@ -34,4 +34,4 @@ Storage pricing is opaque and time-sensitive — the same unit swings in price, 
 - An early, small version of the "scrape a market → AI decides" pattern.
 
 ## Cross-links
-- Same **scrape-then-AI-judge** DNA as [POLYBOT](polybot.md) (markets), [thrift-lens](thrift-lens.md) (resale), and [Hermes](hermes.md) (delivery to chat).
+- Same **scrape-then-AI-judge** DNA as [POLYBOT](/projects/polybot/) (markets), [thrift-lens](/projects/thrift-lens/) (resale), and [Hermes](/projects/hermes/) (delivery to chat).

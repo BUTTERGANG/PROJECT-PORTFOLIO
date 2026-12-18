@@ -41,6 +41,6 @@ Wedding vendors need to know the market rate to price competitively, but the pri
 - **28 metro areas** covered with DJ (787) and coordinator (836) as the deepest categories.
 
 ## Cross-links
-- Shares the **GraphQL introspection technique** and the underlying vendor/review dataset with [theknot-scraper](theknot-scraper.md), which analyzes the same data for sentiment/complaint patterns rather than pricing.
-- The **multi-source scraping discipline** connects it to [price-scrapers](price-scrapers.md), [EARLS](earls.md), and [infra-metals-dashboard](infra-metals-dashboard.md).
-- Feeds directly into [SALES-BOT](sales-bot.md) (market-rate anchoring for sales calls).
+- Shares the **GraphQL introspection technique** and the underlying vendor/review dataset with [theknot-scraper](/projects/theknot-scraper/), which analyzes the same data for sentiment/complaint patterns rather than pricing.
+- The **multi-source scraping discipline** connects it to [price-scrapers](/projects/price-scrapers/), [EARLS](/projects/earls/), and [infra-metals-dashboard](/projects/infra-metals-dashboard/).
+- Feeds directly into [SALES-BOT](/projects/sales-bot/) (market-rate anchoring for sales calls).

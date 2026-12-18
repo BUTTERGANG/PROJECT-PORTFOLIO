@@ -38,5 +38,5 @@ Most "AI agent" projects live on someone else's platform and die when the free t
 - Human-review loop makes the output usable by a non-engineer.
 
 ## Cross-links
-- Shares the **MCP + AI + scheduled delivery** DNA with [POLYBOT](polybot.md) (n8n workflow, Discord) and the job-market scraper that also surfaces in [JOB-HUNTER](job-hunter.md).
-- Part of the off-repo infrastructure story with [Home Infrastructure](home-infrastructure.md) and [Security Research](security-research.md).
+- Shares the **MCP + AI + scheduled delivery** DNA with [POLYBOT](/projects/polybot/) (n8n workflow, Discord) and the job-market scraper that also surfaces in [JOB-HUNTER](/projects/job-hunter/).
+- Part of the off-repo infrastructure story with Home Infrastructure and [Security Research](/projects/security-research/).

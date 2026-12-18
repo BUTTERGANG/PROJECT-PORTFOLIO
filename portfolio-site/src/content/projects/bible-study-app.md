@@ -33,4 +33,4 @@ Good Bible-study software exists but it's costly and bloated. I wanted the core 
 - AI assistant grounded in structured study data, not a bare chatbot.
 
 ## Cross-links
-- Life-admin/personal cluster; shares the **FastAPI + AI-over-structured-data** shape with [personal-finance-dashboard](personal-finance-dashboard.md).
+- Life-admin/personal cluster; shares the **FastAPI + AI-over-structured-data** shape with [personal-finance-dashboard](/projects/personal-finance-dashboard/).

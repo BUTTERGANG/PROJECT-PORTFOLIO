@@ -46,6 +46,6 @@ LA Media owns gear worth more than the shoot day pays for. Lending it out meant:
 - **Valuation is sourced, not guessed** — replacement cost comes from live eBay active + sold listings, and the daily rate is derived from it by category.
 
 ## Cross-links
-- Part of the **Photography & LA Media** cluster with the [LA Media Dashboard](la-media-dashboard.md), the [LA Media Website](la-media-website.md), [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
-- Reads like its siblings: the [LA Media Dashboard](la-media-dashboard.md) runs invoicing and contracts for the same business, and **Complete Paperwork** takes the same "turn a document into structured data" instinct in the opposite direction.
-- Pricing off live marketplace comps is the same pattern as [thrift-lens](thrift-lens.md) and [romaleos-2-tracker](romaleos-2-tracker.md).
+- Part of the **Photography & LA Media** cluster with the [LA Media Dashboard](/projects/la-media-dashboard/), the [LA Media Website](/projects/la-media-website/), [LightLog](/projects/lightlog/) and [photo-file-copier](/projects/photo-file-copier/).
+- Reads like its siblings: the [LA Media Dashboard](/projects/la-media-dashboard/) runs invoicing and contracts for the same business, and **Complete Paperwork** takes the same "turn a document into structured data" instinct in the opposite direction.
+- Pricing off live marketplace comps is the same pattern as [thrift-lens](/projects/thrift-lens/) and romaleos-2-tracker.

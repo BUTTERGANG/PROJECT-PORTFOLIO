@@ -41,4 +41,4 @@ Grocery prices vary meaningfully store to store, and each retailer exposes its d
 - Full pipeline: scrape → Postgres → API → dashboard.
 
 ## Cross-links
-- Deepest example of the **scraping-craft** thread running through [Mind Games](mind-games.md), [EARLS](earls.md), [the TheKnot scraper](theknot-scraper.md), and [k9-overwatch](k9-overwatch.md).
+- Deepest example of the **scraping-craft** thread running through [Mind Games](/projects/mind-games/), [EARLS](/projects/earls/), [the TheKnot scraper](/projects/theknot-scraper/), and [k9-overwatch](/projects/k9-overwatch/).

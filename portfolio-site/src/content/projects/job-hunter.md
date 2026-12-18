@@ -44,5 +44,5 @@ Job hunting for the exact kind of role this portfolio is about — ops/AGM — m
 - Deduplicated, scheduled, alerting — a real running system.
 
 ## Cross-links
-- Shares the **scrape → AI-score → deliver** shape with [Hermes](hermes.md) and the "AI says is-this-worth-it" judgment in [thrift-lens](thrift-lens.md) and [POLYBOT](polybot.md).
-- It's the living proof behind the [Where It's Heading](../next-chapter.md) pillar.
+- Shares the **scrape → AI-score → deliver** shape with [Hermes](/projects/hermes/) and the "AI says is-this-worth-it" judgment in [thrift-lens](/projects/thrift-lens/) and [POLYBOT](/projects/polybot/).
+- It's the living proof behind the [Where It's Heading](/next-chapter/) pillar.

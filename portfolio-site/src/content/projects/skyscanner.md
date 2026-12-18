@@ -37,5 +37,5 @@ Skyscanner sits behind PerimeterX: plain requests get fingerprinted and blocked,
 - **Running in production** — VPS API auto-starts on boot; the app refreshes on a schedule without babysitting.
 
 ## Cross-links
-- The **anti-bot ladder** (mobile API → stealth browser → managed proxy) is the most advanced rung of the scraping thread: [price-scrapers](price-scrapers.md), [EARLS](earls.md), [theknot-scraper](theknot-scraper.md), [infra-metals-dashboard](infra-metals-dashboard.md).
-- The **track → history → alert** app shape matches [romaleos-2-tracker](romaleos-2-tracker.md) and [public-storage-bot](public-storage-bot.md).
+- The **anti-bot ladder** (mobile API → stealth browser → managed proxy) is the most advanced rung of the scraping thread: [price-scrapers](/projects/price-scrapers/), [EARLS](/projects/earls/), [theknot-scraper](/projects/theknot-scraper/), [infra-metals-dashboard](/projects/infra-metals-dashboard/).
+- The **track → history → alert** app shape matches romaleos-2-tracker and public-storage-bot.
