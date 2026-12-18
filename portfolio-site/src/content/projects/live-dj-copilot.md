@@ -1,7 +1,7 @@
 ---
 project: Live DJ Co-Pilot
 repo: BUTTERGANG/live-dj-copilot
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: weddings
@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Live DJ Co-Pilot
 **One-liner:** A DJ suggestion engine that reads the room and suggests next tracks, transitions, and crowd-management moves — built as a FastAPI + mobile PWA.
 
 ## Origin (the Build Loop)
@@ -41,13 +40,6 @@ A working DJ manages three things at once: what's playing now, what comes next, 
 - **Real library ingestion** — Rekordbox XML/JSON/CSV import verified across all three formats, duplicate-safe.
 - **Real-event workflow** — built for Alex's own weekend workflow, not a hypothetical use case.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo is public). The suggestion UI on mobile with a current-track context and next-track suggestion is the hero.
-- **Visuals needed:** the mobile PWA suggestion screen; the genre-map visualization; a sample suggestion with transition type and energy delta.
-
 ## Cross-links
-- Sits in the **weddings/DJ cluster** with [Wedding Timeline Planner](wedding-timelines.md), [WeddingOS](weddingos.md), and [COMPLETE-PAPERWORK](complete-paperwork.md).
-- The **LLM-structured-output** pattern connects to [SALES-BOT](sales-bot.md) and [POLYBOT](polybot.md).
-
-## Case-study angle
-A DJ who built his own mobile co-pilot because the commercial tools (DJ.Studio, Mixed In Key) are desktop-only and don't read the room. **It's the "scratch your own itch" ethos applied to the literal DJ table — mobile-first, context-aware, and built for the moment between tracks.**
+- Sits in the **weddings/DJ cluster** with [Wedding Timeline Planner](/projects/wedding-timelines/), [WeddingOS](/projects/weddingos/), and [COMPLETE-PAPERWORK](/projects/complete-paperwork/).
+- The **LLM-structured-output** pattern connects to [SALES-BOT](/projects/sales-bot/) and [POLYBOT](/projects/polybot/).

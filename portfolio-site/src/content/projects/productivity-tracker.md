@@ -1,7 +1,7 @@
 ---
 project: 365 Day Productivity Tracker
 repo: BUTTERGANG/productivity-tracker
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# 365 Day Productivity Tracker
 **One-liner:** A GitHub-style contribution grid for personal productivity — track daily tasks, build streaks, and see the whole year at a glance.
 
 ## Origin (the Build Loop)
@@ -32,12 +31,5 @@ Ordinary task apps live in the present: check a box, it disappears, and you lose
 - Simple, finished, public, and deployable in minutes.
 - A good "built for myself, ships clean" example.
 
-## What to show
-- **Demo:** Deploy the static build to Vercel/Pages (repo is public) — instant live URL.
-- **Visuals needed:** the filled-in contribution grid; a streak view.
-
 ## Cross-links
-- Life-admin cluster with [ECHO](echo.md) (journaling/streaks) and [personal-finance-dashboard](personal-finance-dashboard.md).
-
-## Case-study angle
-A small, honest "I build for myself" piece — and the easiest thing on the whole site to put behind a live URL, which makes it useful as a low-stakes first demo link.
+- Life-admin cluster with [ECHO](/projects/echo/) (journaling/streaks) and [personal-finance-dashboard](/projects/personal-finance-dashboard/).

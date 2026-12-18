@@ -1,7 +1,7 @@
 ---
 project: Earl's Auction Scraper & Monitor
 repo: BUTTERGANG/EARLS
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Earl's Auction Scraper & Monitor
 **One-liner:** A Playwright scraper that watches every lot at Earl's live auctions, tracks each bid over time, looks up the retail price, and tells me the actual dollars-and-percent savings — so I know which lots are a real deal before I bid.
 
 ## Origin (the Build Loop)
@@ -45,13 +44,6 @@ Earl's runs live online auctions where prices move as people bid. The whole game
 - JavaScript-heavy target read reliably with a real Chromium browser.
 - Exports to **CSV and JSON** for offline sorting of the best deals.
 
-## What to show
-- **Demo:** No clickable UI — it's a scraper/CLI + background monitor. Show terminal output and exports.
-- **Visuals needed:** the `--once` comparison report in the terminal (lot, current bid, retail, $ saved, % off); a `deals.csv` export opened in a spreadsheet sorted by % savings; optionally a snippet of the price-history table showing a lot's bid climbing across cycles.
-
 ## Cross-links
-- Shares the **scrape → resolve a comp → compute savings** shape with [price-scrapers](price-scrapers.md) (grocery prices across stores) and the retail-comparison half of [thrift-lens](thrift-lens.md).
-- Real-browser rendering of a JavaScript-heavy site is the same core challenge taken much further in [TheKnot scraper](theknot-scraper.md).
-
-## Case-study angle
-Alex turned live-auction bidding into a data problem: a continuous monitor that tracks every lot's price over time and computes real savings against retail, so the buy decision is backed by numbers instead of adrenaline.
+- Shares the **scrape → resolve a comp → compute savings** shape with [price-scrapers](/projects/price-scrapers/) (grocery prices across stores) and the retail-comparison half of [thrift-lens](/projects/thrift-lens/).
+- Real-browser rendering of a JavaScript-heavy site is the same core challenge taken much further in [TheKnot scraper](/projects/theknot-scraper/).

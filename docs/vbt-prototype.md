@@ -1,7 +1,7 @@
 ---
 project: VBT Tracker
 repo: BUTTERGANG/VBT-PROTOTYPE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: lifting

@@ -2,6 +2,42 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-17 — 404 page, compression, one h1, typecheck in CI
+
+- New `/404` page (noindex), served by `server.mjs` with status 404.
+- `server.mjs` serves text assets with brotli or gzip (per `Accept-Encoding`,
+  q-values honored), compressed once and cached in memory. Homepage 27 KB →
+  6 KB; images, video and fonts are untouched.
+- Project pages have one `<h1>`: `sync-content.mjs` drops each doc's
+  `# Title` (the layout renders it), replacing a CSS `display: none`.
+- Meta, Open Graph and Twitter descriptions are trimmed to 160 characters at
+  a word boundary (longest was 348).
+- One-liners no longer show raw `*italic*` / `**bold**` markers (e.g. Wine's
+  "snap a bottle \*or a glass\*") in the hero, cards, meta or alt text.
+- CI runs `astro check` before the build; fixed its 7 type errors and removed
+  the debug logging in `projects/[slug].astro`.
+- READMEs, PLAN.md, replit.md and the `astro.config` comment updated: 48 case
+  studies (35 with pages), Autoscale deploy, dark only, current TODOs.
+
+## 2026-12-17 — Hide authoring notes, honest repo/demo labels, contact limits
+
+- Project pages no longer show the docs' internal sections: "What to show"
+  (shot lists, TODOs, blur/PII reminders), "Case-study angle", and the
+  "> Note:" asides. `sync-content.mjs` strips them when copying `docs/` into
+  the content collection; the docs keep them. The gallery also stops
+  rendering placeholder items, whose captions came from that shot list.
+- All 25 docs marked `visibility: public` now say `private`, matching GitHub,
+  so no page links to a repo visitors can't open. Body text and `_INDEX.md`
+  no longer call those repos public.
+- The "live demo" chip only shows when a project has a `demo_url` (2 do).
+  Others show "case study". mindgames.fit was briefly returning 500; it is
+  back up, so its button stays.
+- `robots.txt` points at the alexbutterfield.com sitemap, not the old
+  replit.app host.
+- Contact form: the per-IP limit uses the rightmost `X-Forwarded-For` entry
+  (the left part can be forged), and a global cap of 30 accepted inquiries an
+  hour / 100 a day stops a sender rotating IPs.
+
 ## 2026-12-06 — New tab icon
 
 - Favicon redrawn as the header's AB reticle: black tile, amber badge,

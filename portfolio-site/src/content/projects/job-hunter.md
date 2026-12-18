@@ -1,7 +1,7 @@
 ---
 project: Job Hunter
 repo: BUTTERGANG/JOB-HUNTER
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: job-search
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Job Hunter
 **One-liner:** A personal job-hunting dashboard that scrapes five job boards, AI-ranks every listing, benchmarks the pay against government wage data, and pings me on Discord when a good one lands — the Build Loop pointed straight at my own career.
 
 ## Origin (the Build Loop)
@@ -43,13 +42,6 @@ Job hunting for the exact kind of role this portfolio is about — ops/AGM — m
 - Government wage-data benchmarking, not just scraped salary text.
 - Deduplicated, scheduled, alerting — a real running system.
 
-## What to show
-- **Demo:** Deploy to a public URL (repo is already public). Seed with a live scrape so a visitor sees the ranked list, the Market Analysis charts, and a sample Discord alert.
-- **Visuals needed:** the ranked job list with scores; the Market Analysis dashboard (sector/salary charts); a Discord alert screenshot.
-
 ## Cross-links
-- Shares the **scrape → AI-score → deliver** shape with [Hermes](hermes.md) and the "AI says is-this-worth-it" judgment in [thrift-lens](thrift-lens.md) and [POLYBOT](polybot.md).
-- It's the living proof behind the [Where It's Heading](../next-chapter.md) pillar.
-
-## Case-study angle
-The single most on-thesis project in the portfolio: Alex built his own AI-ranked job-search platform to run the exact search these applications are part of. If you want to know whether he actually turns friction into systems — he did it to find *you*.
+- Shares the **scrape → AI-score → deliver** shape with [Hermes](/projects/hermes/) and the "AI says is-this-worth-it" judgment in [thrift-lens](/projects/thrift-lens/) and [POLYBOT](/projects/polybot/).
+- It's the living proof behind the [Where It's Heading](/next-chapter/) pillar.

@@ -1,7 +1,7 @@
 ---
 project: Wedding Pricing Compare
 repo: BUTTERGANG/WEDDING-PRICING-COMPARE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Wedding Pricing Compare
 **One-liner:** A multi-source wedding vendor pricing research tool that scrapes DJ, coordinator, and photobooth pricing from TheKnot, Zola, and WeddingWire — surfacing market rates for a data-advantaged sales approach.
 
 ## Origin (the Build Loop)
@@ -40,14 +39,7 @@ Wedding vendors need to know the market rate to price competitively, but the pri
 - **985 vendors with reviews** — enough for statistically meaningful per-category, per-metro distributions.
 - **28 metro areas** covered with DJ (787) and coordinator (836) as the deepest categories.
 
-## What to show
-- **Demo:** Case-study-only (sensitive data — real vendor pricing). The dashboard showing price distributions per service type is the hero.
-- **Visuals needed:** the price distribution histogram per service type; the metro-level median comparison; the source analysis table (permissions, rate limits, techniques); the GraphQL introspection cheat sheet.
-
 ## Cross-links
-- Shares the **GraphQL introspection technique** and the underlying vendor/review dataset with [theknot-scraper](theknot-scraper.md), which analyzes the same data for sentiment/complaint patterns rather than pricing.
-- The **multi-source scraping discipline** connects it to [price-scrapers](price-scrapers.md), [EARLS](earls.md), and [infra-metals-dashboard](infra-metals-dashboard.md).
-- Feeds directly into [SALES-BOT](sales-bot.md) (market-rate anchoring for sales calls).
-
-## Case-study angle
-This is data advantage in practice: a vendor who built his own pricing-intelligence pipeline because knowing the actual market rate is the single best sales lever. The GraphQL introspect-on-a-whim story is its own artifact — most developers don't know that `__schema` meta-queries work on third-party APIs. **It proves Alex finds data advantage where others don't think to look (GraphQL introspection) and builds the pipeline to deliver it.**
+- Shares the **GraphQL introspection technique** and the underlying vendor/review dataset with [theknot-scraper](/projects/theknot-scraper/), which analyzes the same data for sentiment/complaint patterns rather than pricing.
+- The **multi-source scraping discipline** connects it to [price-scrapers](/projects/price-scrapers/), [EARLS](/projects/earls/), and [infra-metals-dashboard](/projects/infra-metals-dashboard/).
+- Feeds directly into [SALES-BOT](/projects/sales-bot/) (market-rate anchoring for sales calls).

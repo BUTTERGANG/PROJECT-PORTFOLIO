@@ -1,7 +1,7 @@
 ---
 project: Romaleos 2 Tracker
 repo: BUTTERGANG/romaleos-2-tracker
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: deal-hunting
@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Romaleos 2 Tracker
 **One-liner:** A price tracker and listing finder for Nike Romaleos 2 weightlifting shoes — live eBay Browse API search, US-size extraction, smart watches, and Discord alerts.
 
 ## Origin (the Build Loop)
@@ -39,14 +38,7 @@ Romaleos 2s haven't been made in years. eBay is the only market, listings are hi
 - **US-size extraction** from unstructured titles — the feature that makes watch alerts meaningful.
 - 30-minute background polling with startup backfill, deployed and running.
 
-## What to show
-- **Demo:** The dashboard with a filtered listing table and a watch configuration.
-- **Visuals needed:** the listing table with size/condition/age columns; a Discord alert message; the watch editor.
-
 ## Cross-links
-- The **track → filter → alert** shape is the deal-hunting thread with [EARLS](earls.md), [price-scrapers](price-scrapers.md), and [public-storage-bot](public-storage-bot.md).
-- Shares the **official-API-with-OAuth** approach (vs. scraping) with [ebay-endpoint](ebay-endpoint.md) and [k9-overwatch](k9-overwatch.md)'s Petfinder integration.
-- The weightlifting tie-in puts it alongside [mind-games](mind-games.md) and [weightlifting-equipment](weightlifting-equipment.md).
-
-## Case-study angle
-The domain-moat pattern again: only a lifter knows Romaleos 2s are the grail shoe, that the eBay market is the whole market, and that size-in-title parsing is what makes an alert trustworthy. A weekend build that replaced an obsessive refresh habit with a filter and a webhook.
+- The **track → filter → alert** shape is the deal-hunting thread with [EARLS](/projects/earls/), [price-scrapers](/projects/price-scrapers/), and public-storage-bot.
+- Shares the **official-API-with-OAuth** approach (vs. scraping) with ebay-endpoint and [k9-overwatch](/projects/k9-overwatch/)'s Petfinder integration.
+- The weightlifting tie-in puts it alongside [mind-games](/projects/mind-games/) and weightlifting-equipment.

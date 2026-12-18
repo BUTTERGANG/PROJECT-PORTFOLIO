@@ -1,7 +1,7 @@
 ---
 project: VBT Tracker
 repo: BUTTERGANG/VBT-PROTOTYPE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: lifting
@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# VBT Tracker
 **One-liner:** A camera-first velocity-based training PWA that turns any phone into a bar-speed sensor — with AI autoregulation, BLE hardware support, and a live coaching dashboard.
 
 ## Origin (the Build Loop)
@@ -44,13 +43,6 @@ Velocity-based training only works if you can actually measure bar speed rep to 
 - Research-grounded: development priorities derived from 4 peer-reviewed VBT studies (accuracy benchmarks, rep-detection targets), documented in the repo.
 - CI enforces Replit/Docker environment parity on every push.
 
-## What to show
-- **Demo:** Deploy the Replit build to a public URL. Best live demo is camera VBT on a phone — point it at a loaded bar and show live per-rep velocity, then the post-set autoregulation call.
-- **Visuals needed:** the CameraLiveLiftScreen mid-rep with bar-path overlay; the load-velocity profile building across a set; the coach-mode multi-athlete BLE dashboard; the analytics velocity-trend view. No sensitive data to blur.
-
 ## Cross-links
-- Part of the weightlifting toolchain with [Mind Games](mind-games.md) (the anchor case study — the competition/data side of the sport) and [WORKOUTFLOW](workoutflow.md) (the programming/team side). VBT Tracker is the in-the-gym measurement layer of that trio.
+- Part of the weightlifting toolchain with [Mind Games](/projects/mind-games/) (the anchor case study — the competition/data side of the sport) and [WORKOUTFLOW](/projects/workoutflow/) (the programming/team side). VBT Tracker is the in-the-gym measurement layer of that trio.
 - Shares the **offline-first PWA + IndexedDB caching** pattern with the wedding/DJ paperwork PWA work.
-
-## Case-study angle
-Alex turned a $400 piece of gym hardware into a browser tab: a lifter who competes in Olympic weightlifting built the bar-speed sensor he wanted, ran the ML vision pipeline on-device, and wrapped it in coach-grade autoregulation.

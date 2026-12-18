@@ -19,6 +19,7 @@
 import http from 'node:http';
 import { promises as fs, createReadStream } from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -61,13 +62,52 @@ async function serveStatic(req, res, url) {
   if (!file) { file = await resolveFile('/404.html'); status = 404; }
   if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
   const ext = path.extname(file);
-  res.writeHead(status, {
+  const headers = {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff',
-  });
+  };
+  if (COMPRESSIBLE.has(ext)) {
+    headers.Vary = 'Accept-Encoding';
+    const enc = pickEncoding(req.headers['accept-encoding']);
+    if (enc) {
+      const body = await compressed(file, enc);
+      res.writeHead(status, { ...headers, 'Content-Encoding': enc, 'Content-Length': body.length });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
+  }
+  res.writeHead(status, headers);
   if (req.method === 'HEAD') return res.end();
   createReadStream(file).pipe(res);
+}
+
+// ── Compression ───────────────────────────────────────────────────────────
+// dist/ doesn't change while the server runs, so each text file is compressed
+// once (max quality) and kept in memory. Images, video and fonts are already
+// compressed and are streamed as-is.
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg']);
+const zipCache = new Map();
+
+// Honors q-values, so "br;q=0" means no brotli.
+function pickEncoding(accept = '') {
+  const q = {};
+  for (const part of String(accept).toLowerCase().split(',')) {
+    const [name, ...params] = part.split(';').map((s) => s.trim());
+    const qp = params.find((p) => p.startsWith('q='));
+    q[name] = qp ? Number(qp.slice(2)) : 1;
+  }
+  return q.br > 0 ? 'br' : q.gzip > 0 ? 'gzip' : null;
+}
+
+async function compressed(file, enc) {
+  const key = enc + ':' + file;
+  if (!zipCache.has(key)) {
+    const raw = await fs.readFile(file);
+    zipCache.set(key, enc === 'br'
+      ? zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
+      : zlib.gzipSync(raw, { level: 9 }));
+  }
+  return zipCache.get(key);
 }
 
 // ── Rate limits (in memory, best effort: resets on restart, per instance) ──
@@ -78,6 +118,19 @@ function limited(key, max, windowMs) {
   if (arr.length >= max) { hits.set(key, arr); return true; }
   arr.push(now); hits.set(key, arr);
   return false;
+}
+
+const HOUR = 3_600_000, DAY = 86_400_000;
+// Overall cap on accepted inquiries across all senders, so rotating IPs can't
+// flood the inbox or turn the auto-reply into a mailer.
+const GLOBAL_PER_HOUR = 30, GLOBAL_PER_DAY = 100;
+
+// The client IP for the per-IP limit. Our proxy appends the address it saw to
+// X-Forwarded-For, so only the rightmost entry is trustworthy; anything to its
+// left was sent by the client and can be forged.
+function clientIp(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return xff.at(-1) || req.socket.remoteAddress || '';
 }
 setInterval(() => { // keep the map from growing forever
   const now = Date.now();
@@ -141,7 +194,7 @@ async function handleContact(req, res) {
   let data;
   try { data = await readBody(req); } catch (e) { return reply(e.status || 400, { success: false, message: 'Bad request.' }); }
 
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const ip = clientIp(req);
   const name = clean(data.name, 120);
   const email = clean(data.email, 200).toLowerCase();
   const message = clean(data.message, 5000);
@@ -151,8 +204,12 @@ async function handleContact(req, res) {
   if (!name || !message || !EMAIL_RE.test(email)) {
     return reply(400, { success: false, message: 'Please fill in your name, a valid email, and a message.' });
   }
-  if (limited('ip:' + ip, 5, 3_600_000)) {
+  if (limited('ip:' + ip, 5, HOUR)) {
     return reply(429, { success: false, message: 'Too many messages from this connection. Please try again later or email me directly.' });
+  }
+  if (limited('all:hour', GLOBAL_PER_HOUR, HOUR) || limited('all:day', GLOBAL_PER_DAY, DAY)) {
+    console.warn('[contact] global cap reached');
+    return reply(429, { success: false, message: 'The form is getting a lot of messages right now. Please email me directly.' });
   }
   if (!process.env.AGENTMAIL_KEY) {
     console.error('[contact] AGENTMAIL_KEY is not set');
@@ -175,7 +232,7 @@ async function handleContact(req, res) {
 
   // 2. The auto-reply to the visitor. Best effort: never fails the request,
   //    at most one per address per day.
-  if (!limited('to:' + email, 1, 86_400_000)) {
+  if (!limited('to:' + email, 1, DAY)) {
     const first = safeFirstName(name);
     send({
       to: email,

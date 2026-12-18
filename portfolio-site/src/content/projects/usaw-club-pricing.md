@@ -1,7 +1,7 @@
 ---
 project: USAW Club Pricing
 repo: BUTTERGANG/usaw-club-pricing
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: lifting
@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# USAW Club Pricing
 **One-liner:** A research-grade dataset and interactive dashboard covering 770 USAW-affiliated weightlifting clubs across all 50 states — with public pricing for 331 (43%) — built entirely from free public web research.
 
 ## Origin (the Build Loop)
@@ -37,13 +36,6 @@ USAW club pricing doesn't exist as a dataset. Clubs bury rates behind contact fo
 - **331 with published pricing** — the largest public weightlifting-coaching pricing dataset that exists.
 - **Zero paid APIs** — built from club sites alone.
 
-## What to show
-- **Demo:** The dashboard itself (static — deployable anywhere).
-- **Visuals needed:** the price-distribution chart; the state-coverage map; a screenshot of the "why 43%" explainer.
-
 ## Cross-links
-- Sits in the **weightlifting cluster** with [mind-games](mind-games.md), [weightlifting-equipment](weightlifting-equipment.md), and [vbt-prototype](vbt-prototype.md) — the domain-moat applied to market research.
-- The **free-public-data + honest-coverage** approach mirrors [infra-metals-dashboard](infra-metals-dashboard.md) (93 series from government/exchange sites) and [strain-catalog](strain-catalog.md).
-
-## Case-study angle
-Only someone inside USAW weightlifting would know club pricing is deliberately gated — and would care enough to build the dataset that quantifies it. **770 clubs, 331 price points, zero paid sources: domain knowledge turned into the reference dataset that didn't exist.**
+- Sits in the **weightlifting cluster** with [mind-games](/projects/mind-games/), weightlifting-equipment, and [vbt-prototype](/projects/vbt-prototype/) — the domain-moat applied to market research.
+- The **free-public-data + honest-coverage** approach mirrors [infra-metals-dashboard](/projects/infra-metals-dashboard/) (93 series from government/exchange sites) and [strain-catalog](/projects/strain-catalog/).

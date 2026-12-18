@@ -9,13 +9,10 @@ tier: advanced
 status: prototype
 ---
 
-# ECHO
 **One-liner:** A local-first voice journal — talk, get it transcribed and optionally summarized, track habits and mood — built so my thoughts live on my device, not on someone's server.
 
 ## Origin (the Build Loop)
 > Because I was **wanting to journal by voice without shipping my private thoughts to a server**, I kept hitting **the fact that every voice-journal app assumes the cloud — your audio and transcripts sit in someone else's database**, so I built **a local-first Expo app where structured data lives in an in-browser WASM SQLite DB, audio blobs stay in IndexedDB, and nothing leaves the device unless I explicitly opt into an AI summary**, that **lets me journal by voice, track habits and mood, and see streak insights while owning the data**. It taught me **privacy-by-architecture: the guarantee has to be enforced by where the bytes physically live, not by a promise in a privacy policy.**
-
-> Note: this is the **"note-taking app" the portfolio spec had listed as a blank TODO** — now a real, privacy-engineered build.
 
 ## The problem
 I wanted to journal by voice — talking is faster and more honest than typing. But every voice-journaling app I looked at is cloud-first: your audio is uploaded, your transcripts are stored on their servers, and you're trusting a privacy policy. Journaling is exactly the kind of data I don't want in someone else's database. The interesting problem wasn't the journaling UI — it was building the whole thing so that "your thoughts never leave your device" is true by construction.
@@ -46,13 +43,6 @@ I wanted to journal by voice — talking is faster and more honest than typing. 
 - One Expo universal codebase targeting web + iOS + Android from a single drizzle migration bundle.
 - Prompt versioning stored per summary so AI output can be reproduced/audited across prompt revisions.
 
-## What to show
-- **Demo:** None — the entries are my personal journal. Even though it runs on web, a live demo would mean exposing real journal data, so this is **case-study-only**.
-- **Visuals needed:** a data-locality diagram (Web Worker + WASM SQLite + IndexedDB on-device, vs. the single opt-in arrow out to the Claude proxy); a screenshot of the record → transcript → summary flow with **entry text redacted**; the mood heatmap / streak insights with placeholder data.
-
 ## Cross-links
-- Shares the **local-first, "I own the data" posture** with [Personal Finance Dashboard](personal-finance-dashboard.md) (self-hosted, never-public).
-- Reuses the **Claude-behind-a-server-proxy, key-never-in-the-client** pattern from [POLYBOT](polybot.md).
-
-## Case-study angle
-The build that proves Alex can make a privacy promise *true by construction*: instead of claiming "your data is safe," he engineered an app where the sensitive bytes physically never leave the device — and documented the one honest exception rather than papering over it.
+- Shares the **local-first, "I own the data" posture** with [Personal Finance Dashboard](/projects/personal-finance-dashboard/) (self-hosted, never-public).
+- Reuses the **Claude-behind-a-server-proxy, key-never-in-the-client** pattern from [POLYBOT](/projects/polybot/).

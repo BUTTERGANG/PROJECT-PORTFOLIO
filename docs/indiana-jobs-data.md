@@ -1,7 +1,7 @@
 ---
 project: Indiana Jobs Data
 repo: BUTTERGANG/indiana-jobs-data
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: job-search

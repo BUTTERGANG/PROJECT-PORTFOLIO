@@ -10,8 +10,8 @@ import { extractOneLiner, extractOrigin, mdBoldToHtml, repoUrl, type Project } f
 
 interface Props { project: Project; }
 const { project } = Astro.props;
-const { data, slug, body } = project;
-const projSlug = slug ?? project.id;
+const { data, body } = project;
+const projSlug = project.id;
 
 const oneLiner = extractOneLiner(body);
 const origin = extractOrigin(body);

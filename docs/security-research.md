@@ -1,7 +1,7 @@
 ---
 project: Security Research & Pentest Tooling
 repo: BUTTERGANG/CYBER-RESEARCH
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra
@@ -22,7 +22,7 @@ Security tooling is powerful but fragmented — Kali utilities, Metasploit modul
 - **Custom MCP servers** for Kali Linux and Metasploit — expose the tooling to an AI agent so pentest steps can be orchestrated rather than hand-typed.
 - **Obsidian-based pentest framework** — a structured methodology vault: engagement notes, WSTG-style coverage, findings, and reporting.
 - **Real submissions** — 78 verified bug-bounty findings across 21 targets (HackerOne + public VDPs): 4 Critical, 33 High, 28 Medium, and lower — under authorized scope with safe-harbor, published only as anonymized, pattern-level lessons (no live endpoints, no copy-paste exploits).
-- **Published methodology, offense, and defense breakdown** — the public [CYBER-RESEARCH](https://github.com/BUTTERGANG/CYBER-RESEARCH) repo maps each attack pattern that actually paid out to the concrete engineering fix that closes it, plus reusable session playbooks (OTP flows, JWT/LTI, recon-first).
+- **Written-up methodology, offense, and defense breakdown** — my CYBER-RESEARCH repo (private) maps each attack pattern that actually paid out to the concrete engineering fix that closes it, plus reusable session playbooks (OTP flows, JWT/LTI, recon-first).
 - **CTF depth** — PicoCTF challenges solved including heap exploitation and RSA key recovery.
 
 ## How it's built
@@ -42,7 +42,7 @@ Security tooling is powerful but fragmented — Kali utilities, Metasploit modul
 - Structured, repeatable methodology rather than ad-hoc testing.
 
 ## What to show
-- **Demo:** None — the pentest framework itself is private tooling. **Case-study-only,** though the [CYBER-RESEARCH](https://github.com/BUTTERGANG/CYBER-RESEARCH) methodology/offense/defense writeup is public and linkable.
+- **Demo:** None — the pentest framework itself is private tooling. **Case-study-only,** though the methodology/offense/defense writeup lives in the CYBER-RESEARCH repo (private).
 - **Visuals needed:** the CYBER-RESEARCH headline-stats table (78 findings / 4 Critical / 33 High); the top-5-lessons list; a screenshot of the Obsidian framework structure; a short diagram of the agent → MCP → Kali/Metasploit loop. Confirm which findings are disclosed before showing specifics.
 
 ## Cross-links

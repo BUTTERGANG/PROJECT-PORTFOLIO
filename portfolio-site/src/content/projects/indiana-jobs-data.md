@@ -1,7 +1,7 @@
 ---
 project: Indiana Jobs Data
 repo: BUTTERGANG/indiana-jobs-data
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: job-search
@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Indiana Jobs Data
 **One-liner:** A knowledge base and analytics pipeline for the daily Indiana job market — structured data from multiple job boards, trend analysis, and DOCX-ready reports.
 
 ## Origin (the Build Loop)
@@ -37,13 +36,6 @@ Job boards are built for search, not analysis. You can find a job, but you can't
 - **DOCX report generation** — formatted output ready for offline review.
 - **Market-intel output** — answers questions like "which companies are hiring most right now" and "what are the salary ranges for this title."
 
-## What to show
-- **Demo:** The analytics dashboard showing market trends; a sample DOCX market report.
-- **Visuals needed:** the trend chart showing posting volume over time; the top-companies table; a sample DOCX report page.
-
 ## Cross-links
-- Sibling project to [JOB-HUNTER](job-hunter.md) (same domain, different output — JOB-HUNTER is the application tool, Indiana Jobs Data is the market-intel side).
-- The **scheduled pipeline + DOCX generation** pattern connects to [JOB-HUNTER](job-hunter.md) (DOCX defense) and [SALES-BOT](sales-bot.md) (cron-triggered data flow).
-
-## Case-study angle
-The data side of the job-search thesis: Alex built his own market-intel pipeline for the Indiana job market because the existing platforms only show listings, not trends. **It's job-search as a data science problem — and the most honest proof that Alex applies the same analytical approach to his own career that he does to commodities and pricing.**
+- Sibling project to [JOB-HUNTER](/projects/job-hunter/) (same domain, different output — JOB-HUNTER is the application tool, Indiana Jobs Data is the market-intel side).
+- The **scheduled pipeline + DOCX generation** pattern connects to [JOB-HUNTER](/projects/job-hunter/) (DOCX defense) and [SALES-BOT](/projects/sales-bot/) (cron-triggered data flow).

@@ -1,7 +1,7 @@
 ---
 project: Live DJ Co-Pilot
 repo: BUTTERGANG/live-dj-copilot
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: weddings
@@ -42,7 +42,7 @@ A working DJ manages three things at once: what's playing now, what comes next, 
 - **Real-event workflow** — built for Alex's own weekend workflow, not a hypothetical use case.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). The suggestion UI on mobile with a current-track context and next-track suggestion is the hero.
+- **Demo:** Deploy to a public URL (repo stays private). The suggestion UI on mobile with a current-track context and next-track suggestion is the hero.
 - **Visuals needed:** the mobile PWA suggestion screen; the genre-map visualization; a sample suggestion with transition type and energy delta.
 
 ## Cross-links

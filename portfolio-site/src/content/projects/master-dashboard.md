@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Master Dashboard
 **One-liner:** A live command center for every project in this portfolio — real-time GitHub stats over Server-Sent Events, an agent-facing JSON API multiple Claude Code sessions can safely read and write concurrently, and human login + email 2FA gating the view — the tool built to manage the tools.
 
 ## Origin (the Build Loop)
@@ -42,14 +41,7 @@ Running this many self-directed projects — many of them worked on by AI coding
 - Two separately configurable auth layers (agent API key vs. human 2FA login) reflecting two genuinely different trust models for the same data.
 - Built to be used by AI agents as a first-class client, not just a human dashboard — the API is the primary interface, the UI is secondary.
 
-## What to show
-- **Demo:** None — internal tooling with real project data and credentials. **Case-study-only.**
-- **Visuals needed:** the dashboard's stat tiles + "needs attention" panel; a project detail drawer showing the activity log with actor attribution; the SSE/webhook flow as a short diagram; the login + 2FA screen (with credentials blurred).
-
 ## Cross-links
 - The meta-project of the portfolio: built to manage the other ~37 projects documented here, including this site.
-- Shares the **webhook + real-time push** pattern with [k9-overwatch](k9-overwatch.md)'s Discord alerting and [job-hunter](job-hunter.md)'s scheduled Discord pings.
-- Shares the **auth + rate-limited login** discipline with [moran-website](moran-website.md) and [weddingos](weddingos.md).
-
-## Case-study angle
-The clearest evidence that Alex's Build Loop applies recursively: once he was running several AI agents across dozens of repos, the friction of not knowing "what's the state of everything" became its own project — so he built the coordination layer, including the specific engineering (locking, signed webhooks, dual auth boundaries) that concurrent, multi-agent, multi-repo work actually requires. It's the tool that manages the tools.
+- Shares the **webhook + real-time push** pattern with [k9-overwatch](/projects/k9-overwatch/)'s Discord alerting and [job-hunter](/projects/job-hunter/)'s scheduled Discord pings.
+- Shares the **auth + rate-limited login** discipline with [moran-website](/projects/moran-website/) and [weddingos](/projects/weddingos/).

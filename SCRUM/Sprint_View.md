@@ -1,33 +1,64 @@
 # Sprint View -- PROJECT-PORTFOLIO
 
-> **Sprint:** TBD
-> **Sprint Name:** TBD
-> **Start:** TBD | **End:** TBD
-> **Goal:** TBD
+> **Sprint:** 2026-12-17 site review
+> **Sprint Name:** Portfolio polish
+> **Start:** 2026-12-17 | **End:** TBD
+> **Goal:** Nothing a hiring manager clicks is broken, slow or inaccessible.
+
+Work items top to bottom. New finds go to `Backlog/`, not fixed on the spot.
+Agents commit on a branch, never `main`, and never push: Alex pushes with Sync in Replit.
 
 ---
 
 ## In Progress
 
-| Task | Agent | Priority | Est. |
-|------|-------|----------|------|
-| --    | --     | --        | --    |
+| Task | Area | Priority | Branch |
+|------|------|----------|--------|
+| [build_time_link_check](Working/build_time_link_check.md) (review) | testing | P1 | chore/build-link-check |
+| [ui_review_fixes](Working/ui_review_fixes.md) (review) | accessibility, ui | P2 | fix/review-findings |
 
 ---
 
-## Sprint Backlog
+## Sprint Backlog (in order)
 
-| Task File | Priority | Estimate | Status |
-|-----------|----------|----------|--------|
-| --         | --        | --        | sprint |
+| Task File | Area | Priority | Status |
+|-----------|------|----------|--------|
+| [rebuild_after_pr20_merge](Backlog/rebuild_after_pr20_merge.md) | testing, ops | P1 | waiting on #20 |
+| [duplicate_origin_section](Backlog/duplicate_origin_section.md) | ui | P2 | after #20 |
+| [media_caption_audit](Backlog/media_caption_audit.md) | ui | P2 | needs Alex |
+| [xff_proxy_hops_check](Backlog/xff_proxy_hops_check.md) | security | P2 | needs Alex |
+| [security_headers](Backlog/security_headers.md) | security | P2 | after #20 |
+| [immutable_asset_caching](Backlog/immutable_asset_caching.md) | performance | P2 | after #20 |
+| [bare_slug_link_text](Backlog/bare_slug_link_text.md) | ui, docs | P2 | sprint |
+| [server_contact_tests](Backlog/server_contact_tests.md) | testing, security | P2 | sprint |
+| [oversized_screenshots](Backlog/oversized_screenshots.md) | performance | P2 | sprint |
+| [specific_video_labels](Backlog/specific_video_labels.md) | accessibility | P3 | sprint |
+| [lightbox_empty_img](Backlog/lightbox_empty_img.md) | accessibility, ui | P3 | sprint |
+| [standard_tier_link_targets](Backlog/standard_tier_link_targets.md) | ux | P3 | sprint |
+| [changelog_catchup](Backlog/changelog_catchup.md) (CHANGELOG, README, PLAN, FINDINGS, replit.md drift) | docs | P3 | after #20 |
+| [server_input_hardening](Backlog/server_input_hardening.md) | security | P3 | after #20 |
+| [small_footer_link_targets](Backlog/small_footer_link_targets.md) | accessibility | P3 | after #20 |
+| [build_dep_advisories](Backlog/build_dep_advisories.md) | security | P3 | sprint |
+| [contact_global_cap_tradeoff](Backlog/contact_global_cap_tradeoff.md) | security | P3 | needs Alex |
+| [scrum_shutdown_vs_sync](Backlog/scrum_shutdown_vs_sync.md) | docs | P3 | sprint |
+| [replit_port_autoedit](Backlog/replit_port_autoedit.md) | ops | P3 | needs Alex |
+| [stray_your_file](Backlog/stray_your_file.md) | ops | P3 | needs Alex |
+| [missing_project_media](Backlog/missing_project_media.md) | ui | P3 | needs Alex |
+| [resume_pdf](Backlog/resume_pdf.md) | ux | P3 | needs Alex |
+| [seo_and_performance_optimization](Backlog/seo_and_performance_optimization.md) | performance | P2 | backlog |
+| [new_case_study_addition_workflow](Backlog/new_case_study_addition_workflow.md) | docs | P2 | backlog |
 
 ---
 
 ## Done This Sprint
 
-| Task | Completed |
-|------|-----------|
-| --    | --         |
+| Task | Completed | Branch / commit |
+|------|-----------|-----------------|
+| [job_search_anchor](Archive/job_search_anchor.md) | 2026-12-18 | fix/review-findings |
+| [outage_diagnosis_2026-12-17](Archive/outage_diagnosis_2026-12-17.md) | 2026-12-17 | — |
+| [one_liner_markdown_markers](Archive/one_liner_markdown_markers.md) | 2026-12-17 | fix/portfolio-batch-two `f95bfe5` |
+| [demo_video_playback](Archive/demo_video_playback.md) | 2026-12-17 | fix/demo-video-playback `29c9990` |
+| [cross_project_links](Archive/cross_project_links.md) | 2026-12-17 | fix/cross-project-links `25c6616` |
 
 ---
 
@@ -35,4 +66,4 @@
 
 | Task | Blocked Since | Reason |
 |------|---------------|--------|
-| --    | --             | --      |
+| [rebuild_after_pr20_merge](Backlog/rebuild_after_pr20_merge.md) | 2026-12-17 | PR #20 not merged yet |

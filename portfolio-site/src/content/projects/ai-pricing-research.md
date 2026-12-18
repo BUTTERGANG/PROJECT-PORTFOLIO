@@ -1,7 +1,7 @@
 ---
 project: AI Pricing Research
 repo: BUTTERGANG/ai-pricing-research
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra
@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# AI Pricing Research
 **One-liner:** A structured knowledge base of LLM API pricing — 216 price points across 11 providers with historical trends (2020–2026), free-model availability, and market context — plus a generated dashboard and report.
 
 ## Origin (the Build Loop)
@@ -38,13 +37,6 @@ LLM pricing is published as current-state marketing pages. Historical price move
 - **Report and data can't disagree** — all counts generated from the JSONL source of truth.
 - Directly informs model selection across the portfolio's OpenRouter-powered projects.
 
-## What to show
-- **Demo:** Case-study-only (knowledge base). The dashboard's price-trend chart and free-model table are the visuals.
-- **Visuals needed:** the per-provider price trajectory chart; the free-model availability table; a JSONL snippet showing the record structure.
-
 ## Cross-links
-- The **cost-data foundation** for every OpenRouter-powered project: [SALES-BOT](sales-bot.md), [live-dj-copilot](live-dj-copilot.md), [wedding-data-explorer](wedding-data-explorer.md).
-- The **knowledge-base-over-marketing-pages** approach matches [api-access](../docs/_INDEX.md) and [metals-research](metals-research.md).
-
-## Case-study angle
-Everyone reads today's pricing page; Alex built the six-year price history across 11 providers because "what does inference cost" is a trend question. **A research artifact that quietly powers model decisions across the whole portfolio.**
+- The **cost-data foundation** for every OpenRouter-powered project: [SALES-BOT](/projects/sales-bot/), live-dj-copilot, wedding-data-explorer.
+- The **knowledge-base-over-marketing-pages** approach matches api-access and metals-research.

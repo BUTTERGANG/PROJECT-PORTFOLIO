@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# Wedding Consolidation API
 **One-liner:** The backend that collapses a wedding vendor's 4–5 tool stack — CRM, galleries/delivery, file storage, email — into one multi-org service, with vendors bringing their own Dropbox, their own branded email templates, and their own gear inventory.
 
 ## Origin (the Build Loop)
@@ -41,14 +40,7 @@ WeddingOS handles the vendor-facing UI. But vendors still need: file storage (Dr
 - **Six security guarantees verified by test**, not by intention: row-level isolation, encrypted OAuth tokens, traversal guards, per-org rate buckets.
 - **Designed as a platform seam** — WeddingOS (UI) and this service (platform) have a contract, not a tangle.
 
-## What to show
-- **Demo:** Case-study-only (multi-tenant backend holding vendor credentials). The TIER1 status board and an architecture diagram are the visuals.
-- **Visuals needed:** service architecture diagram (WeddingOS → consolidation API → Dropbox/AgentMail/DB); the isolation test matrix; the Design DNA token flow.
-
 ## Cross-links
-- **Direct companion to [WeddingOS](weddingos.md)** — the platform layer under the UI layer.
-- Shares the **multi-tenant security discipline** with [WeddingOS](weddingos.md) (Zod/CSRF/CSP) and [WORKOUTFLOW](workoutflow.md) (NIST-grade hardening).
-- The **BYO-storage OAuth pattern** connects to [gear-rental](gear-rental.md) (rental concepts feeding the same vendor stack).
-
-## Case-study angle
-This is the project where "full-stack" means more than "can build a UI": row-level isolation enforced at the query layer, OAuth tokens encrypted at rest, spec-diff CI, and every security guarantee proven by a test. **The unglamorous backend discipline that makes a multi-tenant SaaS real.**
+- **Direct companion to [WeddingOS](/projects/weddingos/)** — the platform layer under the UI layer.
+- Shares the **multi-tenant security discipline** with [WeddingOS](/projects/weddingos/) (Zod/CSRF/CSP) and [WORKOUTFLOW](/projects/workoutflow/) (NIST-grade hardening).
+- The **BYO-storage OAuth pattern** connects to [gear-rental](/projects/gear-rental/) (rental concepts feeding the same vendor stack).

@@ -1,7 +1,7 @@
 ---
 project: WINE
 repo: BUTTERGANG/WINE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# WINE
 **One-liner:** A social wine tracking & discovery app — snap a bottle *or a glass*, tag where you're drinking on an interactive map, rate it, and see what your community is uncorking nearby, backed by a ~50,000-winery location database.
 
 ## Origin (the Build Loop)
@@ -45,14 +44,7 @@ The wine app market has 70M+ users across Vivino, CellarTracker, Wine-Searcher, 
 - **291 distilleries** imported from a single fixed Overpass query batch.
 - **Live on :8002** and iterating daily — groups, notifications, security, and map modes all shipped in its first week.
 
-## What to show
-- **Demo:** The running app (map with clustered winery pins, a venue page, a tasting check-in flow).
-- **Visuals needed:** the map view with clusters; a glass-photo ID result; a venue detail page with enrichment; the group feed.
-
 ## Cross-links
-- The **map + geocoding + POI aggregation** DNA is shared with [k9-overwatch](k9-overwatch.md) (lost pets on a map) and [civic-duty](civic-duty.md) (civic data on a map).
-- The **free-data sourcing discipline** (TTB/OSM/government sets) is the same muscle as [api-access](../docs/_INDEX.md) and [infra-metals-dashboard](infra-metals-dashboard.md).
-- Photo-ID-of-objects is the pattern from [thrift-lens](thrift-lens.md) and [complete-paperwork](complete-paperwork.md) pointed at wine.
-
-## Case-study angle
-Alex looked at a 70M-user market, found the exact three features every incumbent was missing, and built them on free government and OSM data — a 50k-venue discovery platform in its first week of life. **The whitespace thesis wasn't a guess; it's the product.**
+- The **map + geocoding + POI aggregation** DNA is shared with [k9-overwatch](/projects/k9-overwatch/) (lost pets on a map) and [civic-duty](/projects/civic-duty/) (civic data on a map).
+- The **free-data sourcing discipline** (TTB/OSM/government sets) is the same muscle as api-access and [infra-metals-dashboard](/projects/infra-metals-dashboard/).
+- Photo-ID-of-objects is the pattern from [thrift-lens](/projects/thrift-lens/) and [complete-paperwork](/projects/complete-paperwork/) pointed at wine.

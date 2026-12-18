@@ -1,7 +1,7 @@
 ---
 project: Infra Metals Dashboard
 repo: BUTTERGANG/infra-metals-dashboard
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: infra

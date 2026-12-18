@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# ThriftLens
 **One-liner:** Snap a photo of a thrift find and get a HOT/GOOD/PASS deal score in under 20 seconds — Claude Vision identifies the item, live eBay comps price it, and the app tells me whether the margin is real before I ever put it in the cart.
 
 ## Origin (the Build Loop)
@@ -46,13 +45,6 @@ Sourcing thrift items to flip means making a buy/pass call in seconds, in the ai
 - eBay comps cached **24h** per item via SHA-256 query hash; eBay's free tier is 5,000 calls/day, so caching keeps the app well inside it.
 - **Zero image storage** and **zero accounts** — privacy is a stated product feature, not an afterthought.
 
-## What to show
-- **Demo:** Live PWA (private repo, public demo when deployed). Best shown on an actual phone — open in iPhone Safari, Add to Home Screen, scan a real item.
-- **Visuals needed:** phone screen recording of the scan → processing stepper (Identify → Comps → Analysis) → results card with the deal badge; a diagram of the `/api/scan` pipeline; a results screenshot showing the profit estimate. Blur any real API keys if the network tab is visible.
-
 ## Cross-links
-- **Same photograph-it-and-extract Vision pattern** as the DJ paperwork PWA, [COMPLETE-PAPERWORK](complete-paperwork.md) — point the camera at a real-world artifact, let Claude Vision turn it into structured data, act on the result. ThriftLens applies that pattern to resale sourcing instead of wedding paperwork.
-- Shares the **"AI says: is this actually a deal?"** shape with [public-storage-bot](public-storage-bot.md) (rates → Claude verdict) and [POLYBOT](polybot.md) (market price vs. AI estimate → trade/skip).
-
-## Case-study angle
-Alex built a real-time, cost-aware AI product — vision once, text after, external comps cached — that survives being used one-handed in a thrift-store aisle, and turned "I think I can flip this" into a defensible profit number.
+- **Same photograph-it-and-extract Vision pattern** as the DJ paperwork PWA, [COMPLETE-PAPERWORK](/projects/complete-paperwork/) — point the camera at a real-world artifact, let Claude Vision turn it into structured data, act on the result. ThriftLens applies that pattern to resale sourcing instead of wedding paperwork.
+- Shares the **"AI says: is this actually a deal?"** shape with public-storage-bot (rates → Claude verdict) and [POLYBOT](/projects/polybot/) (market price vs. AI estimate → trade/skip).

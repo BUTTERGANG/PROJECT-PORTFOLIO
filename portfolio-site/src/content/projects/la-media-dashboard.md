@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# LA Media Dashboard
 **One-liner:** The operating system for a two-person photo/video business — projects, invoicing, contracts, proposals, and CRM — built to replace the pile of spreadsheets and HoneyBook that were running the studio.
 
 ## Origin (the Build Loop)
@@ -43,14 +42,7 @@ Two photographers, one shared business, and every moving part lived somewhere di
 - Migrated the production database off Replit's built-in Postgres onto the studio's own NeonDB (all 20-then-30 tables, enums, constraints, and data copied) so the business owns its data.
 - Iterated in public via a dated changelog — from first backend (Feb 2026) through invoicing, contracts/proposals (the "HoneyBook-replacement" phase), and a full CI/CD + security hardening pass (Jun 2026).
 
-## What to show
-- **Demo:** Deploy to a public URL with a seeded demo tenant (repo stays private). A visitor should be able to open a sample project, view an invoice with a Stripe test link, and open a public contract-sign page.
-- **Visuals needed:** the project pipeline board; an invoice detail with the Send modal (blur real client names/emails/amounts); the public contract-sign page with a drawn signature; the SOP Claude chat panel mid-stream; a small architecture diagram (React → Express routers → NeonDB, with Stripe/Gmail/Claude on the side). Mark all client PII and studio email addresses as blur-sensitive.
-
 ## Cross-links
-- Shares the **NeonDB + Drizzle + Express + React/Radix/TanStack** stack and the "own-your-data migration" move with [Mind Games](mind-games.md).
-- The commercial front door for the same business is [the LA Media website](la-media-website.md) — this dashboard is the back office behind it.
-- Part of the Photography & LA Media cluster with [LightLog](lightlog.md) and [photo-file-copier](photo-file-copier.md).
-
-## Case-study angle
-Alex built a payments-grade internal platform for his own studio — 30 tables, Stripe, contracts, and real invoice-race and webhook-signature hardening — proving he treats "just an internal tool" with production security discipline the moment real money runs through it.
+- Shares the **NeonDB + Drizzle + Express + React/Radix/TanStack** stack and the "own-your-data migration" move with [Mind Games](/projects/mind-games/).
+- The commercial front door for the same business is [the LA Media website](/projects/la-media-website/) — this dashboard is the back office behind it.
+- Part of the Photography & LA Media cluster with [LightLog](/projects/lightlog/) and [photo-file-copier](/projects/photo-file-copier/).

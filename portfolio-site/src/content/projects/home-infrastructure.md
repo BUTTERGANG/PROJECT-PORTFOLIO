@@ -9,7 +9,6 @@ tier: standard
 status: live
 ---
 
-# Home Infrastructure & CCS Proxy
 **One-liner:** A self-run home stack — NAS, mesh VPN, backups, and a self-hosted multi-account AI proxy — debugged at the OS and network level.
 
 ## Origin (the Build Loop)
@@ -37,12 +36,5 @@ Depending entirely on hosted services is fragile and expensive. I wanted my own 
 - Owns the full stack: storage, networking, VPN, backup, and an AI proxy — provisioned and maintained solo.
 - A track record of OS/network-level fixes (symlinks, service timing, OAuth, proxy state), not just app config.
 
-## What to show
-- **Demo:** None — it's private home infrastructure. **Case-study-only.**
-- **Visuals needed:** a simple network diagram (clients → Tailscale → QNAP + IDrive); optionally a terminal snippet of one of the fixes (redact hostnames/keys). Keep it light — this is a supporting credential, not a headline.
-
 ## Cross-links
-- Same system-level comfort behind [Hermes](hermes.md) (VPS ops) and [Security Research](security-research.md).
-
-## Case-study angle
-The quiet proof behind the "self-taught builder" claim: Alex will stand up a NAS, a mesh VPN, and a self-hosted proxy, then debug them at 11pm at the symlink-and-service level — the same operator instinct he brings to a live event, pointed at his own infrastructure.
+- Same system-level comfort behind [Hermes](/projects/hermes/) (VPS ops) and [Security Research](/projects/security-research/).

@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# Workout Programming Platform
 **One-liner:** A professional weightlifting team-management platform — coaches build and assign periodized programs, athletes log workouts mobile-first, and progression is tracked end to end.
 
 ## Origin (the Build Loop)
@@ -44,13 +43,6 @@ Coaching a weightlifting team is a data problem wearing a clipboard. A coach wri
 - Structured logger replaced all 74 `console.error` calls with redaction-safe logging; removed all 5 unsafe `as any` casts for proper typing.
 - End-to-end data model: Organization → Team → Program (Weeks/Days/Exercises) → Workout Session → Exercise Log → Set Log, with comprehensive atomic cascade deletes.
 
-## What to show
-- **Demo:** Deploy the Replit build to a public URL (repo stays private). Seed with a demo org so a visitor can view the coach dashboard and the athlete logging flow.
-- **Visuals needed:** the program builder (library / tree / details three-pane); the mobile set-logger with the RPE slider; the coach dashboard statistics; a strength-progression chart. Blur any real athlete names/emails in seeded data.
-
 ## Cross-links
-- The programming/team half of the weightlifting toolchain with [Mind Games](mind-games.md) (the competition/data anchor) and [VBT Tracker](vbt-prototype.md) (the in-gym bar-speed measurement layer). Same domain expertise — Olympic weightlifting — expressed at three different layers.
+- The programming/team half of the weightlifting toolchain with [Mind Games](/projects/mind-games/) (the competition/data anchor) and [VBT Tracker](/projects/vbt-prototype/) (the in-gym bar-speed measurement layer). Same domain expertise — Olympic weightlifting — expressed at three different layers.
 - Shares the **Drizzle + Neon PostgreSQL + Replit** stack with Mind Games.
-
-## Case-study angle
-A lifter who coaches built the team platform he actually needed — real RBAC, a periodization-correct data model, and a security pass (NIST password policy, redacting logger, rate limiting, transaction atomicity) that most solo prototypes never get near.

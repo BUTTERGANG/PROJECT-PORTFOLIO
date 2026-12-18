@@ -1,7 +1,7 @@
 ---
 project: Wedding Pricing Compare
 repo: BUTTERGANG/WEDDING-PRICING-COMPARE
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: case-study-only
 cluster: deal-hunting

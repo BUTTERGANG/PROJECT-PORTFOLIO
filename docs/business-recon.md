@@ -1,7 +1,7 @@
 ---
 project: Business Recon
 repo: BUTTERGANG/business-recon
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: deal-hunting
@@ -13,7 +13,7 @@ status: live
 **One-liner:** A B2B lead discovery and enrichment pipeline — SMTP-verify emails, deep-crawl company websites, and render the results as a CRM view.
 
 ## Origin (the Build Loop)
-> Because I **needed to find and qualify B2B leads without paying for ZoomInfo or Lusha**, I kept hitting **the fact that every lead-generation tool is $100+/month and the underlying data is mostly public — you just have to find it on the right three pages**, so I built **a pipeline that SMTP-verifies email addresses, deep-crawls company sites, and presents the enrichment as a CRM view**, that **takes a raw lead and returns a research file ready to send. It taught me **that most business data is "public but not published" — it lives on an about-us page, a LinkedIn profile, or a PDF that Google crawled three years ago.**
+> Because I **needed to find and qualify B2B leads without paying for ZoomInfo or Lusha**, I kept hitting **the fact that every lead-generation tool is $100+/month and the underlying data is mostly public — you just have to find it on the right three pages**, so I built **a pipeline that SMTP-verifies email addresses, deep-crawls company sites, and presents the enrichment as a CRM view**, that **takes a raw lead and returns a research file ready to send**. It taught me **that most business data is "public but not published" — it lives on an about-us page, a LinkedIn profile, or a PDF that Google crawled three years ago.**
 
 ## The problem
 B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data is often stale. The raw information — company size, funding, tech stack, recent hires, email format — is public on the company's own website, LinkedIn, and industry directories. The work is finding it, verifying it, and formatting it. I wanted to enter a company name and get back a complete lead file without paying per-record.
@@ -41,7 +41,7 @@ B2B lead generation tools (ZoomInfo, Lusha, Apollo) are expensive and their data
 - **CRM view** — structured lead table with verification confidence, enrichment status, and admin controls.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). The CRM view with a populated lead table and the SMTP verification results is the hero.
+- **Demo:** Deploy to a public URL (repo stays private). The CRM view with a populated lead table and the SMTP verification results is the hero.
 - **Visuals needed:** the CRM view showing enriched leads with verification scores; the deep-crawl results panel per company; the retry queue showing "unknown → verified" progression.
 
 ## Cross-links

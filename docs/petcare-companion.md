@@ -1,7 +1,7 @@
 ---
 project: PetCare Companion
 repo: BUTTERGANG/petcare-companion
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -42,7 +42,7 @@ Pet owners need to track vaccinations, vet visits, weights, and medications — 
 - **31 API routes** covering every feature module.
 
 ## What to show
-- **Demo:** Deploy to a public URL (repo is public). The per-pet dashboard showing records + weight chart is the hero.
+- **Demo:** Deploy to a public URL (repo stays private). The per-pet dashboard showing records + weight chart is the hero.
 - **Visuals needed:** the pet dashboard with medical summary + weight trend chart; the breed browser with AKC-standard details; the vet report output.
 
 ## Cross-links

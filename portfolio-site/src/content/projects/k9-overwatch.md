@@ -1,7 +1,7 @@
 ---
 project: K9-Overwatch
 repo: BUTTERGANG/k9-overwatch
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: civic
@@ -9,7 +9,6 @@ tier: advanced
 status: live
 ---
 
-# K9-Overwatch
 **One-liner:** A lost-and-found pet platform for the Indianapolis metro that scrapes five separate pet-listing sources — each one reverse-engineered differently — geocodes them onto one map, and matches lost dogs against found reports.
 
 ## Origin (the Build Loop)
@@ -41,12 +40,5 @@ When a pet goes missing, reports land across a patchwork of services — shelter
 - Description-similarity matching plus Haversine proximity alerts.
 - Live and functional (not shelved).
 
-## What to show
-- **Demo:** Deploy to a public URL (repo is public). The interactive map with real aggregated Indy-area listings is the hero view.
-- **Visuals needed:** the map with filters applied; a lost→found match example; the source-analysis table from `docs/`.
-
 ## Cross-links
-- Multi-source API-reversing joins the scraping thread with [price-scrapers](price-scrapers.md), [Mind Games](mind-games.md), [CIVIC-DUTY](civic-duty.md), and [EARLS](earls.md).
-
-## Case-study angle
-A genuinely useful community tool that doubles as proof of integration range: five services, five different access methods — open API to AWS-WAF GraphQL to real-browser rendering of JavaScript-heavy sites — unified into one map that reunites people with their pets.
+- Multi-source API-reversing joins the scraping thread with [price-scrapers](/projects/price-scrapers/), [Mind Games](/projects/mind-games/), [CIVIC-DUTY](/projects/civic-duty/), and [EARLS](/projects/earls/).

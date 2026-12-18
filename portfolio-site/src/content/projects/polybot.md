@@ -9,7 +9,6 @@ tier: advanced
 status: prototype
 ---
 
-# POLYBOT
 **One-liner:** An AI-forecaster trading bot for Polymarket that finds mispriced prediction markets and trades the edge — with a real risk manager and the discipline to stay in paper-trade mode until the data earns real money.
 
 ## Origin (the Build Loop)
@@ -41,13 +40,6 @@ Prediction markets price events as probabilities. If a market says "30% chance" 
 - Real risk controls: exposure caps, daily loss cap, duplicate prevention.
 - Deliberately un-shipped to production capital — paper-trade gate is the point, not a limitation.
 
-## What to show
-- **Demo:** None — a trading bot has no clickable UI, and the value is the logic, not a screen. This is a **case-study-only** write-up.
-- **Visuals needed:** the decision-pipeline diagram (rule gates → Haiku → Sonnet → Bayesian → risk → trade); a redacted paper-trade performance report (`analyze_performance.py` output); a code snippet of the pre-filter gates or the Kelly/risk logic. Reads as "engineer," not "gambler."
-
 ## Cross-links
-- Shares the "**AI reasoning over scraped/market data with a discipline layer**" shape with [thrift-lens](thrift-lens.md) (Vision + comps + deal score) and [public-storage-bot](public-storage-bot.md) (rates + Claude "is this a deal?").
-- Part of the off-repo infra story alongside [Hermes](hermes.md) (n8n, MCP, VPS).
-
-## Case-study angle
-The project that proves Alex thinks like an operator, not a hobbyist: he built the boring, essential parts — the risk manager, the cost gate, the paper-trade discipline — that separate a real trading system from a demo, and refused to risk real money until the data justified it.
+- Shares the "**AI reasoning over scraped/market data with a discipline layer**" shape with [thrift-lens](/projects/thrift-lens/) (Vision + comps + deal score) and public-storage-bot (rates + Claude "is this a deal?").
+- Part of the off-repo infra story alongside [Hermes](/projects/hermes/) (n8n, MCP, VPS).

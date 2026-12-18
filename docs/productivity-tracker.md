@@ -1,7 +1,7 @@
 ---
 project: 365 Day Productivity Tracker
 repo: BUTTERGANG/productivity-tracker
-visibility: public
+visibility: private
 demo_url: ""
 demo_type: live
 cluster: life-admin
@@ -33,7 +33,7 @@ Ordinary task apps live in the present: check a box, it disappears, and you lose
 - A good "built for myself, ships clean" example.
 
 ## What to show
-- **Demo:** Deploy the static build to Vercel/Pages (repo is public) — instant live URL.
+- **Demo:** Deploy the static build to Vercel/Pages (repo stays private) — instant live URL.
 - **Visuals needed:** the filled-in contribution grid; a streak view.
 
 ## Cross-links
