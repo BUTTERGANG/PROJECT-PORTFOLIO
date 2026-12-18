@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 priority: P1
 area: performance, ui
 agent_claimed: claude-code
@@ -35,3 +35,4 @@ A frame-by-frame recording of a menu click (headless Chromium, home → Photogra
 ## Work Log
 
 - 2026-12-18: fixed on `perf/page-transitions`. Before: blank-menu frame at ~267ms, menu faded in by ~320ms, hero at ~324ms. After: old page holds, then a single crossfade into the finished page; stable from ~580ms with nothing popping in.
+- 2026-12-18: the preview pane ran `astro dev`, which looked glitchy regardless; the Run button now serves the production build on port 5000 ("Dev server (live reload)" workflow kept for editing). Merged as PR #26.
