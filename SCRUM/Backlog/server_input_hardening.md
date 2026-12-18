@@ -31,4 +31,4 @@ updated: 2026-12-18
 
 ## Technical Notes
 
-server.mjs changes in PR #20; do this after #20 merges.
+server.mjs changes in PR #20 (merged 2026-12-18).

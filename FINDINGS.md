@@ -88,8 +88,19 @@ Last updated: 2026-12-06
   `{' '}` where text meets an inline element across a line break, and check the
   built HTML in `dist/` rather than trusting the source.
 - `.reveal` elements start at `opacity: 0` until an IntersectionObserver marks
-  them visible. **Never put `.reveal` on above-the-fold content** (e.g. the hero
-  photo). It delays the LCP image, and headless screenshots show it as an empty box.
+  them visible. Since 2026-12-18 the BaseLayout script shows anything already
+  on screen at load in its final state (`html.reveal-instant`: no fade, no
+  count-up) and only observes what's below the fold. Still **don't put
+  `.reveal` on the hero photo**: it would wait for JS, delaying the LCP image.
+- **Page changes:** `@view-transition { navigation: auto }` in global.css
+  (180ms crossfade, off under reduced motion); `.nav` has
+  `view-transition-name: site-nav` so the menu holds still. The menu's
+  slide-in (`nav-in`) runs on `html.boot` only. Never animate the nav on
+  every page load: that was the "loads funky then fully loads" flash. Hero
+  images use `fetchpriority="high"` and `decoding="sync"`.
+- **Judge loading on the production build**, not `astro dev`: dev loads CSS
+  and fonts piecemeal and looks glitchy on every click. The Replit Run button
+  serves the production build on port 5000 (see `replit.md`).
 
 ## Content & accessibility
 
@@ -179,18 +190,18 @@ never copy any of them (no Matrix rain, no game logos, fonts or UI).
 ### Open design ideas (not yet done)
 
 1. A portrait of Alex himself on the homepage. This would help most; we need the photo.
-2. Make the light ("paper") theme the default. It reads the warmest.
-3. Plainer nav/pillar names ("Live Execution", "Business Growth" sound like a résumé).
-4. Hide the internal "★ anchor" chip publicly; keep count-up animations only
+2. Plainer nav/pillar names ("Live Execution", "Business Growth" sound like a résumé).
+3. Hide the internal "★ anchor" chip publicly; keep count-up animations only
    where the number is the point.
 
 ## How to verify visually
 
-There's no test suite. After a change:
+There's no test suite; the build's schema and link checks are the automated
+part. After a change:
 
 ```bash
 cd portfolio-site
-npm run build                          # schema mismatches fail here
+npm run build                          # schema mismatches and broken links fail here
 npx astro preview --port 4329          # backgrounds itself; revert .replit after
 chromium --headless=new --no-sandbox --hide-scrollbars \
   --window-size=1280,1100 --virtual-time-budget=4000 \
@@ -208,8 +219,9 @@ shell kills itself.
   Butterfield LLC · Privacy · Terms".
 - `/privacy/` describes what the site really does: contact form via
   AgentMail, in-memory IP rate limit (1h, never saved), host (Replit)
-  logs, no analytics, no cookies, one sessionStorage flag (`ab-boot`),
-  self-hosted fonts. **If you add analytics, cookies, embeds or a new
+  logs, no analytics, no tracking cookies (the site sets none; Replit's
+  Google front end sets a routing cookie, `GAESA`, which the page names),
+  one sessionStorage flag (`ab-boot`), self-hosted fonts. **If you add analytics, cookies, embeds or a new
   service, update `/privacy/` and its date in the same change.**
 - `/terms/` covers photo/content copyright (no reuse, including AI
   training, without written permission), bookings governed by a separate

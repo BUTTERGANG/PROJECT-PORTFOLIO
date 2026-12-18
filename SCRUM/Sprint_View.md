@@ -21,21 +21,20 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task File | Area | Priority | Status |
 |-----------|------|----------|--------|
-| [rebuild_after_pr20_merge](Backlog/rebuild_after_pr20_merge.md) | testing, ops | P1 | waiting on #20 |
-| [duplicate_origin_section](Backlog/duplicate_origin_section.md) | ui | P2 | after #20 |
+| [demo_video_playback_pr](Backlog/demo_video_playback_pr.md) | accessibility, performance | P2 | sprint |
+| [duplicate_origin_section](Backlog/duplicate_origin_section.md) | ui | P2 | sprint |
 | [media_caption_audit](Backlog/media_caption_audit.md) | ui | P2 | needs Alex |
 | [xff_proxy_hops_check](Backlog/xff_proxy_hops_check.md) | security | P2 | needs Alex |
-| [security_headers](Backlog/security_headers.md) | security | P2 | after #20 |
-| [immutable_asset_caching](Backlog/immutable_asset_caching.md) | performance | P2 | after #20 |
+| [security_headers](Backlog/security_headers.md) | security | P2 | sprint |
+| [immutable_asset_caching](Backlog/immutable_asset_caching.md) | performance | P2 | sprint |
 | [bare_slug_link_text](Backlog/bare_slug_link_text.md) | ui, docs | P2 | sprint |
 | [server_contact_tests](Backlog/server_contact_tests.md) | testing, security | P2 | sprint |
 | [oversized_screenshots](Backlog/oversized_screenshots.md) | performance | P2 | sprint |
 | [specific_video_labels](Backlog/specific_video_labels.md) | accessibility | P3 | sprint |
 | [lightbox_empty_img](Backlog/lightbox_empty_img.md) | accessibility, ui | P3 | sprint |
 | [standard_tier_link_targets](Backlog/standard_tier_link_targets.md) | ux | P3 | sprint |
-| [changelog_catchup](Backlog/changelog_catchup.md) (CHANGELOG, README, PLAN, FINDINGS, replit.md drift) | docs | P3 | after #20 |
-| [server_input_hardening](Backlog/server_input_hardening.md) | security | P3 | after #20 |
-| [small_footer_link_targets](Backlog/small_footer_link_targets.md) | accessibility | P3 | after #20 |
+| [server_input_hardening](Backlog/server_input_hardening.md) | security | P3 | sprint |
+| [small_footer_link_targets](Backlog/small_footer_link_targets.md) | accessibility | P3 | sprint |
 | [build_dep_advisories](Backlog/build_dep_advisories.md) | security | P3 | sprint |
 | [contact_global_cap_tradeoff](Backlog/contact_global_cap_tradeoff.md) | security | P3 | needs Alex |
 | [scrum_shutdown_vs_sync](Backlog/scrum_shutdown_vs_sync.md) | docs | P3 | sprint |
@@ -52,6 +51,8 @@ Agents commit on a branch, never `main`, and never push: Alex pushes with Sync i
 
 | Task | Completed | Branch / commit |
 |------|-----------|-----------------|
+| [rebuild_after_pr20_merge](Archive/rebuild_after_pr20_merge.md) | 2026-12-18 | docs/drift-2026-12-18 |
+| [changelog_catchup](Archive/changelog_catchup.md) | 2026-12-18 | docs/drift-2026-12-18 |
 | [page_transition_flash](Archive/page_transition_flash.md) | 2026-12-18 | perf/page-transitions (PR #26) |
 | Footer collaboration line | 2026-12-18 | feat/footer-collab (PR #27) |
 | [venue_wall](Archive/venue_wall.md) | 2026-12-18 | feat/venue-wall (PR #25) |
