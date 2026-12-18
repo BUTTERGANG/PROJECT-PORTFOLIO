@@ -1,10 +1,10 @@
 ---
-status: review
+status: done
 priority: P1
 area: testing
 agent_claimed: claude-code
 claimed_at: 2026-12-17T05:00:00Z
-updated: 2026-12-17
+updated: 2026-12-18
 branch: chore/build-link-check
 ---
 
@@ -37,3 +37,4 @@ No automated check of internal links or assets exists. CI changes need `.github/
 - Verified: real build passes (44 pages, 1 warning); a dist copy with a planted `/nope/`, `thrift-lens.md` and missing image fails with all three listed.
 - Branch stacks on fix/cross-project-links: on plain main the check would (correctly) fail on the 34 `.md` links. Merge after fix/cross-project-links.
 - New find logged, not fixed: [job_search_anchor](../Backlog/job_search_anchor.md).
+- 2026-12-18: merged to main as PR #22.

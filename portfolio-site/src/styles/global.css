@@ -200,6 +200,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose h3 { margin-top: 1.5em; color: var(--accent-text); }
 .prose blockquote, .prose blockquote p { font-size: 1.04em; }
 .prose ul { padding-left: 1.2em; }
+.prose ul.stat-band { padding-left: 0; } /* a tile grid, not a bulleted list */
 .prose li { margin: .3em 0; }
 .prose { overflow-wrap: anywhere; }  /* long paths/URLs wrap instead of overflowing */
 .prose code {
@@ -290,4 +291,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 540px) {
   .stat-band { grid-template-columns: 1fr 1fr; }
   .stat-band > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Five tiles: 3 over 2 (six tracks; the top three take two each, the bottom
+   two take three) instead of 4 + a lone tile. */
+@media (min-width: 541px) {
+  .stat-band:has(> .stat:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .stat-band:has(> .stat:nth-child(5):last-child) > .stat { grid-column: span 2; }
+  .stat-band:has(> .stat:nth-child(5):last-child) > .stat:nth-child(n+4) { grid-column: span 3; }
 }
