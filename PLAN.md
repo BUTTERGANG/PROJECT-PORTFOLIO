@@ -1,7 +1,7 @@
 # Alex Butterfield — Portfolio Site
 
 > **Alias**: PROJECT-PORTFOLIO
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-18
 
 An Astro portfolio site (static build plus a tiny Node server for the contact form) that organizes 48 project case studies around the
 **Build Loop** narrative. Live at **https://alexbutterfield.com**.
@@ -30,11 +30,16 @@ An Astro portfolio site (static build plus a tiny Node server for the contact fo
 - **Contact form** on `/contact/`: `server/server.mjs` handles `POST /api/contact`
   and emails the inquiry plus a visitor auto-reply through AgentMail.
 - **UX:** dark only (black "HUD" look), scroll reveals and count-ups gated
-  on `prefers-reduced-motion`, skip link, visible focus rings.
+  on `prefers-reduced-motion`, skip link, visible focus rings. Page changes
+  crossfade (cross-document view transitions) with the menu held still.
+- **`/live-execution/` venue wall:** "Where I've played", 68 venues and a
+  "Most played" bar list, from `src/data/venues.ts`.
+- **Footer** on every page: a collaboration invite with the email.
 
 ### Test Health
-- No test suite. CI runs `astro check` (typecheck) and `astro build`, which fails
-  on schema/content mismatch; interactive pieces are verified by hand in a real browser.
+- No test suite. CI runs `astro check` (typecheck) and `npm run build`, which fails
+  on schema/content mismatch and on broken internal links (`scripts/check-links.mjs`);
+  interactive pieces are verified by hand in a real browser.
 
 ---
 
@@ -64,8 +69,9 @@ docs/*.md  ──sync──▶  src/content/projects/*.md  ──astro build─�
 Mostly static. The one server route, `POST /api/contact`, validates input, has a
 honeypot, rate-limits per IP, per address and overall, and keeps visitor text out of the
 auto-reply so it can't be used as a spam relay. `AGENTMAIL_KEY` lives in Replit
-secrets only. No database, auth or cookies; one sessionStorage flag (`ab-boot`, the
-logo intro) is the only thing stored. Dependencies patched 2026-10-23 (see CHANGELOG).
+secrets only. No database or auth, and the site sets no cookies; one sessionStorage
+flag (`ab-boot`, the logo intro) is the only thing stored. The host's Google front
+end sets a routing cookie (`GAESA`); `/privacy/` says so. Dependencies patched 2026-10-23 (see CHANGELOG).
 
 ---
 
@@ -83,6 +89,9 @@ logo intro) is the only thing stored. Dependencies patched 2026-10-23 (see CHANG
 - ✅ Contact form with email delivery (AgentMail)
 - ✅ Visitor guidance: path picker on home, "Where to next?" on every page, header CTA (2026-12-06)
 - ✅ Custom 404 page, gzip/brotli, `astro check` in CI (2026-12-17)
+- ✅ Build fails on broken internal links; cross-project links fixed (2026-12-18)
+- ✅ Venue wall on `/live-execution/` (2026-12-18)
+- ✅ Smooth page changes; Run button previews the production build (2026-12-18)
 
 ### Next
 - [ ] Resume PDF (`resumeReady` flag on `/contact/`)

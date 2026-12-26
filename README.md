@@ -27,12 +27,17 @@ beside it.
 ```bash
 cd portfolio-site
 npm install
-npm run build      # runs sync-content, then astro build → dist/
-npm run dev        # local preview
+npm run build      # sync-content, astro build → dist/, then the link check
+npm run dev        # Astro dev server with live reload
+npm run serve      # the production server on dist/ (what the live site runs)
 ```
 
+In Replit, the Run button builds and serves the production site on port 5000;
+see [`replit.md`](replit.md).
+
 Ships zero client JavaScript beyond a few tiny inline scripts (logo boot
-sequence, scroll reveals, a lightbox, the photo carousel). Self-hosted fonts, no
+sequence, scroll reveals, a lightbox, the photo carousel). Page changes use
+CSS cross-document view transitions (no router). Self-hosted fonts, no
 framework runtime. Media is
 committed as optimized WebP/WebM; `scripts/optimize-media.mjs` downscales and
 re-encodes anything the capture harness produces.

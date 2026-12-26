@@ -2,6 +2,75 @@
 
 All notable changes to PROJECT-PORTFOLIO. Newest first.
 
+## 2026-12-18 — Docs and privacy catch-up
+
+- `/privacy/` no longer says "No cookies": the site sets none, but Replit's
+  Google front end sets a routing cookie (`GAESA`). The page now says so;
+  updated date December 18, 2026.
+- replit.md, both READMEs, PLAN.md and FINDINGS.md brought up to date: the
+  Run button, the link check, view transitions, the venue wall. Removed the
+  "make the light theme the default" idea, which contradicted dark only.
+
+## 2026-12-18 — Footer collaboration line (#27)
+
+- Every page's footer now has "Open to collaborations: software to build,
+  events to run, shoots to plan, or a project that needs a bit of each.
+  Email me at alex@alexbutterfield.com" under "Thanks for reading".
+
+## 2026-12-18 — Smooth page changes (#26)
+
+- Clicking a menu link painted the new page without its menu bar, slid the
+  menu in, then faded in on-screen content and popped in the hero photo.
+  The menu's slide-in now plays only on the first page of a visit.
+- Cross-document view transitions: a 180ms crossfade with the menu held
+  still. Off under reduced motion; Firefox navigates as before.
+- Content on screen at load shows in its final state; below-the-fold
+  sections still animate in. Hero photos decode before first paint.
+- Replit's Run button now builds and serves the production site on port
+  5000. `astro dev` moved to a "Dev server (live reload)" workflow.
+
+## 2026-12-18 — Venue wall (#25)
+
+- `/live-execution/` gets "Where I've played": 159 DJ events at 68 venues
+  from Alex's event export, a "Most played" ranked bar list (4+ events,
+  dated "As of December 2026") and every venue grouped by area. Data in
+  `src/data/venues.ts`.
+- Stats: 120+ → 160+ DJ events, a new 1,100+ hours tile and an hours-per-year
+  line; a venues-played tile. The home chapter card matches. "40+ live
+  weddings and events a year".
+- The "Selected events" line naming couples is replaced with an anonymous
+  line about the range of events.
+- Stat rows on prose pages no longer sit 20px right of the text; five-tile
+  rows lay out 3 over 2 on desktop.
+
+## 2026-12-18 — Walkthrough fixes (#23)
+
+- Removed three bad captures: WeddingOS's own 404 page and two near-black
+  Strain Catalog shots.
+- `/photography/` carousel dots are 32px-tall tap targets (were 4px); a
+  darker hero scrim on phones so the text reads.
+- Stat bands: an odd last tile spans the row on phones.
+- Job Hunter's breadcrumb links to `/next-chapter/#job-search`.
+
+## 2026-12-18 — Link check in the build (#22)
+
+- `scripts/check-links.mjs` runs after every `npm run build` (and as
+  `npm run check:links`). A missing page or asset, or a raw `slug.md` link,
+  fails the build, so the Replit deploy and CI stop before shipping a 404.
+  A missing `#anchor` is a warning.
+
+## 2026-12-18 — Cross-project links (#21)
+
+- Case studies link to each other as `[Name](slug.md)`, which on the site
+  became `/projects/<page>/slug.md`: a 404 on 34 pages. `sync-content` now
+  points them at `/projects/<slug>/` (or the site page), or keeps only the
+  text when the target has no page. "Why I built it" renders links instead
+  of raw markdown. Fixed an unclosed `**` in business-recon's origin.
+
+## 2026-12-18 — semver 7.8.6 (#24)
+
+- Dependabot bump of a build-time dependency.
+
 ## 2026-12-17 — 404 page, compression, one h1, typecheck in CI
 
 - New `/404` page (noindex), served by `server.mjs` with status 404.

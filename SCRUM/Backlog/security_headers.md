@@ -31,4 +31,4 @@ updated: 2026-12-17
 
 ## Technical Notes
 
-server.mjs is also changed by PR #20 (compression); do this after #20 merges.
+server.mjs is also changed by PR #20 (compression) (merged 2026-12-18).

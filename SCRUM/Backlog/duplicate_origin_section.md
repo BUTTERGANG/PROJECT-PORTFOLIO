@@ -31,4 +31,4 @@ Seen on /projects/weddingos/, and 49 docs have an `## Origin` section, so all 35
 
 ## Technical Notes
 
-Fix in `sync-content.mjs` `stripInternal` or `ProjectLayout.astro`; both change in PR #20, so do this after #20 merges. Check where the box gets its text first: stripping the section must not empty the box. A comment at the end of ProjectLayout.astro says the duplicate One-liner and Origin quote are hidden "via prose styling below", but no such rule exists: the intended fix was never finished.
+Fix in `sync-content.mjs` `stripInternal` or `ProjectLayout.astro`; both change in PR #20 (merged 2026-12-18). Check where the box gets its text first: stripping the section must not empty the box. A comment at the end of ProjectLayout.astro says the duplicate One-liner and Origin quote are hidden "via prose styling below", but no such rule exists: the intended fix was never finished.
